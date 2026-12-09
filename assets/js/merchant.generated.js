@@ -122,5 +122,10 @@ window.DUKKAN_MERCHANT = {
     "lang": "dukkan:lang",
     "catalogOverride": "dukkan:catalog-override",
     "merchant": "dukkan:merchant-override"
+  },
+  "admin": {
+    "enabled": false,
+    "passphrase": "",
+    "note": "Static demo: the importer runs in the browser only. Set enabled=true for a demo, and put the page behind real auth before a production backend is attached."
   }
 };

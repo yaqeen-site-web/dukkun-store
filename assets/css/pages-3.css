@@ -631,3 +631,42 @@
 .admin > * {
   min-width: 0;
 }
+
+/* ==========================================================================
+   QA pass: tap targets, contrast, floating assistant clearance
+   ========================================================================== */
+.topbar__link,
+.icon-btn,
+.searchbar__btn,
+.searchbar__mic,
+.searchbar__go,
+.pcard__tool {
+  min-height: 44px;
+  min-width: 44px;
+}
+.topbar__link { padding-block: 8px; }
+
+.badge--out {
+  background: var(--danger-600, #7a1f12);
+  color: #fff;
+}
+.spec-table th,
+.spec-table dt,
+.pdp__specs dt,
+dd.spec-label {
+  color: var(--ink, #1a1a1a);
+}
+.notice { color: var(--ink, #1a1a1a); }
+.notice--warn { border-color: var(--accent-600, #8a5a00); }
+
+@media (max-width: 860px) {
+  main { padding-bottom: calc(var(--bottomnav-h) + 84px); }
+  .assistant-fab {
+    inset-block-end: calc(var(--bottomnav-h) + var(--sp-3));
+    inset-inline-end: var(--sp-3);
+    padding: 0.62em 0.9em;
+  }
+}
+@media (min-width: 861px) {
+  main { padding-bottom: 76px; }
+}

@@ -1,3 +1,6 @@
+/* [hidden] must win over component display rules (grid/flex) */
+[hidden] { display: none !important; }
+
 /* ==========================================================================
    دكان — Base & layout
    ========================================================================== */

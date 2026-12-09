@@ -8,6 +8,25 @@
   const { $, $$, esc, t, CFG, getCatalog } = DK;
   if (document.body.dataset.page !== "admin") return;
 
+  /* The importer is a browser tool, not a secured backend. merchant.config.json
+     keeps it switched off until the merchant enables it on purpose. */
+  const ADMIN_CFG = CFG.admin || { enabled: false };
+  if (!ADMIN_CFG.enabled) {
+    const main = document.querySelector("main");
+    if (main) {
+      main.innerHTML = `<div class="wrap section"><div class="empty" style="max-width:60ch;margin-inline:auto">
+        <div class="empty__art"><svg class="icon"><use href="#i-shield"></use></svg></div>
+        <h1 style="margin:0;font-size:var(--step-2)" data-i18n data-en="The importer is switched off">الاستيراد متوقف</h1>
+        <p data-i18n data-en="This page is part of the platform, not the shop. It ships disabled so no visitor can edit the catalogue. The merchant turns it on in merchant.config.json (admin.enabled), and puts it behind real sign-in before a backend is attached.">
+          الصفحة دي جزء من المنصة، مش من المتجر. بتتبعت مقفولة عشان مفيش زائر يقدر يعدّل الكتالوج. التاجر بيفتحها من merchant.config.json (admin.enabled)، ولازم يحطها ورا تسجيل دخول حقيقي قبل ما يتربط باك اند.
+        </p>
+        <a class="btn" href="index.html" data-i18n data-en="Back to the shop">رجوع للمتجر</a>
+      </div></div>`;
+    }
+    if (window.DK && window.DK.applyLang) window.DK.applyLang(window.DK.lang ? window.DK.lang() : "ar");
+    return;
+  }
+
   const CAT_IDS = (window.DUKKAN_CATEGORIES || []).map((c) => c.id);
   const BRAND_IDS = (window.DUKKAN_BRANDS || []).map((b) => b.id);
 

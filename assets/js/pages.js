@@ -465,16 +465,21 @@
     if (!host) return;
 
     if (!p) {
+      document.title = t("المنتج مش موجود", "Product not found") + " | " + (CFG.brand.nameAr || "دكان");
+      const crumbNav = $("[data-crumb-name]")?.closest("nav, .crumbs, .breadcrumb");
+      if (crumbNav) crumbNav.hidden = true;
+      const catCrumb = $("[data-crumb-cat]");
+      if (catCrumb) catCrumb.hidden = true;
       host.innerHTML = `<div class="empty">
         <div class="empty__art"><svg class="icon"><use href="#i-box"></use></svg></div>
-        <h3>${t("المنتج مش موجود", "Product not found")}</h3>
+        <h1 style="margin:0;font-size:var(--step-2)">${t("المنتج مش موجود", "Product not found")}</h1>
         <p>${t("يمكن الرابط قديم أو المنتج اتشال من الكتالوج.", "The link may be old, or the product left the catalog.")}</p>
         <a class="btn" href="search.html">${t("شوف كل المنتجات", "Browse everything")}</a>
       </div>`;
       return;
     }
 
-    document.title = pName(p) + " | دكان";
+    document.title = pName(p) + " | " + (CFG.brand.nameAr || "دكان");
     const off = DK.discountPct(p);
     const out = p.stock <= 0;
     const cat = categoryById(p.category);
@@ -504,7 +509,7 @@
       <div class="pdp__info">
         <div class="cluster" style="justify-content:space-between">
           <span class="pdp__brand">${esc(brandName(p.brand))}</span>
-          <span class="small muted">SKU: ${esc(p.sku)}</span>
+          ${p.sku ? `<span class="small muted">${t("كود المنتج", "SKU")}: ${esc(p.sku)}</span>` : ""}
         </div>
         <h1>${esc(pName(p))}</h1>
         <div class="pdp__meta">
@@ -574,7 +579,7 @@
                 const [k, v] = specPair(row);
                 return `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
               }).join("")}
-              <dt>${t("الكود", "SKU")}</dt><dd>${esc(p.sku)}</dd>
+              ${p.sku ? `<dt>${t("كود المنتج", "SKU")}</dt><dd>${esc(p.sku)}</dd>` : ""}
               <dt>${t("الماركة", "Brand")}</dt><dd>${esc(brandName(p.brand))}</dd>
             </dl>
           </div>

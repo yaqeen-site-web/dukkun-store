@@ -33,6 +33,7 @@
     $$("[data-cart-count]").forEach((n) => {
       n.textContent = c;
       n.classList.toggle("is-on", c > 0);
+      n.hidden = c === 0;
       if (bump) {
         n.classList.remove("bump");
         void n.offsetWidth;

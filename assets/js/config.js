@@ -102,4 +102,5 @@ window.DUKKAN_CONFIG = {
   C.deliveryZones = M.deliveryZones || [];
   C.payments = M.payments || [];
   C.tracking = M.tracking || {};
+  C.admin = M.admin || { enabled: false };
 })();
