@@ -285,10 +285,43 @@
   };
 
   /* ---------- catalog ---------- */
+  /* One normalisation pass for the whole app: prices, stock, ratings and lists
+     are coerced to the types every consumer expects, so no view has to defend
+     against a row that came from a spreadsheet cell. Cached until the imported
+     catalogue changes. */
+  function normaliseRow(p) {
+    const num = (v, d) => {
+      const n = Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, ""));
+      return Number.isFinite(n) ? n : d;
+    };
+    const asList = (v) =>
+      Array.isArray(v) ? v.filter((x) => x != null && x !== "") : String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
+    return Object.assign({}, p, {
+      id: String(p.id || "").trim(),
+      name: String(p.name || p.name_en || "").trim(),
+      price: num(p.price, 0),
+      old_price: p.old_price == null || p.old_price === "" ? null : num(p.old_price, null),
+      stock: Math.max(0, num(p.stock, 0)),
+      rating: Math.min(5, Math.max(0, num(p.rating, 0))),
+      reviews: Math.max(0, num(p.reviews, 0)),
+      images: asList(p.images).length ? asList(p.images) : asList(p.image),
+      tags: asList(p.tags).map(String),
+      specs: Array.isArray(p.specs) ? p.specs : [],
+      demo: p.demo !== false,
+    });
+  }
+  let catCache = null;
+  let catKey = null;
   function getCatalog() {
-    const override = safeParse(localStorage.getItem(KEY.catalogOverride), null);
-    if (override && Array.isArray(override.products) && override.products.length) return override.products;
-    return window.DUKKAN_CATALOG || [];
+    const raw = localStorage.getItem(KEY.catalogOverride);
+    const key = raw ? "o:" + raw.length + ":" + raw.slice(0, 48) : "f";
+    if (catCache && catKey === key) return catCache;
+    const override = safeParse(raw, null);
+    const list =
+      override && Array.isArray(override.products) && override.products.length ? override.products : window.DUKKAN_CATALOG || [];
+    catCache = list.map(normaliseRow);
+    catKey = key;
+    return catCache;
   }
   function catalogSource() {
     return localStorage.getItem(KEY.catalogOverride) ? "local-override" : "file";

@@ -135,7 +135,6 @@
     sale: false,
     sort: "relevance",
     page: 1,
-    view: "grid",
   };
 
   function readParams() {
@@ -151,7 +150,9 @@
     state.page = Math.max(1, Number(p.get("page") || 1));
   }
 
-  function writeParams(replace = true) {
+  /* a filter change is a real navigation: push it so Back returns to the
+     previous result set instead of leaving the page */
+  function writeParams(replace = false) {
     const p = new URLSearchParams();
     if (state.q) p.set("q", state.q);
     if (state.cat) p.set("cat", state.cat);
@@ -383,7 +384,7 @@
       skeletonGrid(gridHost, Math.min(8, per));
       afterPaint(() => {
         paintGrid(gridHost, slice);
-        gridHost.dataset.view = state.view;
+        gridHost.dataset.view = "grid";
       });
     }
 
@@ -453,6 +454,12 @@
 
   function renderCategoryOrSearch() {
     readParams();
+    window.addEventListener("popstate", () => {
+      readParams();
+      const q = $("#search-input");
+      if (q) q.value = state.q || "";
+      renderListing();
+    });
     renderListing();
     document.addEventListener("langchange", () => renderListing());
   }
