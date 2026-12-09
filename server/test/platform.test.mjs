@@ -106,3 +106,15 @@ test("backup is integrity-checked and restore-check proves it is usable", () => 
   assert.equal(fs.readdirSync(cfg.backupDir).length, 2, "retention keeps only BACKUP_KEEP files");
   a.server.close(); a.db.close();
 });
+
+test("all three storefront catalogues pass the server's product validator", async () => {
+  const { readStorefrontCatalog } = await import("../lib/catalog-source.mjs");
+  const { validateProduct } = await import("../lib/validate.mjs");
+  for (const dir of ["..", "../dar", "../parts"]) {
+    const file = path.resolve(import.meta.dirname, "..", dir, "assets/js/catalog.js");
+    if (!fs.existsSync(file)) continue;
+    const rows = readStorefrontCatalog(file);
+    assert.ok(rows.length >= 6, dir);
+    rows.forEach((r, i) => validateProduct(r, i + 1));
+  }
+});

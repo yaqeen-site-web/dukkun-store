@@ -12,7 +12,7 @@ export const toCents = (n) => Math.round(n * 100);
 export const fromCents = (c) => c / 100;
 
 const IMG = /^(assets\/[A-Za-z0-9_\-./]+|https:\/\/[^\s"'<>]+)$/;
-const ID = /^[a-z0-9][a-z0-9-]{1,60}$/;
+const ID = /^[a-z0-9][a-z0-9_-]{1,60}$/;
 
 /* one validator for admin edits and CSV/JSON import; `row` is used in error messages */
 export function validateProduct(p, row = 0) {

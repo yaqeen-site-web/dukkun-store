@@ -76,7 +76,7 @@ function buildNavBits() {
 }
 
 async function main() {
-  const layout = await read(path.join(SRC, "layout.html"));
+  const layoutRaw = await read(path.join(SRC, "layout.html"));
   const partialsDir = path.join(SRC, "partials");
   const partials = {};
   for (const f of await readdir(partialsDir)) {
@@ -85,6 +85,14 @@ async function main() {
 
   /* ---- merchant config: single source for brand, colours, zones, payments ---- */
   const merchant = JSON.parse(await read(path.join(ROOT, "merchant.config.json"), "utf8"));
+  /* optional server API: its origin (and only its origin) is added to connect-src */
+  let apiOrigin = "";
+  if (merchant.api && merchant.api.baseUrl) {
+    const u = new URL(merchant.api.baseUrl);
+    if (u.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(u.hostname)) throw new Error("api.baseUrl must be https (http only for localhost)");
+    apiOrigin = u.origin;
+  }
+  const layout = layoutRaw.replace("{{API_ORIGIN}}", apiOrigin ? " " + apiOrigin : "");
   if (Array.isArray(merchant.shop && merchant.shop.categories) && merchant.shop.categories.length) {
     CATEGORIES = merchant.shop.categories;
   }
@@ -176,6 +184,8 @@ async function main() {
   };
   const brandTokens = {
     "{{DEMO_BANNER}}": demoBanner,
+    /* demo builds only: a real shop keeps the dashboard unlisted */
+    "{{DASH_LINK}}": demo ? '<a href="dashboard.html" data-i18n data-en="Merchant dashboard (demo)">لوحة التاجر (تجريبية)</a>' : "",
     "{{NETWORK}}": networkHtml,
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
@@ -231,7 +241,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
      is unchanged; the versioned query string already busts caches per deploy. */
   const CSS_ORDER = [
     "fonts.css", "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
-    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css", "footer-network.css", "demo.css",
+    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css", "footer-network.css", "demo.css", "dashboard.css",
   ];
   const JS_ORDER = [
     "merchant.generated.js", "config.js", "catalog.js", "core.js", "ui.js",
@@ -527,7 +537,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
      at it, both generated from the same page list so they cannot drift */
   if (siteUrl) {
     const urls = built
-      .filter((f) => f !== "404.html")
+      .filter((f) => !["404.html", "admin.html", "dashboard.html"].includes(f))
       .map((f) => `  <url><loc>${siteUrl}${f}</loc><changefreq>weekly</changefreq></url>`)
       .join("\n");
     await writeFile(
@@ -535,7 +545,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       "utf8"
     );
-    await writeFile(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: ${siteUrl}sitemap.xml\n`, "utf8");
+    await writeFile(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /dashboard.html\nSitemap: ${siteUrl}sitemap.xml\n`, "utf8");
   }
 
   console.log(`built ${built.length} pages:`);

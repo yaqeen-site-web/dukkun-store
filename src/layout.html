@@ -7,7 +7,7 @@
        server headers on any other host (see _headers).
        style-src allows 'unsafe-inline' only because the markup uses style=""
        attributes for layout; scripts are strictly same-origin. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' {{LD_HASH}}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self' https://wa.me; frame-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' {{LD_HASH}}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'{{API_ORIGIN}}; form-action 'self' https://wa.me; frame-src 'none'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{TITLE}} | {{BRAND_AR}}</title>
   <meta name="description" content="{{DESC}}" />
@@ -244,6 +244,7 @@
         <span class="cluster" style="gap:var(--sp-3)">
           <a href="privacy.html" data-i18n data-en="Privacy">الخصوصية</a>
           <a href="terms.html" data-i18n data-en="Terms">الشروط</a>
+          {{DASH_LINK}}
         </span>
         <span>© <span data-year>2026</span> <span data-i18n data-en="{{BRAND_EN}}. All rights reserved.">{{BRAND_AR}}. جميع الحقوق محفوظة.</span></span>
         <div class="footer__social" aria-label="تابعنا">

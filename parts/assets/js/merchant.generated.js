@@ -276,5 +276,8 @@ window.DUKKAN_MERCHANT = {
       "en": "Ters",
       "url": "https://yaqeen-site-web.github.io/dukkun-store/parts/"
     }
-  ]
+  ],
+  "api": {
+    "baseUrl": ""
+  }
 };

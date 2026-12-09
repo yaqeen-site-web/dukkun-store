@@ -101,6 +101,7 @@ window.DUKKAN_CONFIG = {
     if (M[k]) Object.assign(C[k], M[k]);
   });
   C.demo = M.demo === true;
+  C.api = M.api && typeof M.api.baseUrl === "string" ? { baseUrl: M.api.baseUrl } : { baseUrl: "" };
   C.locale = M.locale || C.locale || {};
   C.deliveryZones = M.deliveryZones || [];
   C.payments = M.payments || [];

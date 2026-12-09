@@ -277,7 +277,10 @@ window.DUKKAN_MERCHANT = {
       "en": "Ters",
       "url": "https://yaqeen-site-web.github.io/dukkun-store/parts/"
     }
-  ]
+  ],
+  "api": {
+    "baseUrl": ""
+  }
 };
 
 /* ==== config.js ==== */
@@ -384,6 +387,7 @@ window.DUKKAN_CONFIG = {
     if (M[k]) Object.assign(C[k], M[k]);
   });
   C.demo = M.demo === true;
+  C.api = M.api && typeof M.api.baseUrl === "string" ? { baseUrl: M.api.baseUrl } : { baseUrl: "" };
   C.locale = M.locale || C.locale || {};
   C.deliveryZones = M.deliveryZones || [];
   C.payments = M.payments || [];
@@ -3125,6 +3129,34 @@ document.addEventListener("click", (e) => {
       <a class="btn btn--soft btn--sm" href="${href}">${esc(cta)}</a>
     </div>`;
 
+
+  /* ---------------- optional server API (merchant.config.json: api.baseUrl) ----------------
+     Empty baseUrl = static mode (orders stay in this browser, WhatsApp confirms).
+     With a baseUrl the order is created on the server: prices, stock and totals come from there. */
+  const API_BASE = ((CFG.api && CFG.api.baseUrl) || "").replace(/\/+$/, "");
+  const API_ERR = {
+    insufficient_stock: ["الكمية المطلوبة مش متوفرة دلوقتي", "That quantity is not in stock right now"],
+    product_unavailable: ["منتج في السلة مش متاح دلوقتي", "A product in your cart is no longer available"],
+    rate_limited: ["محاولات كتير، جرب بعد شوية", "Too many attempts, try again shortly"],
+    invalid_phone: ["رقم الموبايل غير صحيح", "The mobile number is not valid"],
+  };
+  async function apiCall(path, opts) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(API_BASE + path, { ...opts, signal: ctl.signal, credentials: "omit" });
+      let body = null;
+      try { body = await r.json(); } catch (e) {}
+      return { ok: r.ok, status: r.status, body };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  const apiErrText = (res) => {
+    const m = res && res.body && API_ERR[res.body.error];
+    return m ? t(m[0], m[1]) : t("تعذر إرسال الطلب للسيرفر، جرب تاني", "Could not reach the server, please try again");
+  };
+
   /* ---------------- cart ---------------- */
   function renderCart() {
     const list = $("#cart-list");
@@ -3309,7 +3341,8 @@ document.addEventListener("click", (e) => {
     if (!form || form.dataset.bound) return;
     form.dataset.bound = "1";
 
-    form.addEventListener("submit", (e) => {
+    let idemKey = null;
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const data = {
         name: form.name.value.trim(),
@@ -3341,18 +3374,50 @@ document.addEventListener("click", (e) => {
         return;
       }
 
+      let serverOrder = null;
+      if (API_BASE && data.payment !== "quote") {
+        const btn = form.querySelector('[type="submit"]');
+        if (btn) btn.disabled = true;
+        if (!idemKey) idemKey = "ck-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+        let res = null;
+        try {
+          res = await apiCall("/api/orders", {
+            method: "POST",
+            headers: { "content-type": "application/json", "idempotency-key": idemKey },
+            body: JSON.stringify({
+              items: items.map((i) => ({ id: i.id, qty: i.qty })),
+              customer_name: data.name,
+              phone: data.phone.replace(/\s|-/g, ""),
+              governorate: data.governorate,
+              address: (data.city + "، " + data.address).slice(0, 300),
+              notes: data.notes || null,
+              payment_method: data.payment === "cod" ? "cod" : "instapay",
+            }),
+          });
+        } catch (err) {
+          res = null;
+        }
+        if (btn) btn.disabled = false;
+        if (!res || !res.ok) {
+          ui.toast(apiErrText(res), "bad", 4200);
+          return;
+        }
+        serverOrder = res.body.order;
+      }
+
       const rnd = new Uint8Array(4);
       if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(rnd);
       else rnd.forEach((_, i) => (rnd[i] = Math.floor(Math.random() * 256)));
-      const number = "DK-" + Array.from(rnd).map((b) => b.toString(36).padStart(2, "0")).join("").slice(0, 6).toUpperCase();
+      const number = serverOrder ? serverOrder.number : "DK-" + Array.from(rnd).map((b) => b.toString(36).padStart(2, "0")).join("").slice(0, 6).toUpperCase();
       const order = {
         number,
         date: new Date().toISOString(),
         ...data,
         items: items.map((i) => ({ id: i.id, name: pName(i.product), qty: i.qty, price: i.product.price })),
-        subtotal: cart.subtotal(),
-        shipping: cart.shipping(data.governorate),
-        total: cart.subtotal() + cart.shipping(data.governorate),
+        subtotal: serverOrder ? serverOrder.subtotal : cart.subtotal(),
+        shipping: serverOrder ? serverOrder.shipping : cart.shipping(data.governorate),
+        total: serverOrder ? serverOrder.total : cart.subtotal() + cart.shipping(data.governorate),
+        server: !!serverOrder,
         status: "awaiting_confirmation",
         statusHistory: [
           { state: "placed", at: new Date().toISOString() },
@@ -3402,6 +3467,8 @@ document.addEventListener("click", (e) => {
       const blocked = !demo && (!opened || opened.closed === true);
       if (!blocked) cart.clear();
       $("#checkout-layout").hidden = true;
+      const sideSummary = document.querySelector("aside.summary");
+      if (sideSummary) sideSummary.style.display = "none"; /* the totals card sits outside the layout block, hide it with the form */
       const done = $("#order-done");
       const demoSummary = CFG.demo
         ? `<ul class="small" style="margin:0;padding:0;list-style:none;display:grid;gap:4px;text-align:start;width:100%">${order.items
@@ -3612,6 +3679,11 @@ document.addEventListener("click", (e) => {
     if (!form) return;
     const params = new URLSearchParams(location.search);
     if (params.get("number")) $("#tr-number").value = params.get("number");
+    const hint = form.querySelector(".hint");
+    if (API_BASE && hint) {
+      hint.dataset.en = "Enter the order number and the mobile number you ordered with. The status comes from the server.";
+      hint.textContent = DK.lang() === "en" ? hint.dataset.en : "اكتب رقم الطلب والموبايل اللي طلبت بيه. الحالة بتيجي من السيرفر.";
+    }
 
     const steps = [
       { key: "awaiting_confirmation", ar: "الطلب اتسجل، مستني التأكيد على واتساب", en: "Order recorded, waiting for WhatsApp confirmation" },
@@ -3637,6 +3709,43 @@ document.addEventListener("click", (e) => {
       } catch (e) {}
     };
 
+    const SERVER_STEP = { pending: 0, confirmed: 1, shipped: 3, delivered: 4 };
+    async function showFromServer(number, phone) {
+      const host = $("#track-result");
+      host.innerHTML = `<div class="notice"><span>${t("بنجيب حالة الطلب...", "Fetching the order status...")}</span></div>`;
+      let res = null;
+      try {
+        res = await apiCall("/api/orders/track?number=" + encodeURIComponent(number) + "&phone=" + encodeURIComponent(phone));
+      } catch (e) {}
+      if (!res || !res.ok) {
+        const unknown = res && res.status === 404;
+        host.innerHTML = `<div class="notice notice--bad"><svg class="icon"><use href="#i-alert"></use></svg>
+          <span>${unknown ? t("مفيش طلب بالرقم والموبايل ده. راجع الاتنين.", "No order matches that number and mobile. Check both.") : apiErrText(res)}</span></div>`;
+        return;
+      }
+      const o = res.body;
+      const ended = o.status === "cancelled" || o.status === "returned";
+      const idx = SERVER_STEP[o.status] ?? 0;
+      const label = { pending: steps[0], confirmed: steps[1], shipped: steps[3], delivered: steps[4],
+        cancelled: { ar: "اتلغى", en: "Cancelled" }, returned: { ar: "اتسترجع", en: "Returned" } };
+      const when = (ts) => new Date(ts).toLocaleString(DK.lang() === "en" ? "en-GB" : "ar-EG");
+      host.innerHTML = `
+        <div class="panel">
+          <div class="row-between" style="margin-bottom:var(--sp-4)">
+            <div><div class="small muted">${t("رقم الطلب", "Order number")}</div><b style="font-size:var(--step-2)">${esc(o.number)}</b></div>
+            <div style="text-align:end"><div class="small muted">${t("الإجمالي", "Total")}</div><b style="font-size:var(--step-2)">${money(o.total)}</b></div>
+          </div>
+          ${ended ? `<div class="notice notice--bad"><span>${esc(DK.lang() === "en" ? label[o.status].en : label[o.status].ar)}</span></div>` : ""}
+          <ul class="timeline">
+            ${o.timeline.map((e, i) => `<li class="${ended || i < o.timeline.length - 1 ? "is-done" : "is-current"}">
+              <span class="timeline__dot"></span>
+              <b>${esc(DK.lang() === "en" ? (label[e.status] || steps[0]).en : (label[e.status] || steps[0]).ar)}</b>
+              <span>${when(e.ts)}</span></li>`).join("")}
+          </ul>
+          <p class="small muted">${t("الحالة بتتحدث من السيرفر.", "Status is updated by the server.")}</p>
+        </div>`;
+    }
+
     function show(number) {
       const phone = ($("#tr-phone").value || "").replace(/[^0-9]/g, "");
       const host0 = $("#track-result");
@@ -3652,6 +3761,7 @@ document.addEventListener("click", (e) => {
         return;
       }
       bumpGuard();
+      if (API_BASE) return showFromServer(number, phone);
       const order = DK.orders.find(number, phone);
       const host = $("#track-result");
       if (!order) {

@@ -1,0 +1,32 @@
+<!--meta
+{
+  "title": "لوحة التاجر (تجريبية)",
+  "desc": "لوحة التاجر: الطلبات والمخزون والكتالوج والمرتجعات والتقارير، بيانات تجريبية محفوظة في المتصفح.",
+  "page": "dashboard",
+  "output": "dashboard.html",
+  "head": "<meta name=\"robots\" content=\"noindex,nofollow\">",
+  "js": "<script src=\"assets/js/dashboard.js\"></script>"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Merchant dashboard">لوحة التاجر</span></li>
+    </ol>
+    <h1 data-i18n data-en="Merchant dashboard">لوحة التاجر</h1>
+    <p class="muted" style="margin:0;max-width:70ch" data-i18n data-en="Orders, stock, catalogue, returns and reports on sample data.">الطلبات والمخزون والكتالوج والمرتجعات والتقارير على بيانات تجريبية.</p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="notice notice--warn" role="note">
+    <svg class="icon"><use href="#i-info"></use></svg>
+    <div>
+      <b data-i18n data-en="Demo data, kept in this browser only">بيانات تجريبية، محفوظة في المتصفح ده بس</b>
+      <p class="small" style="margin:.35em 0 0" data-i18n data-en="This copy runs without a server, so there is no sign-in and nothing here reaches a real shop or customer. The hosted version reads and writes the same screens from the server with admin login and 2FA.">النسخة دي بتشتغل بدون سيرفر، فمفيش تسجيل دخول ومفيش حاجة هنا بتوصل لمتجر أو عميل حقيقي. النسخة المستضافة بتقرا وتكتب نفس الشاشات من السيرفر بتسجيل دخول للأدمن وتحقق بخطوتين.</p>
+    </div>
+  </div>
+  <div id="dash" class="dash" aria-live="polite"></div>
+</section>

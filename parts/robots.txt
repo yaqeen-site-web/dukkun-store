@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /dashboard.html
 Sitemap: https://yaqeen-site-web.github.io/dukkun-store/parts/sitemap.xml
