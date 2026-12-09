@@ -100,6 +100,7 @@ window.DUKKAN_CONFIG = {
   ["brand", "whatsapp", "contact", "money", "shop", "assistant", "storageKeys"].forEach((k) => {
     if (M[k]) Object.assign(C[k], M[k]);
   });
+  C.demo = M.demo === true;
   C.locale = M.locale || C.locale || {};
   C.deliveryZones = M.deliveryZones || [];
   C.payments = M.payments || [];

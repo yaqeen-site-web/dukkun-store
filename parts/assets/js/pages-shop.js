@@ -266,7 +266,7 @@
       }[data.payment];
 
       const lines = [
-        t("طلب جديد من دكان", "New Dukkan order"),
+        t("طلب جديد من " + CFG.brand.nameAr, "New " + CFG.brand.nameEn + " order"),
         t("رقم الطلب: ", "Order number: ") + number,
         "",
         ...order.items.map((i) => `• ${i.name} × ${i.qty} = ${money(i.price * i.qty)}`),
@@ -624,7 +624,7 @@
         return;
       }
       const subject = $("#ct-subject").selectedOptions[0].textContent;
-      const text = [t("رسالة من موقع دكان", "Message from the Dukkan site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
+      const text = [t("رسالة من موقع " + CFG.brand.nameAr, "Message from the " + CFG.brand.nameEn + " site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
       window.open("https://wa.me/" + CFG.whatsapp.number + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       ui.toast(t("فاتح واتساب", "Opening WhatsApp"));
     });

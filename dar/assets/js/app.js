@@ -362,6 +362,7 @@ window.DUKKAN_CONFIG = {
   ["brand", "whatsapp", "contact", "money", "shop", "assistant", "storageKeys"].forEach((k) => {
     if (M[k]) Object.assign(C[k], M[k]);
   });
+  C.demo = M.demo === true;
   C.locale = M.locale || C.locale || {};
   C.deliveryZones = M.deliveryZones || [];
   C.payments = M.payments || [];
@@ -2867,7 +2868,7 @@ document.addEventListener("click", (e) => {
       }[data.payment];
 
       const lines = [
-        t("طلب جديد من دكان", "New Dukkan order"),
+        t("طلب جديد من " + CFG.brand.nameAr, "New " + CFG.brand.nameEn + " order"),
         t("رقم الطلب: ", "Order number: ") + number,
         "",
         ...order.items.map((i) => `• ${i.name} × ${i.qty} = ${money(i.price * i.qty)}`),
@@ -3225,7 +3226,7 @@ document.addEventListener("click", (e) => {
         return;
       }
       const subject = $("#ct-subject").selectedOptions[0].textContent;
-      const text = [t("رسالة من موقع دكان", "Message from the Dukkan site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
+      const text = [t("رسالة من موقع " + CFG.brand.nameAr, "Message from the " + CFG.brand.nameEn + " site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
       window.open("https://wa.me/" + CFG.whatsapp.number + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       ui.toast(t("فاتح واتساب", "Opening WhatsApp"));
     });
@@ -3439,8 +3440,8 @@ document.addEventListener("click", (e) => {
     if (has(q, ["السلام", "اهلا", "هاي", "هلا", "صباح", "مساء", "hello", "hi", "hey"])) {
       return {
         html: t(
-          "أهلاً! أنا مساعد دكان. أقدر أقولك سعر منتج، أشوف المتوفر، أقترح بدائل، وأجاوب عن الشحن والاسترجاع. اسألني بأي طريقة.",
-          "Hello! I am the Dukkan assistant. I can give prices, check stock, suggest alternatives and answer shipping or returns questions."
+          "أهلاً! أنا مساعد " + CFG.brand.nameAr + ". أقدر أقولك سعر منتج، أشوف المتوفر، أقترح بدائل، وأجاوب عن الشحن والاسترجاع. اسألني بأي طريقة.",
+          "Hello! I am the " + CFG.brand.nameEn + " assistant. I can give prices, check stock, suggest alternatives and answer shipping or returns questions."
         ),
         say: t("أهلاً! اسألني عن أي منتج أو عن الشحن.", "Hello! Ask me about any product or about shipping."),
       };
@@ -3451,10 +3452,10 @@ document.addEventListener("click", (e) => {
     if (has(q, ["مين انت", "انت مين", "who are you", "اسمك"])) {
       return {
         html: t(
-          "أنا مساعد دكان، شغال بقواعد على كتالوج المنتجات نفسه، مش نموذج ذكاء اصطناعي خارجي. يعني أي سعر أو مخزون بقوله لك جاي من الكتالوج مباشرة.",
-          "I am the Dukkan assistant. I run on rules over the product catalog itself, not an external AI model, so every price and stock figure comes straight from the catalog."
+          "أنا مساعد " + CFG.brand.nameAr + "، شغال بقواعد على كتالوج المنتجات نفسه، مش نموذج ذكاء اصطناعي خارجي. يعني أي سعر أو مخزون بقوله لك جاي من الكتالوج مباشرة.",
+          "I am the " + CFG.brand.nameEn + " assistant. I run on rules over the product catalog itself, not an external AI model, so every price and stock figure comes straight from the catalog."
         ),
-        say: t("أنا مساعد دكان، بجاوب من كتالوج المنتجات.", "I am the Dukkan assistant, answering from the catalog."),
+        say: t("أنا مساعد " + CFG.brand.nameAr + "، بجاوب من كتالوج المنتجات.", "I am the " + CFG.brand.nameEn + " assistant, answering from the catalog."),
       };
     }
 
@@ -3628,8 +3629,8 @@ document.addEventListener("click", (e) => {
   function greet() {
     bubble(
       t(
-        `أهلاً، أنا مساعد دكان. أقدر أقولك <b>سعر</b> أي منتج، أشوف <b>المتوفر</b>، أقترح <b>بدائل</b>، وأجاوب عن <b>الشحن</b> و<b>الاسترجاع</b>. اكتب أو دوس على الميكروفون.`,
-        `Hi, I am the Dukkan assistant. I can quote a <b>price</b>, check <b>stock</b>, suggest <b>alternatives</b>, and answer <b>shipping</b> and <b>returns</b> questions. Type, or tap the mic.`
+        `أهلاً، أنا مساعد ${CFG.brand.nameAr}. أقدر أقولك <b>سعر</b> أي منتج، أشوف <b>المتوفر</b>، أقترح <b>بدائل</b>، وأجاوب عن <b>الشحن</b> و<b>الاسترجاع</b>. اكتب أو دوس على الميكروفون.`,
+        `Hi, I am the ${CFG.brand.nameEn} assistant. I can quote a <b>price</b>, check <b>stock</b>, suggest <b>alternatives</b>, and answer <b>shipping</b> and <b>returns</b> questions. Type, or tap the mic.`
       )
     );
   }
