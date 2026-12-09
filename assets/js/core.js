@@ -162,13 +162,18 @@
     subtotal() {
       return this.detailed().reduce((s, i) => s + i.line, 0);
     },
-    shipping() {
+    /* the delivery fee is a per-zone merchant setting: pass the chosen
+       governorate so the summary matches what the courier zone actually costs */
+    shipping(governorate) {
       const sub = this.subtotal();
       if (!sub) return 0;
-      return sub >= CFG.money.freeShippingOver ? 0 : CFG.money.shippingFlat;
+      if (sub >= (CFG.money.freeShippingOver || 0)) return 0;
+      const zone = governorate ? zoneFor(governorate) : null;
+      const fee = zone && typeof zone.fee === "number" ? zone.fee : CFG.money.shippingFlat;
+      return fee + (CFG.money.codFee || 0) * 0;
     },
-    total() {
-      return this.subtotal() + this.shipping();
+    total(governorate) {
+      return this.subtotal() + this.shipping(governorate);
     },
   };
 

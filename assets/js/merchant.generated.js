@@ -123,6 +123,15 @@ window.DUKKAN_MERCHANT = {
       "noteEn": "We send the wallet number on WhatsApp after you confirm."
     },
     {
+      "id": "quote",
+      "ar": "اطلب عرض سعر الأول",
+      "en": "Ask for a quote first",
+      "enabled": true,
+      "fee": 0,
+      "noteAr": "لطلبات الجملة أو الكميات الكبيرة. بنبعتلك العرض على واتساب قبل أي دفع.",
+      "noteEn": "For wholesale or bulk orders. We send the quote on WhatsApp before any payment."
+    },
+    {
       "id": "card",
       "ar": "بطاقة بنكية (تكامل جاهز)",
       "en": "Card (integration ready)",

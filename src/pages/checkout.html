@@ -67,28 +67,7 @@
 
       <div class="panel">
         <h2 style="font-size:var(--step-2)" data-i18n data-en="Payment method">طريقة الدفع</h2>
-        <div class="stack" style="gap:var(--sp-2)">
-          <label class="pay-option">
-            <input type="radio" name="payment" value="cod" checked />
-            <span>
-              <b data-i18n data-en="Cash on delivery">الدفع عند الاستلام</b>
-              <span data-i18n data-en="Pay the courier when the order arrives.">تدفع للمندوب لما الطلب يوصل.</span>
-            </span>
-          </label>
-          <label class="pay-option">
-            <input type="radio" name="payment" value="wallet" />
-            <span>
-              <b data-i18n data-en="Vodafone Cash / InstaPay">فودافون كاش / إنستا باي</b>
-              <span data-i18n data-en="We send the wallet number on WhatsApp after confirming.">نبعتلك رقم المحفظة على واتساب بعد التأكيد.</span>
-            </span>
-          </label>
-          <label class="pay-option">
-            <input type="radio" name="payment" value="quote" />
-            <span>
-              <b data-i18n data-en="Ask for a quote first">اطلب عرض سعر الأول</b>
-              <span data-i18n data-en="For wholesale or bulk orders.">لطلبات الجملة أو الكميات.</span>
-            </span>
-          </label>
+        <div class="stack" id="co-payments" style="gap:var(--sp-2)"></div>
         </div>
       </div>
 

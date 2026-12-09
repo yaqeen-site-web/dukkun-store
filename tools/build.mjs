@@ -104,6 +104,9 @@ async function main() {
     "{{TAGLINE_AR}}": merchant.brand.taglineAr,
     "{{TAGLINE_EN}}": merchant.brand.taglineEn,
     "{{LOGO}}": merchant.brand.logo,
+    "{{LOGO_MARK}}": merchant.brand.logo
+      ? `<img src="${merchant.brand.logo}" alt="" width="30" height="30" decoding="async" />`
+      : merchant.brand.initial,
     "{{PALETTE}}": merchant.brand.palette || "saffron",
   };
 

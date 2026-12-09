@@ -91,7 +91,9 @@
         ).join("")}
       </ol>
 
-      <div class="notice notice--warn">
+${
+        idx <= 1
+          ? `      <div class="notice notice--warn">
         <svg class="icon"><use href="#i-info"></use></svg>
         <div>
           <b>${t("خطوة واحدة فاضلة: أكد على واتساب", "One step left: confirm on WhatsApp")}</b>
@@ -111,7 +113,15 @@
           <svg class="icon"><use href="#i-box"></use></svg>
           ${t("تتبع الطلب", "Track order")}
         </a>
-      </div>
+      </div>`
+          : `<div class="notice notice--info">
+        <svg class="icon"><use href="#i-check"></use></svg>
+        <div><b>${t("الطلب اتأكد واتشحن خلاص", "This order is confirmed")}</b>
+        <p class="small" style="margin:.35em 0 0">${t(
+          "مفيش حاجة مطلوبة منك. أي تحديث بيوصلك على واتساب.",
+          "Nothing is needed from you. Every update reaches you on WhatsApp."
+        )}</p></div>
+      </div>`}
     </div>
 
     <div class="panel stack">
@@ -131,6 +141,18 @@
           : ""
       }
       ${order.notes ? `<p class="small muted" style="margin:0">${t("ملاحظات: ", "Notes: ")}${esc(order.notes)}</p>` : ""}
+      ${
+        order.tracking && (CFG.tracking || {}).urlTemplate
+          ? `<a class="btn btn--ghost" style="justify-self:start" href="${esc(
+              CFG.tracking.urlTemplate.replace("{tracking}", encodeURIComponent(order.tracking))
+            )}" target="_blank" rel="noopener">
+               <svg class="icon"><use href="#i-box"></use></svg>
+               ${t("تتبع الشحنة مع " + ((CFG.tracking || {}).courier || ""), "Track with " + ((CFG.tracking || {}).courier || ""))}
+             </a>`
+          : `<p class="small muted" style="margin:0">${esc(
+              DK.lang() === "en" ? (CFG.tracking || {}).helpEn || "" : (CFG.tracking || {}).helpAr || ""
+            )}</p>`
+      }
     </div>
 
     <div class="panel stack">

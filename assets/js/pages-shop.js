@@ -158,9 +158,42 @@
       const n = $(sel);
       if (n) n.textContent = val;
     };
+    /* payment methods are merchant settings, not hardcoded markup */
+    const payHost = $("#co-payments");
+    if (payHost && !payHost.dataset.bound) {
+      payHost.dataset.bound = "1";
+      const methods = (CFG.payments || []).filter((m) => m.enabled !== false || m.id === "card");
+      payHost.innerHTML = methods
+        .map((m, i) => {
+          const off = m.enabled === false;
+          return `<label class="pay-option"${off ? ' style="opacity:.6"' : ""}>
+            <input type="radio" name="payment" value="${esc(m.id)}" ${off ? "disabled" : ""} ${!off && i === 0 ? "checked" : ""} />
+            <span>
+              <b>${esc(DK.lang() === "en" ? m.en : m.ar)}</b>
+              <span>${esc(DK.lang() === "en" ? m.noteEn || "" : m.noteAr || "")}</span>
+              ${off ? `<span class="badge" style="margin-top:.35em">${t("تكامل جاهز — مش مفعّل", "Integration ready — not switched on")}</span>` : ""}
+            </span>
+          </label>`;
+        })
+        .join("");
+    }
+    const govSel = $("#co-gov");
+    const govNow = govSel ? govSel.value : "";
+    const shipNow = cart.shipping(govNow);
     set("[data-sum-subtotal]", money(cart.subtotal()));
-    set("[data-sum-shipping]", cart.shipping() === 0 ? t("مجاني", "Free") : money(cart.shipping()));
-    set("[data-sum-total]", money(cart.total()));
+    set("[data-sum-shipping]", shipNow === 0 ? t("مجاني", "Free") : money(shipNow));
+    set("[data-sum-total]", money(cart.subtotal() + shipNow));
+    if (govSel && !govSel.dataset.bound) {
+      govSel.dataset.bound = "1";
+      govSel.addEventListener("change", () => {
+        const fee = cart.shipping(govSel.value);
+        set("[data-sum-shipping]", fee === 0 ? t("مجاني", "Free") : money(fee));
+        set("[data-sum-total]", money(cart.subtotal() + fee));
+        const z = DK.zoneFor(govSel.value);
+        const hint = $("[data-zone-hint]");
+        if (hint && z) hint.textContent = t("التوصيل: " + z.daysAr, "Delivery: " + z.daysEn);
+      });
+    }
 
     const form = $("#checkout-form");
     if (!form || form.dataset.bound) return;
@@ -208,8 +241,8 @@
         ...data,
         items: items.map((i) => ({ id: i.id, name: pName(i.product), qty: i.qty, price: i.product.price })),
         subtotal: cart.subtotal(),
-        shipping: cart.shipping(),
-        total: cart.total(),
+        shipping: cart.shipping(data.governorate),
+        total: cart.subtotal() + cart.shipping(data.governorate),
         status: "awaiting_confirmation",
         statusHistory: [
           { state: "placed", at: new Date().toISOString() },
