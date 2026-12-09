@@ -1,0 +1,41 @@
+<!--meta
+{
+  "title": "عرض سعر",
+  "desc": "عرض سعر جاهز للطباعة أو الحفظ PDF من اللي في سلتك، بالأسماء والأسعار والكميات.",
+  "page": "quote",
+  "output": "quote.html",
+  "js": "<script src=\"assets/js/quote.js\"></script>"
+}
+-->
+
+<section class="page-head no-print">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><a href="cart.html" data-i18n data-en="Cart">السلة</a></li>
+      <li><span aria-current="page" data-i18n data-en="Quote">عرض سعر</span></li>
+    </ol>
+    <h1 data-i18n data-en="A quote you can print or save as PDF">عرض سعر تطبعه أو تحفظه PDF</h1>
+    <p class="muted" style="margin:0;max-width:62ch" data-i18n data-en="Built from what is in your cart right now. Prices are indicative until we confirm them on WhatsApp, and the quote number lets us find it again.">
+      مبني على اللي في سلتك دلوقتي. الأسعار استرشادية لحد ما نأكدها على واتساب، ورقم العرض بيسهل نلاقيه تاني.
+    </p>
+    <div class="cluster" style="margin-top:var(--sp-3)">
+      <button class="btn" type="button" data-quote-print>
+        <svg class="icon"><use href="#i-file"></use></svg>
+        <span data-i18n data-en="Print / save as PDF">اطبع / احفظ PDF</span>
+      </button>
+      <a class="btn btn--ghost" data-quote-wa href="https://wa.me/{{WA_NUMBER}}" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-whatsapp"></use></svg>
+        <span data-i18n data-en="Send it on WhatsApp">ابعته على واتساب</span>
+      </a>
+      <a class="btn btn--ghost" href="cart.html">
+        <svg class="icon"><use href="#i-cart"></use></svg>
+        <span data-i18n data-en="Back to cart">رجوع للسلة</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div id="quote-root" class="panel" style="max-width:900px;margin-inline:auto"></div>
+</section>

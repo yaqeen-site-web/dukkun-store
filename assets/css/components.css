@@ -414,3 +414,29 @@
   .campaign__in { justify-content: flex-start; text-align: start; }
   .campaign__cta { order: 3; }
 }
+
+/* ---------- printable quote ---------- */
+.quote { display: grid; gap: var(--sp-4); }
+.quote__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--line);
+}
+.quote__brand { font-size: var(--step-2); font-weight: 700; }
+.quote__meta { display: grid; gap: .35rem; font-size: var(--step--1); }
+.quote__meta > div { display: flex; gap: .5rem; justify-content: space-between; min-width: 12ch; }
+.quote__table { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+.quote__table th, .quote__table td {
+  text-align: start;
+  padding: .6rem .5rem;
+  border-bottom: 1px solid var(--line);
+}
+.quote__table thead th { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+.quote__table tfoot td { border-bottom: 0; border-top: 2px solid var(--line); padding-top: .8rem; }
+.quote__note { margin: 0; max-width: 70ch; }
+@media (max-width: 560px) {
+  .quote__table th:nth-child(3), .quote__table td:nth-child(3) { display: none; }
+}

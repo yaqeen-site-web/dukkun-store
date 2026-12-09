@@ -151,7 +151,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
      is unchanged; the versioned query string already busts caches per deploy. */
   const CSS_ORDER = [
     "fonts.css", "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
-    "components-3.css", "pages.css", "pages-2.css", "pages-3.css",
+    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css",
   ];
   const JS_ORDER = [
     "merchant.generated.js", "config.js", "catalog.js", "core.js", "ui.js",
