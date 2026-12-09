@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Server tests
+        run: npm test
+        working-directory: server
+      - name: Dependency audit (server has no runtime dependencies)
+        run: test "$(node -p "Object.keys(require('./server/package.json').dependencies||{}).length")" = "0"
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Catalogue validation builds the site
+        run: node tools/build.mjs

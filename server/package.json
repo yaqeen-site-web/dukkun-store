@@ -1,0 +1,16 @@
+{
+  "name": "dukkan-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dukkan storefront backend: orders, stock, auth with 2FA, signed payment webhooks. Zero runtime dependencies (Node 22+, built-in node:sqlite).",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --no-warnings index.mjs",
+    "seed": "node --no-warnings scripts/seed.mjs",
+    "create-admin": "node --no-warnings scripts/create-admin.mjs",
+    "backup": "node --no-warnings scripts/backup.mjs",
+    "restore-check": "node --no-warnings scripts/restore-check.mjs",
+    "test": "NODE_ENV=test LOG_LEVEL=silent node --no-warnings --test test/*.test.mjs"
+  }
+}
