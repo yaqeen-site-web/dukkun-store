@@ -2,7 +2,7 @@
 
 A complete, data-driven storefront built with plain HTML, CSS and JavaScript. Arabic first (RTL), English toggle, light and dark themes, client-side search and filtering, voice search, and a rules-based shopping assistant that answers from the catalog.
 
-Live: **{{LIVE_URL}}** · Catalog demo: 12 products · No build step needed to change products.
+Live: **https://yaqeen-site-web.github.io/dukkun-store/** · Repo: https://github.com/yaqeen-site-web/dukkun-store · Catalog demo: 12 products · No build step needed to change products.
 
 ---
 

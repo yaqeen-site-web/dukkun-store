@@ -193,8 +193,12 @@
 }
 @media (max-width: 940px) {
   .hero__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    padding-block: clamp(2rem, 1rem + 4vw, 3.5rem);
+  }
+  .hero__stats {
+    margin-top: var(--sp-6);
   }
   .hero__art {
     display: none;
@@ -560,5 +564,21 @@
   }
   .listing--account {
     grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+
+/* Tablet: keep the hero art, stacked under the copy, instead of an empty half */
+@media (min-width: 641px) and (max-width: 940px) {
+  .hero__art {
+    display: grid;
+    margin-top: var(--sp-8);
+  }
+  .hero__card {
+    max-width: 320px;
+    aspect-ratio: 1;
+  }
+  .hero__float--1,
+  .hero__float--2 {
+    display: none;
   }
 }
