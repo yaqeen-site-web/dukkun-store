@@ -1,6 +1,7 @@
 /* ==== merchant.generated.js ==== */
 /* generated from merchant.config.json by tools/build.mjs - do not edit */
 window.DUKKAN_MERCHANT = {
+  "demo": true,
   "brand": {
     "nameAr": "دكان",
     "nameEn": "Dukkan",
@@ -25,11 +26,11 @@ window.DUKKAN_MERCHANT = {
   },
   "contact": {
     "email": "hello@dukkan.example",
-    "phoneDisplay": "0127 347 4911",
+    "phoneDisplay": "010 0000 0000",
     "hoursAr": "السبت - الخميس، 10 صباحاً - 8 مساءً",
     "hoursEn": "Sat - Thu, 10am - 8pm",
-    "addressAr": "دمنهور، البحيرة، مصر",
-    "addressEn": "Damanhour, Beheira, Egypt"
+    "addressAr": "عنوان تجريبي، القاهرة، مصر",
+    "addressEn": "Sample address, Cairo, Egypt"
   },
   "money": {
     "freeShippingOver": 1500,
@@ -259,6 +260,7 @@ window.DUKKAN_MERCHANT = {
    Everything a shop owner would change lives here: brand, contact, money.
    ========================================================================== */
 window.DUKKAN_CONFIG = {
+  demo: false, // true = sample store: shows the demo notices and never opens WhatsApp
   brand: {
     nameAr: "دكان",
     nameEn: "Dukkan",
@@ -270,17 +272,17 @@ window.DUKKAN_CONFIG = {
   /* Orders are completed on WhatsApp: the cart builds the message, the buyer
      presses send in their own WhatsApp app. Change this number to go live. */
   whatsapp: {
-    number: "201273474911", // international format, no + and no leading 0
-    display: "0127 347 4911",
+    number: "201000000000", // international format, no + and no leading 0
+    display: "010 0000 0000",
   },
 
   contact: {
     email: "hello@dukkan.example",
-    phoneDisplay: "0127 347 4911",
+    phoneDisplay: "010 0000 0000",
     hoursAr: "السبت - الخميس، 10 صباحاً - 8 مساءً",
     hoursEn: "Sat - Thu, 10am - 8pm",
-    addressAr: "دمنهور، البحيرة، مصر",
-    addressEn: "Damanhour, Beheira, Egypt",
+    addressAr: "عنوان تجريبي، القاهرة، مصر",
+    addressEn: "Sample address, Cairo, Egypt",
   },
 
   money: {
@@ -2676,12 +2678,12 @@ document.addEventListener("click", (e) => {
             <div><svg class="icon"><use href="#i-shield"></use></svg> ${t("منتج أصلي، والدفع عند الاستلام", "Original product, pay on delivery")}</div>
             <div><svg class="icon"><use href="#i-return"></use></svg> ${t("استرجاع خلال 14 يوم", "14-day returns")}</div>
           </div>
-          <a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(
+          ${CFG.demo ? `<p class="small muted">${t("نص تجريبي: مواعيد التوصيل والضمان والاسترجاع هنا أمثلة مش وعود.", "Sample text: the delivery, warranty and return lines above are examples, not promises.")}</p>` : `<a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(
             t("استفسار عن: ", "Question about: ") + pName(p) + " (" + p.id + ")"
           )}" target="_blank" rel="noopener">
             <svg class="icon"><use href="#i-whatsapp"></use></svg>
             ${t("اسأل عن المنتج على واتساب", "Ask about this on WhatsApp")}
-          </a>
+          </a>`}
           <button class="btn btn--ghost btn--sm" type="button" data-open-assistant>
             <svg class="icon"><use href="#i-support"></use></svg>
             ${t("اسأل المساعد", "Ask the assistant")}
@@ -2934,6 +2936,11 @@ document.addEventListener("click", (e) => {
       const layout = $("#checkout-layout");
       if (layout) layout.hidden = true;
       const done = $("#order-done");
+      const demoSummary = CFG.demo
+        ? `<ul class="small" style="margin:0;padding:0;list-style:none;display:grid;gap:4px;text-align:start;width:100%">${order.items
+            .map((i) => `<li>${esc(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</li>`)
+            .join("")}<li><b>${t("الإجمالي: ", "Total: ")}${money(order.total)}</b></li></ul>`
+        : "";
       if (done) {
         done.hidden = false;
         done.innerHTML = emptyState(
@@ -3096,11 +3103,12 @@ document.addEventListener("click", (e) => {
          hand the buyer a visible link to the same message */
       let opened = null;
       try {
-        opened = window.open(url, "_blank", "noopener");
+        if (!CFG.demo) opened = window.open(url, "_blank", "noopener");
       } catch (e) {
         opened = null;
       }
-      const blocked = !opened || opened.closed === true;
+      const demo = !!CFG.demo;
+      const blocked = !demo && (!opened || opened.closed === true);
       if (!blocked) cart.clear();
       $("#checkout-layout").hidden = true;
       const done = $("#order-done");
@@ -3108,17 +3116,18 @@ document.addEventListener("click", (e) => {
       done.innerHTML = `
         <div class="panel" style="max-width:640px;margin-inline:auto;text-align:center;display:grid;gap:var(--sp-3);justify-items:center">
           <span class="empty__art" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
-          <h2 style="margin:0" data-i18n data-en="Order ready">الطلب جاهز</h2>
+          <h2 style="margin:0">${demo ? t("ملخص الطلب (تجريبي)", "Order summary (demo)") : t("الطلب جاهز", "Order ready")}</h2>
           <p class="muted" style="margin:0">${t(
-            "فتحنا لك واتساب والطلب مكتوب. دوس إرسال هناك، وإحنا هنرد عليك بالسعر النهائي ويوم التوصيل.",
-            "We opened WhatsApp with your order written out. Press send there, and we will reply with the final price and the delivery day."
+            demo ? "ده متجر تجريبي: الطلب ده ماتبعتش لأي حد ومش هيتنفذ ولا هيتحاسب عليه. دي صورة من الطلب بس." : "فتحنا لك واتساب والطلب مكتوب. دوس إرسال هناك، وإحنا هنرد عليك بالسعر النهائي ويوم التوصيل.",
+            demo ? "This is a demo store: this order was not sent to anyone and will not be fulfilled or charged. This is only a copy of the order." : "We opened WhatsApp with your order written out. Press send there, and we will reply with the final price and the delivery day."
           )}</p>
           <div class="badge badge--brand" style="font-size:var(--step-0);padding:.5em 1em">${esc(number)}</div>
+          ${demoSummary}
           <div class="cluster" style="justify-content:center">
-            <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">
+            ${demo ? "" : `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-whatsapp"></use></svg>
               ${t("افتح واتساب تاني", "Open WhatsApp again")}
-            </a>
+            </a>`}
             <a class="btn btn--ghost" href="order.html?number=${encodeURIComponent(number)}">
               <svg class="icon"><use href="#i-box"></use></svg>
               ${t("صفحة الطلب", "Order page")}
@@ -3382,9 +3391,9 @@ document.addEventListener("click", (e) => {
           <div class="small muted">${t("العنوان", "Address")}</div>
           <div>${esc(order.name)} · ${esc(order.phone)} · ${esc(order.governorate)}، ${esc(order.city)} · ${esc(order.address)}</div>
           <div class="cluster" style="margin-top:var(--sp-4)">
-            <a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(t("استفسار عن الطلب ", "Question about order ") + order.number)}" target="_blank" rel="noopener">
+            ${CFG.demo ? "" : `<a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(t("استفسار عن الطلب ", "Question about order ") + order.number)}" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-whatsapp"></use></svg> ${t("اسأل عن الطلب", "Ask about the order")}
-            </a>
+            </a>`}
           </div>
         </div>`;
     }
@@ -3424,6 +3433,10 @@ document.addEventListener("click", (e) => {
         bad = true;
       }
       if (bad) return;
+      if (CFG.demo) {
+        ui.toast(t("متجر تجريبي: الرسالة ماتبعتتش لحد", "Demo store: your message was not sent to anyone"), "warn");
+        return;
+      }
       const subject = $("#ct-subject").selectedOptions[0].textContent;
       const text = [t("رسالة من موقع دكان", "Message from the Dukkan site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
       window.open("https://wa.me/" + CFG.whatsapp.number + "?text=" + encodeURIComponent(text), "_blank", "noopener");

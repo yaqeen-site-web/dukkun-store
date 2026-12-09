@@ -122,6 +122,11 @@
       const layout = $("#checkout-layout");
       if (layout) layout.hidden = true;
       const done = $("#order-done");
+      const demoSummary = CFG.demo
+        ? `<ul class="small" style="margin:0;padding:0;list-style:none;display:grid;gap:4px;text-align:start;width:100%">${order.items
+            .map((i) => `<li>${esc(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</li>`)
+            .join("")}<li><b>${t("الإجمالي: ", "Total: ")}${money(order.total)}</b></li></ul>`
+        : "";
       if (done) {
         done.hidden = false;
         done.innerHTML = emptyState(
@@ -284,11 +289,12 @@
          hand the buyer a visible link to the same message */
       let opened = null;
       try {
-        opened = window.open(url, "_blank", "noopener");
+        if (!CFG.demo) opened = window.open(url, "_blank", "noopener");
       } catch (e) {
         opened = null;
       }
-      const blocked = !opened || opened.closed === true;
+      const demo = !!CFG.demo;
+      const blocked = !demo && (!opened || opened.closed === true);
       if (!blocked) cart.clear();
       $("#checkout-layout").hidden = true;
       const done = $("#order-done");
@@ -296,17 +302,18 @@
       done.innerHTML = `
         <div class="panel" style="max-width:640px;margin-inline:auto;text-align:center;display:grid;gap:var(--sp-3);justify-items:center">
           <span class="empty__art" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
-          <h2 style="margin:0" data-i18n data-en="Order ready">الطلب جاهز</h2>
+          <h2 style="margin:0">${demo ? t("ملخص الطلب (تجريبي)", "Order summary (demo)") : t("الطلب جاهز", "Order ready")}</h2>
           <p class="muted" style="margin:0">${t(
-            "فتحنا لك واتساب والطلب مكتوب. دوس إرسال هناك، وإحنا هنرد عليك بالسعر النهائي ويوم التوصيل.",
-            "We opened WhatsApp with your order written out. Press send there, and we will reply with the final price and the delivery day."
+            demo ? "ده متجر تجريبي: الطلب ده ماتبعتش لأي حد ومش هيتنفذ ولا هيتحاسب عليه. دي صورة من الطلب بس." : "فتحنا لك واتساب والطلب مكتوب. دوس إرسال هناك، وإحنا هنرد عليك بالسعر النهائي ويوم التوصيل.",
+            demo ? "This is a demo store: this order was not sent to anyone and will not be fulfilled or charged. This is only a copy of the order." : "We opened WhatsApp with your order written out. Press send there, and we will reply with the final price and the delivery day."
           )}</p>
           <div class="badge badge--brand" style="font-size:var(--step-0);padding:.5em 1em">${esc(number)}</div>
+          ${demoSummary}
           <div class="cluster" style="justify-content:center">
-            <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">
+            ${demo ? "" : `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-whatsapp"></use></svg>
               ${t("افتح واتساب تاني", "Open WhatsApp again")}
-            </a>
+            </a>`}
             <a class="btn btn--ghost" href="order.html?number=${encodeURIComponent(number)}">
               <svg class="icon"><use href="#i-box"></use></svg>
               ${t("صفحة الطلب", "Order page")}
@@ -570,9 +577,9 @@
           <div class="small muted">${t("العنوان", "Address")}</div>
           <div>${esc(order.name)} · ${esc(order.phone)} · ${esc(order.governorate)}، ${esc(order.city)} · ${esc(order.address)}</div>
           <div class="cluster" style="margin-top:var(--sp-4)">
-            <a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(t("استفسار عن الطلب ", "Question about order ") + order.number)}" target="_blank" rel="noopener">
+            ${CFG.demo ? "" : `<a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(t("استفسار عن الطلب ", "Question about order ") + order.number)}" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-whatsapp"></use></svg> ${t("اسأل عن الطلب", "Ask about the order")}
-            </a>
+            </a>`}
           </div>
         </div>`;
     }
@@ -612,6 +619,10 @@
         bad = true;
       }
       if (bad) return;
+      if (CFG.demo) {
+        ui.toast(t("متجر تجريبي: الرسالة ماتبعتتش لحد", "Demo store: your message was not sent to anyone"), "warn");
+        return;
+      }
       const subject = $("#ct-subject").selectedOptions[0].textContent;
       const text = [t("رسالة من موقع دكان", "Message from the Dukkan site"), t("الموضوع: ", "Subject: ") + subject, "", msg, "", name + " · " + phone].join("\n");
       window.open("https://wa.me/" + CFG.whatsapp.number + "?text=" + encodeURIComponent(text), "_blank", "noopener");

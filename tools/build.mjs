@@ -12,7 +12,7 @@
  *   { "title": "...", "desc": "...", "page": "home" }
  *   -->
  */
-import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
+import { readFile, writeFile, readdir, mkdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -153,7 +153,29 @@ async function main() {
         return `<a href="${esc2(n.url)}"${here ? ' aria-current="true"' : ""} data-i18n data-en="${esc2(n.en)}">${esc2(n.ar)}</a>`;
       }).join("") + `</nav>`
     : "";
+  const demo = !!merchant.demo;
+  const escA = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const demoBanner = demo
+    ? `<div class="demo-banner" role="note"><b data-i18n data-en="Demo store">متجر تجريبي</b><span data-i18n data-en="A sample shop on the platform. Products, prices and policies are sample text, and orders are not fulfilled.">متجر عرض على المنصة. المنتجات والأسعار والسياسات نص تجريبي، والطلبات مش بتتنفذ.</span></div>`
+    : "";
+  const noteHtml = (ar, en, arB, enB) =>
+    `<section class="wrap demo-note-wrap"><div class="notice notice--warn demo-note" role="note"><svg class="icon"><use href="#i-info"></use></svg><div><b data-i18n data-en="${escA(enB)}">${arB}</b><p class="small" style="margin:.35em 0 0" data-i18n data-en="${escA(en)}">${ar}</p></div></div></section>`;
+  const POLICY = new Set(["shipping.html", "faq.html", "about.html", "terms.html", "privacy.html", "index.html", "index-b.html", "brand.html", "onboarding.html"]);
+  const COMMERCE = new Set(["cart.html", "checkout.html", "order.html", "track.html", "quote.html", "contact.html", "account.html"]);
+  const demoBody = (file, body) => {
+    if (!demo) return body;
+    let note = "";
+    if (COMMERCE.has(file))
+      note = noteHtml("الطلب هنا مابيتبعتش لأي حد ومفيش شحن ولا دفع. الصفحة بتوريك الشكل بس.", "Nothing here is sent to anyone: no shipping, no payment. This page only shows how it works.", "ده متجر تجريبي", "This is a demo store");
+    else if (POLICY.has(file))
+      note = noteHtml("مواعيد التوصيل والضمان والاسترجاع والأسعار في الصفحة دي أمثلة مش وعود.", "Delivery times, warranty, return terms and prices on this page are sample text, not promises.", "نص تجريبي", "Sample text");
+    if (!note) return body;
+    if (file.startsWith("index")) return body.includes('<section class="trust"') ? body.replace('<section class="trust"', note + '\n<section class="trust"') : note + body;
+    const i = body.indexOf("</section>");
+    return i < 0 ? note + body : body.slice(0, i + 10) + "\n" + note + body.slice(i + 10);
+  };
   const brandTokens = {
+    "{{DEMO_BANNER}}": demoBanner,
     "{{NETWORK}}": networkHtml,
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
@@ -209,7 +231,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
      is unchanged; the versioned query string already busts caches per deploy. */
   const CSS_ORDER = [
     "fonts.css", "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
-    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css", "footer-network.css",
+    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css", "footer-network.css", "demo.css",
   ];
   const JS_ORDER = [
     "merchant.generated.js", "config.js", "catalog.js", "core.js", "ui.js",
@@ -350,7 +372,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
       .replace(/\{\{TITLE\}\}/g, meta.title ?? "دكان")
       .replace(/\{\{DESC\}\}/g, meta.desc ?? "")
       .replace(/\{\{PAGE\}\}/g, meta.page ?? "")
-      .replace(/\{\{CONTENT\}\}/g, body)
+      .replace(/\{\{CONTENT\}\}/g, () => demoBody(file, body))
       .replace(/\{\{EXTRA_HEAD\}\}/g, meta.head ?? "")
       .replace(/\{\{CANONICAL\}\}/g, siteUrl ? siteUrl + (meta.output ?? file) : "")
       .replace(/\{\{OG_IMAGE\}\}/g, ogImage)
@@ -406,6 +428,12 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
     const ldText = JSON.stringify(ldGraph).replace(/</g, "\\u003c");
     const ldHash = "'sha256-" + crypto2.createHash("sha256").update(ldText).digest("base64") + "'";
     html = html.replace("{{LD_HASH}}", ldHash).replace("{{JSONLD}}", ldText);
+    if (demo) {
+      html = html
+        .split('href="https://wa.me/{{WA_NUMBER}}" target="_blank" rel="noopener"').join('href="contact.html"')
+        .split('https://wa.me/{{WA_NUMBER}}').join("contact.html")
+        .split("tel:+{{WA_NUMBER}}").join("contact.html");
+    }
     for (const [tok, val] of Object.entries(brandTokens)) html = html.split(tok).join(val);
 
     const outName = meta.output ?? file;
@@ -426,6 +454,8 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
   const productPage = await read(path.join(ROOT, "product.html"));
   const escAttr = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const productFiles = [];
+  /* stale product pages from an earlier catalogue must not stay deployed */
+  await rm(path.join(ROOT, "p"), { recursive: true, force: true });
   if (products.length) await mkdir(path.join(ROOT, "p"), { recursive: true });
   for (const p of products) {
     const url = siteUrl + "p/" + p.id + ".html";

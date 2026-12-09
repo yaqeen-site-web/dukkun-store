@@ -1,5 +1,6 @@
 /* generated from merchant.config.json by tools/build.mjs - do not edit */
 window.DUKKAN_MERCHANT = {
+  "demo": true,
   "brand": {
     "nameAr": "دار",
     "nameEn": "Dar",
@@ -24,11 +25,11 @@ window.DUKKAN_MERCHANT = {
   },
   "contact": {
     "email": "hello@dukkan.example",
-    "phoneDisplay": "0127 347 4911",
+    "phoneDisplay": "010 0000 0000",
     "hoursAr": "السبت - الخميس، 10 صباحاً - 8 مساءً",
     "hoursEn": "Sat - Thu, 10am - 8pm",
-    "addressAr": "دمنهور، البحيرة، مصر",
-    "addressEn": "Damanhour, Beheira, Egypt"
+    "addressAr": "عنوان تجريبي، القاهرة، مصر",
+    "addressEn": "Sample address, Cairo, Egypt"
   },
   "money": {
     "freeShippingOver": 800,

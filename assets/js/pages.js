@@ -654,12 +654,12 @@
             <div><svg class="icon"><use href="#i-shield"></use></svg> ${t("منتج أصلي، والدفع عند الاستلام", "Original product, pay on delivery")}</div>
             <div><svg class="icon"><use href="#i-return"></use></svg> ${t("استرجاع خلال 14 يوم", "14-day returns")}</div>
           </div>
-          <a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(
+          ${CFG.demo ? `<p class="small muted">${t("نص تجريبي: مواعيد التوصيل والضمان والاسترجاع هنا أمثلة مش وعود.", "Sample text: the delivery, warranty and return lines above are examples, not promises.")}</p>` : `<a class="btn btn--ghost btn--sm" href="https://wa.me/${CFG.whatsapp.number}?text=${encodeURIComponent(
             t("استفسار عن: ", "Question about: ") + pName(p) + " (" + p.id + ")"
           )}" target="_blank" rel="noopener">
             <svg class="icon"><use href="#i-whatsapp"></use></svg>
             ${t("اسأل عن المنتج على واتساب", "Ask about this on WhatsApp")}
-          </a>
+          </a>`}
           <button class="btn btn--ghost btn--sm" type="button" data-open-assistant>
             <svg class="icon"><use href="#i-support"></use></svg>
             ${t("اسأل المساعد", "Ask the assistant")}

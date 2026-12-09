@@ -92,6 +92,9 @@
     </div>`;
 
   const wa = $("[data-quote-wa]");
-  if (wa) wa.href = "https://wa.me/" + CFG.whatsapp.number + "?text=" + waText;
+  if (wa) {
+    if (CFG.demo) wa.hidden = true;
+    else wa.href = "https://wa.me/" + CFG.whatsapp.number + "?text=" + waText;
+  }
   $("[data-quote-print]")?.addEventListener("click", () => window.print());
 })();

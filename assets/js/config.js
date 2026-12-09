@@ -3,6 +3,7 @@
    Everything a shop owner would change lives here: brand, contact, money.
    ========================================================================== */
 window.DUKKAN_CONFIG = {
+  demo: false, // true = sample store: shows the demo notices and never opens WhatsApp
   brand: {
     nameAr: "دكان",
     nameEn: "Dukkan",
@@ -14,17 +15,17 @@ window.DUKKAN_CONFIG = {
   /* Orders are completed on WhatsApp: the cart builds the message, the buyer
      presses send in their own WhatsApp app. Change this number to go live. */
   whatsapp: {
-    number: "201273474911", // international format, no + and no leading 0
-    display: "0127 347 4911",
+    number: "201000000000", // international format, no + and no leading 0
+    display: "010 0000 0000",
   },
 
   contact: {
     email: "hello@dukkan.example",
-    phoneDisplay: "0127 347 4911",
+    phoneDisplay: "010 0000 0000",
     hoursAr: "السبت - الخميس، 10 صباحاً - 8 مساءً",
     hoursEn: "Sat - Thu, 10am - 8pm",
-    addressAr: "دمنهور، البحيرة، مصر",
-    addressEn: "Damanhour, Beheira, Egypt",
+    addressAr: "عنوان تجريبي، القاهرة، مصر",
+    addressEn: "Sample address, Cairo, Egypt",
   },
 
   money: {

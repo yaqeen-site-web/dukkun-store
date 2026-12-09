@@ -92,7 +92,13 @@
       </ol>
 
 ${
-        idx <= 1
+        CFG.demo
+          ? `<div class="notice notice--warn">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <div><b>${t("طلب تجريبي", "Demo order")}</b>
+        <p class="small" style="margin:.35em 0 0">${t("ده متجر تجريبي: الطلب ده مش هيتأكد ومش هيتشحن ومحدش هيتواصل معاك بخصوصه.", "This is a demo store: this order will not be confirmed or shipped, and nobody will contact you about it.")}</p></div>
+      </div>`
+          : idx <= 1
           ? `      <div class="notice notice--warn">
         <svg class="icon"><use href="#i-info"></use></svg>
         <div>
