@@ -30,6 +30,52 @@
   const CAT_IDS = (window.DUKKAN_CATEGORIES || []).map((c) => c.id);
   const BRAND_IDS = (window.DUKKAN_BRANDS || []).map((b) => b.id);
 
+  /* ---------- value normalisation ----------
+     Merchants paste from Excel: Arabic-Indic digits, "54,900 EGP", a category
+     typed in Arabic, invisible RTL marks. Everything is cleaned here once, so
+     every row downstream sees the same shape. */
+  const NAME_INDEX = (() => {
+    const idx = [];
+    (window.DUKKAN_CATEGORIES || []).forEach((c) => idx.push({ id: c.id, names: [c.ar, c.en, c.name] }));
+    (window.DUKKAN_BRANDS || []).forEach((b) => idx.push({ id: b.id, names: [b.ar, b.en, b.name] }));
+    return idx;
+  })();
+  const toAsciiDigits = (v) =>
+    String(v == null ? "" : v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => {
+      const c = d.charCodeAt(0);
+      return String(c >= 0x06f0 ? c - 0x06f0 : c - 0x0660);
+    });
+  const cleanText = (v) =>
+    toAsciiDigits(v)
+      .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  /* "54,900" / "54.900,50" / "٥٤٩٠٠" / "54 900 EGP" all land on a number */
+  const toNumber = (v) => {
+    let s = toAsciiDigits(v).replace(/[^\d.,-]/g, "");
+    if (!s) return NaN;
+    const comma = s.lastIndexOf(",");
+    const dot = s.lastIndexOf(".");
+    if (comma > -1 && dot > -1) {
+      s = comma > dot ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+    } else if (comma > -1) {
+      s = /,\d{3}(?!\d)/.test(s) ? s.replace(/,/g, "") : s.replace(",", ".");
+    }
+    return Number(s);
+  };
+  /* an id, its slug, or the category/brand typed in Arabic or English */
+  const matchId = (value, ids) => {
+    const raw = cleanText(value).toLowerCase();
+    if (!raw) return "";
+    const slug = raw.replace(/[\s_]+/g, "-");
+    if (ids.includes(raw)) return raw;
+    if (ids.includes(slug)) return slug;
+    const hit = NAME_INDEX.find(
+      (entry) => ids.includes(entry.id) && entry.names.some((n) => n && cleanText(n).toLowerCase() === raw)
+    );
+    return hit ? hit.id : raw;
+  };
+
   const HEADER_MAP = {
     id: "id",
     sku: "sku",
@@ -112,47 +158,46 @@
     const warnings = [];
     const p = {};
 
-    p.id = String(raw.id || "").trim().toLowerCase().replace(/\s+/g, "-");
+    p.id = cleanText(raw.id || "").toLowerCase().replace(/[\s_]+/g, "-");
     if (!p.id) errors.push(t("id ناقص", "id is missing"));
     else if (!/^[a-z0-9][a-z0-9-_]{1,60}$/.test(p.id)) errors.push(t("id لازم يكون حروف إنجليزي وأرقام وشرطات", "id must be lowercase letters, digits, - or _"));
 
-    p.name = String(raw.name || "").trim();
+    p.name = cleanText(raw.name || "");
     if (p.name.length < 3) errors.push(t("name ناقص", "name is missing"));
 
-    p.name_en = String(raw.name_en || "").trim() || p.name;
+    p.name_en = cleanText(raw.name_en || "") || p.name;
 
-    p.category = String(raw.category || "").trim().toLowerCase();
+    p.category = matchId(raw.category, CAT_IDS);
     if (!p.category) errors.push(t("category ناقص", "category is missing"));
     else if (!CAT_IDS.includes(p.category)) errors.push(t("قسم مش معروف: ", "unknown category: ") + p.category);
 
-    p.brand = String(raw.brand || "").trim().toLowerCase();
+    p.brand = matchId(raw.brand, BRAND_IDS);
     if (!p.brand) errors.push(t("brand ناقص", "brand is missing"));
     else if (!BRAND_IDS.includes(p.brand)) errors.push(t("ماركة مش معروفة: ", "unknown brand: ") + p.brand);
 
-    p.price = Number(String(raw.price).replace(/[^\d.]/g, ""));
+    p.price = toNumber(raw.price);
     if (!Number.isFinite(p.price) || p.price <= 0) errors.push(t("price لازم رقم أكبر من صفر", "price must be a number above zero"));
 
-    const oldRaw = String(raw.old_price || "").replace(/[^\d.]/g, "");
-    p.old_price = oldRaw ? Number(oldRaw) : null;
+    p.old_price = toNumber(raw.old_price);
     if (p.old_price && p.old_price <= p.price) {
       warnings.push(t("old_price أقل من السعر، هيتشال", "old_price is not above price, dropped"));
       p.old_price = null;
     }
 
-    p.stock = Number(String(raw.stock).replace(/[^\d-]/g, ""));
+    p.stock = toNumber(raw.stock);
     if (!Number.isFinite(p.stock) || p.stock < 0) {
       errors.push(t("stock لازم رقم صفر أو أكبر", "stock must be zero or more"));
       p.stock = 0;
     }
 
-    p.rating = Number(raw.rating) || 0;
+    p.rating = toNumber(raw.rating) || 0;
     if (p.rating > 5) {
       warnings.push(t("rating أكبر من 5، اتصغر لـ 5", "rating above 5, clamped to 5"));
       p.rating = 5;
     }
-    p.reviews = Number(raw.reviews) || 0;
+    p.reviews = toNumber(raw.reviews) || 0;
 
-    p.sku = String(raw.sku || "").trim() || p.id.toUpperCase();
+    p.sku = cleanText(raw.sku || "") || p.id.toUpperCase();
 
     const splitList = (v) =>
       Array.isArray(v)
@@ -162,7 +207,7 @@
             .map((x) => x.trim())
             .filter(Boolean);
 
-    p.tags = splitList(raw.tags);
+    p.tags = splitList(raw.tags).map((x) => cleanText(x)).filter(Boolean);
     p.images = Array.isArray(raw.images) ? raw.images : splitList(raw.images);
     if (!p.images.length) {
       p.images = ["assets/img/p/" + (p.id || "x") + "-1.svg"];
@@ -184,8 +229,8 @@
     }
     p.specs = specs;
 
-    p.description = String(raw.description || "").trim() || p.name;
-    p.description_en = String(raw.description_en || "").trim() || p.name_en;
+    p.description = cleanText(raw.description || "") || p.name;
+    p.description_en = cleanText(raw.description_en || "") || p.name_en;
     p.demo = false;
     p._row = index + 2;
 
