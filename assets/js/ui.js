@@ -116,6 +116,14 @@
   $$("[data-search-form]").forEach((form) => {
     const input = form.querySelector('input[type="search"]');
     const box = form.parentElement.querySelector(".suggest");
+    if (box) {
+      box.setAttribute("role", "listbox");
+      box.id = box.id || "search-suggest";
+      input.setAttribute("aria-autocomplete", "list");
+      input.setAttribute("aria-controls", "search-suggest");
+      input.setAttribute("aria-expanded", "false");
+    }
+    const setExpanded = (on) => input.setAttribute("aria-expanded", on ? "true" : "false");
     const catSel = form.querySelector("select");
     if (!input || !box) return;
 
@@ -124,15 +132,17 @@
       if (q.length < 2) {
         box.innerHTML = "";
         box.hidden = true;
+        setExpanded(false);
         return;
       }
       const hits = search(q).slice(0, 6);
       if (!hits.length) {
         box.innerHTML =
           '<div class="suggest__group">' + t("مفيش نتايج", "No results") + "</div>" +
-          '<button type="button" class="suggest__item" data-suggest-query="' + esc(q) + '">' +
+          '<button type="button" role="option" aria-selected="false" class="suggest__item" data-suggest-query="' + esc(q) + '">' +
           t("ابحث عن كل حاجة فيها", "Search everywhere for") + " &laquo;" + esc(q) + "&raquo;</button>";
         box.hidden = false;
+        setExpanded(true);
         return;
       }
       box.innerHTML =
@@ -140,12 +150,13 @@
         hits
           .map(
             (p) =>
-              '<button type="button" class="suggest__item" data-suggest-id="' + esc(p.id) + '">' +
+              '<button type="button" role="option" aria-selected="false" class="suggest__item" data-suggest-id="' + esc(p.id) + '">' +
               '<img src="' + esc(p.images[0]) + '" alt="" width="38" height="38" loading="lazy">' +
               '<span class="meta"><b>' + esc(pName(p)) + "</b><span>" + money(p.price) + "</span></span></button>"
           )
           .join("");
       box.hidden = false;
+      setExpanded(true);
     };
     input.addEventListener("input", window.DK.debounce(render, 140));
     input.addEventListener("focus", render);

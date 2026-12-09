@@ -171,8 +171,7 @@ window.DUKKAN_MERCHANT = {
   },
   "admin": {
     "enabled": false,
-    "passphrase": "",
-    "note": "Static demo: the importer runs in the browser only. Set enabled=true for a demo, and put the page behind real auth before a production backend is attached."
+    "note": "The importer runs in the browser only. It is a local tool for the merchant, not a server login: there is no password check here, so switch admin.enabled off in any public deployment."
   },
   "site": {
     "url": "https://yaqeen-site-web.github.io/dukkun-store/",

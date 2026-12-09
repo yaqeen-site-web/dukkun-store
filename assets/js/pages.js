@@ -574,13 +574,13 @@
         </div>
 
         <div>
-          <div class="tabs" role="tablist">
-            <button class="tab" role="tab" aria-selected="true" data-tab="specs">${t("المواصفات", "Specs")}</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="desc">${t("الوصف", "Description")}</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="reviews">${t("التقييمات", "Reviews")} (${p.reviews})</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="ship">${t("الشحن والاسترجاع", "Shipping")}</button>
+          <div class="tabs" role="tablist" aria-label="${t("تفاصيل المنتج", "Product details")}">
+            <button class="tab" id="tab-specs" role="tab" aria-selected="true" aria-controls="panel-specs" tabindex="0" data-tab="specs">${t("المواصفات", "Specs")}</button>
+            <button class="tab" id="tab-desc" role="tab" aria-selected="false" aria-controls="panel-desc" tabindex="-1" data-tab="desc">${t("الوصف", "Description")}</button>
+            <button class="tab" id="tab-reviews" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-tab="reviews">${t("التقييمات", "Reviews")} (${p.reviews})</button>
+            <button class="tab" id="tab-ship" role="tab" aria-selected="false" aria-controls="panel-ship" tabindex="-1" data-tab="ship">${t("الشحن والاسترجاع", "Shipping")}</button>
           </div>
-          <div class="tabpanel" data-panel="specs">
+          <div class="tabpanel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" tabindex="0" data-panel="specs">
             <dl class="specs">
               ${(p.specs || []).map((row) => {
                 const [k, v] = specPair(row);
@@ -590,8 +590,8 @@
               <dt>${t("الماركة", "Brand")}</dt><dd>${esc(brandName(p.brand))}</dd>
             </dl>
           </div>
-          <div class="tabpanel" data-panel="desc" hidden><p class="pdp__desc">${esc(pDesc(p))}</p></div>
-          <div class="tabpanel" data-panel="reviews" hidden>
+          <div class="tabpanel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc" tabindex="0" data-panel="desc" hidden><p class="pdp__desc">${esc(pDesc(p))}</p></div>
+          <div class="tabpanel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" data-panel="reviews" hidden>
             ${[
               { n: t("محمود ع.", "Mahmoud A."), r: 5, txt: t("وصل في يومين والتغليف ممتاز، زي الوصف بالظبط.", "Arrived in two days, well packed, exactly as described.") },
               { n: t("سارة م.", "Sara M."), r: 4, txt: t("المنتج كويس جداً، بس كنت عايزة لون تاني.", "Very good product, I just wanted another colour.") },
@@ -605,7 +605,7 @@
               .join("")}
             <p class="small muted" style="margin-top:1rem">${t("التقييمات دي عيّنة توضيحية للتصميم.", "These reviews are sample content for the design.")}</p>
           </div>
-          <div class="tabpanel" data-panel="ship" hidden>
+          <div class="tabpanel" role="tabpanel" id="panel-ship" aria-labelledby="tab-ship" tabindex="0" data-panel="ship" hidden>
             <ul style="display:grid;gap:8px;padding-inline-start:1.2rem;list-style:disc">
               <li>${t("التوصيل للقاهرة والجيزة والإسكندرية خلال 24-48 ساعة.", "Cairo, Giza and Alexandria: 24-48 hours.")}</li>
               <li>${t("باقي المحافظات من 2 لـ 4 أيام عمل.", "Other governorates: 2-4 working days.")}</li>
@@ -635,11 +635,31 @@
       })
     );
 
-    // tabs
-    $$(".tab").forEach((tab) =>
-      tab.addEventListener("click", () => {
-        $$(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === tab)));
-        $$("[data-panel]").forEach((panel) => (panel.hidden = panel.dataset.panel !== tab.dataset.tab));
+    // tabs: one tab in the tab order, arrows move between them (WAI-ARIA tabs pattern)
+    const activateTab = (tab) => {
+      $$(".tab").forEach((x) => {
+        const on = x === tab;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+      });
+      $$("[data-panel]").forEach((panel) => (panel.hidden = panel.dataset.panel !== tab.dataset.tab));
+    };
+    const tabs = $$(".tab");
+    tabs.forEach((tab, i) =>
+      tab.addEventListener("click", () => activateTab(tab))
+    );
+    tabs.forEach((tab, i) =>
+      tab.addEventListener("keydown", (e) => {
+        const last = tabs.length - 1;
+        let next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = i === last ? 0 : i + 1;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = i === 0 ? last : i - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = last;
+        if (next === null) return;
+        e.preventDefault();
+        activateTab(tabs[next]);
+        tabs[next].focus();
       })
     );
 
