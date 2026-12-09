@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="600" height="600" role="img" aria-label="bosch-brake-pads-front">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(22 26% 96%)"/>
+      <stop offset="1" stop-color="hsl(22 20% 87%)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="hsl(22 70% 62%)" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="hsl(22 70% 62%)" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <circle cx="120" cy="104" r="86" fill="url(#glow)"/>
+  <ellipse cx="120" cy="196" rx="66" ry="9" fill="hsl(22 30% 40%)" opacity="0.08" filter="url(#soft)"/>
+  <g transform="translate(120 118) scale(0.82) translate(-120 -118)" fill="none" stroke="hsl(22 34% 28%)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 150a58 58 0 0 1 116 0Z"/><path d="M56 150h128"/><path d="M84 150v14m72-14v14"/><path d="M96 120a26 26 0 0 1 48 0"/>
+  </g>
+  <circle cx="40" cy="42" r="3" fill="hsl(22 55% 60%)" opacity="0.5"/>
+  <text x="20" y="222" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.6" fill="hsl(22 26% 34%)" opacity="0.8">BOSCH · BP1234</text>
+</svg>
