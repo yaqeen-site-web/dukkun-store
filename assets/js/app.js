@@ -1912,6 +1912,32 @@ document.addEventListener("click", (e) => {
   }
 
   /* ---------- home ---------- */
+
+  /* brands index: every brand in the catalogue with its live item count */
+  function renderBrands() {
+    const host = $("[data-brands]");
+    if (!host) return;
+    const products = getCatalog();
+    const list = window.DUKKAN_BRANDS || [];
+    host.innerHTML = list
+      .map((b) => {
+        const items = products.filter((p) => p.brand === b.id);
+        if (!items.length) return "";
+        const from = Math.min(...items.map((p) => p.price));
+        return `<a class="card reveal" href="search.html?brand=${esc(b.id)}" style="text-decoration:none;display:grid;gap:var(--sp-2)">
+          <div style="font-weight:700;font-size:var(--step-1)">${esc(brandName(b.id))}</div>
+          <div class="small muted">${items.length} ${t("منتج", "products")} · ${t("من", "from")} ${money(from)}</div>
+          <div class="cluster" style="gap:.35rem;flex-wrap:wrap">
+            ${items
+              .slice(0, 3)
+              .map((p) => `<img src="${esc(p.images[1] || p.images[0])}" alt="" width="44" height="44" loading="lazy" style="border-radius:8px;object-fit:cover" />`)
+              .join("")}
+          </div>
+        </a>`;
+      })
+      .join("");
+  }
+
   /* merchant-authored testimonials: name, city, stars, quote, optional product */
   function renderTestimonials() {
     const host = $("[data-testimonials]");
@@ -2609,6 +2635,7 @@ document.addEventListener("click", (e) => {
     } catch (e) {}
     if (PAGE === "home") renderHome();
     if (PAGE === "home-b") renderHomeB();
+    if (PAGE === "brands") renderBrands();
     if (PAGE === "category" || PAGE === "search") renderCategoryOrSearch();
     if (PAGE === "product") renderProduct();
   });
