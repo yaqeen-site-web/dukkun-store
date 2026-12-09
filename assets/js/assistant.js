@@ -58,7 +58,7 @@
   function productCard(p) {
     return `<div class="msg__card">
       <img src="${esc(p.images[0])}" alt="" width="52" height="52" loading="lazy" />
-      <span class="meta"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a>
+      <span class="meta"><a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>
       <span>${money(p.price)} · ${p.stock > 0 ? t("متوفر", "in stock") : t("نفد", "sold out")}</span></span>
     </div>`;
   }

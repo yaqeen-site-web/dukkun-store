@@ -459,7 +459,7 @@
 
   /* ---------- product detail ---------- */
   function renderProduct() {
-    const id = new URLSearchParams(location.search).get("id");
+    const id = (document.body.dataset && document.body.dataset.productId) || new URLSearchParams(location.search).get("id");
     const p = productById(id);
     const host = $("#pdp");
     if (!host) return;

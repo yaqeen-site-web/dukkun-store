@@ -43,7 +43,7 @@
         <article class="cart-item" data-line="${esc(it.id)}">
           <img class="cart-item__img" src="${esc(it.product.images[0])}" alt="" width="104" height="104" loading="lazy" />
           <div class="cart-item__main">
-            <a href="product.html?id=${encodeURIComponent(it.id)}">${esc(pName(it.product))}</a>
+            <a href="${DK.productUrl(it.id)}">${esc(pName(it.product))}</a>
             <span class="small muted">${esc(brandName(it.product.brand))} · ${esc(it.product.sku)}</span>
             <div class="cart-item__actions">
               <div class="qty">
@@ -397,7 +397,7 @@
               .map(
                 (p) => `<th>
               <img src="${esc(p.images[0])}" alt="" width="100" height="100" loading="lazy" />
-              <div style="font-weight:700;margin-bottom:4px"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a></div>
+              <div style="font-weight:700;margin-bottom:4px"><a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a></div>
               <button class="link-btn" type="button" data-compare-remove="${esc(p.id)}">
                 <svg class="icon"><use href="#i-trash"></use></svg> ${t("شيل", "Remove")}
               </button>

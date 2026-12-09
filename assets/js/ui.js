@@ -152,7 +152,7 @@
     box.addEventListener("click", (e) => {
       const item = e.target.closest("[data-suggest-id]");
       if (item) {
-        location.href = "product.html?id=" + encodeURIComponent(item.dataset.suggestId);
+        location.href = DK.productUrl(item.dataset.suggestId);
         return;
       }
       const q = e.target.closest("[data-suggest-query]");

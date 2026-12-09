@@ -954,6 +954,13 @@ window.DUKKAN_CATALOG = [
   /* ---------- money ---------- */
   const fmt = new Intl.NumberFormat("en-US");
   /* delivery zone for a governorate: fees, ETA and the carrier note */
+  /* canonical product URL: static page under /p/ so crawlers get real HTML.
+     Pages generated inside /p/ carry data-root="../" on <body>. */
+  function productUrl(id) {
+    const root = (document.body && document.body.dataset && document.body.dataset.root) || "";
+    return root + "p/" + encodeURIComponent(id) + ".html";
+  }
+
   function zoneFor(gov) {
     const zones = (CFG.deliveryZones || []);
     const hit = zones.find((z) => (z.governorates || []).indexOf(gov) >= 0);
@@ -1301,7 +1308,7 @@ window.DUKKAN_CATALOG = [
         </div>
         <div class="pcard__body">
           <span class="pcard__brand">${esc(brandName(p.brand))}</span>
-          <h3 class="pcard__title"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a></h3>
+          <h3 class="pcard__title"><a href="${productUrl(p.id)}">${esc(pName(p))}</a></h3>
           <div class="pcard__rate">${ui.stars(p.rating)} <span>${p.rating.toFixed(1)} (${p.reviews})</span></div>
           <div class="pcard__price">
             <span class="price">${money(p.price)}</span>
@@ -1334,6 +1341,7 @@ window.DUKKAN_CATALOG = [
     applyLang,
     money,
     zoneFor,
+    productUrl,
     discountPct,
     cart,
     wishlist,
@@ -1512,7 +1520,7 @@ window.DUKKAN_CATALOG = [
     box.addEventListener("click", (e) => {
       const item = e.target.closest("[data-suggest-id]");
       if (item) {
-        location.href = "product.html?id=" + encodeURIComponent(item.dataset.suggestId);
+        location.href = DK.productUrl(item.dataset.suggestId);
         return;
       }
       const q = e.target.closest("[data-suggest-query]");
@@ -2082,7 +2090,7 @@ document.addEventListener("click", (e) => {
 
   /* ---------- product detail ---------- */
   function renderProduct() {
-    const id = new URLSearchParams(location.search).get("id");
+    const id = (document.body.dataset && document.body.dataset.productId) || new URLSearchParams(location.search).get("id");
     const p = productById(id);
     const host = $("#pdp");
     if (!host) return;
@@ -2325,7 +2333,7 @@ document.addEventListener("click", (e) => {
         <article class="cart-item" data-line="${esc(it.id)}">
           <img class="cart-item__img" src="${esc(it.product.images[0])}" alt="" width="104" height="104" loading="lazy" />
           <div class="cart-item__main">
-            <a href="product.html?id=${encodeURIComponent(it.id)}">${esc(pName(it.product))}</a>
+            <a href="${DK.productUrl(it.id)}">${esc(pName(it.product))}</a>
             <span class="small muted">${esc(brandName(it.product.brand))} · ${esc(it.product.sku)}</span>
             <div class="cart-item__actions">
               <div class="qty">
@@ -2679,7 +2687,7 @@ document.addEventListener("click", (e) => {
               .map(
                 (p) => `<th>
               <img src="${esc(p.images[0])}" alt="" width="100" height="100" loading="lazy" />
-              <div style="font-weight:700;margin-bottom:4px"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a></div>
+              <div style="font-weight:700;margin-bottom:4px"><a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a></div>
               <button class="link-btn" type="button" data-compare-remove="${esc(p.id)}">
                 <svg class="icon"><use href="#i-trash"></use></svg> ${t("شيل", "Remove")}
               </button>
@@ -2991,7 +2999,7 @@ document.addEventListener("click", (e) => {
   function productCard(p) {
     return `<div class="msg__card">
       <img src="${esc(p.images[0])}" alt="" width="52" height="52" loading="lazy" />
-      <span class="meta"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a>
+      <span class="meta"><a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>
       <span>${money(p.price)} · ${p.stock > 0 ? t("متوفر", "in stock") : t("نفد", "sold out")}</span></span>
     </div>`;
   }

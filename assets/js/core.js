@@ -86,6 +86,13 @@
   /* ---------- money ---------- */
   const fmt = new Intl.NumberFormat("en-US");
   /* delivery zone for a governorate: fees, ETA and the carrier note */
+  /* canonical product URL: static page under /p/ so crawlers get real HTML.
+     Pages generated inside /p/ carry data-root="../" on <body>. */
+  function productUrl(id) {
+    const root = (document.body && document.body.dataset && document.body.dataset.root) || "";
+    return root + "p/" + encodeURIComponent(id) + ".html";
+  }
+
   function zoneFor(gov) {
     const zones = (CFG.deliveryZones || []);
     const hit = zones.find((z) => (z.governorates || []).indexOf(gov) >= 0);
@@ -433,7 +440,7 @@
         </div>
         <div class="pcard__body">
           <span class="pcard__brand">${esc(brandName(p.brand))}</span>
-          <h3 class="pcard__title"><a href="product.html?id=${encodeURIComponent(p.id)}">${esc(pName(p))}</a></h3>
+          <h3 class="pcard__title"><a href="${productUrl(p.id)}">${esc(pName(p))}</a></h3>
           <div class="pcard__rate">${ui.stars(p.rating)} <span>${p.rating.toFixed(1)} (${p.reviews})</span></div>
           <div class="pcard__price">
             <span class="price">${money(p.price)}</span>
@@ -466,6 +473,7 @@
     applyLang,
     money,
     zoneFor,
+    productUrl,
     discountPct,
     cart,
     wishlist,

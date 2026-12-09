@@ -258,6 +258,82 @@ async function main() {
     built.push(outName);
   }
 
+  /* ---------- static product pages ----------
+     One real HTML file per product under /p/, with its own title, description,
+     canonical and Product/Offer structured data, so a crawler and a link
+     preview get the product without running the app. The page still boots the
+     app: <body data-product-id> tells it which product to render. */
+  const catSrc = await read(path.join(ROOT, "assets", "js", "catalog.js"));
+  const catWin = {};
+  new Function("window", catSrc)(catWin);
+  const products = catWin.DUKKAN_CATALOG || [];
+  const brands = catWin.DUKKAN_BRANDS || [];
+  const productPage = await read(path.join(ROOT, "product.html"));
+  const escAttr = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const productFiles = [];
+  if (products.length) await mkdir(path.join(ROOT, "p"), { recursive: true });
+  for (const p of products) {
+    const url = siteUrl + "p/" + p.id + ".html";
+    const img = siteUrl + ((p.images && p.images[0]) || "");
+    const title = `${p.name} | ${merchant.brand.nameAr}`;
+    const desc = String(p.description || p.description_en || "").slice(0, 155);
+    const brandName = (brands.find((x) => x.id === p.brand) || {}).ar || p.brand || "";
+    const ld = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          name: p.name,
+          alternateName: p.name_en,
+          description: p.description || p.description_en,
+          image: (p.images || []).map((i) => siteUrl + i),
+          sku: p.sku || p.id,
+          brand: { "@type": "Brand", name: brandName },
+          ...(p.rating
+            ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews || 0 } }
+            : {}),
+          offers: {
+            "@type": "Offer",
+            url,
+            price: String(p.price),
+            priceCurrency: (merchant.money && merchant.money.currencyCode) || "EGP",
+            availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            itemCondition: "https://schema.org/NewCondition",
+            seller: { "@type": "Organization", name: merchant.brand.nameAr },
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: merchant.brand.nameAr, item: siteUrl },
+            { "@type": "ListItem", position: 2, name: p.name, item: url },
+          ],
+        },
+      ],
+    };
+    const ldText = JSON.stringify(ld).replace(/</g, "\\u003c");
+    const ldHash = "'sha256-" + crypto2.createHash("sha256").update(ldText).digest("base64") + "'";
+    let html = productPage
+      .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${escAttr(desc)}"`)
+      .replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${escAttr(title)}"`)
+      .replace(/<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${escAttr(desc)}"`)
+      .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${escAttr(img)}"`)
+      .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${escAttr(url)}"`)
+      .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${escAttr(url)}"`)
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${ldText}</script>`)
+      .replace(/'sha256-[^']*'/, ldHash)
+      .replace(/<head>/, `<head>\n  <base href="../" />`)
+      .replace(/<body /, `<body data-product-id="${escAttr(p.id)}" `)
+      .replace(
+        /(<div class="pdp" id="pdp">)/,
+        `$1<noscript><h1>${escAttr(p.name)}</h1><p>${escAttr(desc)}</p><p>${p.price} ${(merchant.money && merchant.money.currencyAr) || "EGP"}</p></noscript>`
+      );
+    await writeFile(path.join(ROOT, "p", p.id + ".html"), html, "utf8");
+    productFiles.push("p/" + p.id + ".html");
+  }
+  built.push(...productFiles);
+
   /* crawler files: a sitemap of every built page plus a robots file that points
      at it, both generated from the same page list so they cannot drift */
   if (siteUrl) {
