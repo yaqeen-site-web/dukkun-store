@@ -1,0 +1,126 @@
+/* generated from merchant.config.json by tools/build.mjs - do not edit */
+window.DUKKAN_MERCHANT = {
+  "brand": {
+    "nameAr": "دكان",
+    "nameEn": "Dukkan",
+    "initial": "د",
+    "taglineAr": "كل حاجة، في مكان واحد",
+    "taglineEn": "EVERYTHING, IN ONE PLACE",
+    "logo": "assets/img/logo.svg",
+    "palette": "saffron",
+    "accent": ""
+  },
+  "locale": {
+    "primary": "ar",
+    "dir": "rtl",
+    "currencyAr": "ج.م",
+    "currencyEn": "EGP"
+  },
+  "whatsapp": {
+    "number": "201273474911",
+    "display": "0127 347 4911"
+  },
+  "contact": {
+    "email": "hello@dukkan.example",
+    "phoneDisplay": "0127 347 4911",
+    "hoursAr": "السبت - الخميس، 10 صباحاً - 8 مساءً",
+    "hoursEn": "Sat - Thu, 10am - 8pm",
+    "addressAr": "دمنهور، البحيرة، مصر",
+    "addressEn": "Damanhour, Beheira, Egypt"
+  },
+  "money": {
+    "freeShippingOver": 1500,
+    "shippingFlat": 60,
+    "codFee": 0,
+    "vatIncluded": true
+  },
+  "deliveryZones": [
+    {
+      "id": "cairo",
+      "ar": "القاهرة والجيزة",
+      "en": "Cairo and Giza",
+      "daysAr": "24 ساعة",
+      "daysEn": "24 hours",
+      "fee": 60
+    },
+    {
+      "id": "delta",
+      "ar": "الإسكندرية والدلتا",
+      "en": "Alexandria and the Delta",
+      "daysAr": "24-48 ساعة",
+      "daysEn": "24-48 hours",
+      "fee": 60
+    },
+    {
+      "id": "upper",
+      "ar": "الصعيد",
+      "en": "Upper Egypt",
+      "daysAr": "3-4 أيام",
+      "daysEn": "3-4 days",
+      "fee": 75
+    },
+    {
+      "id": "remote",
+      "ar": "المناطق البعيدة",
+      "en": "Remote areas",
+      "daysAr": "4-5 أيام",
+      "daysEn": "4-5 days",
+      "fee": 90
+    }
+  ],
+  "payments": [
+    {
+      "id": "cod",
+      "ar": "الدفع عند الاستلام",
+      "en": "Cash on delivery",
+      "enabled": true,
+      "fee": 0,
+      "noteAr": "تدفع للمندوب لما الطلب يوصل.",
+      "noteEn": "Pay the courier when the order arrives."
+    },
+    {
+      "id": "wallet",
+      "ar": "فودافون كاش / إنستا باي",
+      "en": "Vodafone Cash / InstaPay",
+      "enabled": true,
+      "fee": 0,
+      "noteAr": "نبعتلك رقم المحفظة على واتساب بعد التأكيد.",
+      "noteEn": "We send the wallet number on WhatsApp after you confirm."
+    },
+    {
+      "id": "card",
+      "ar": "بطاقة بنكية (تكامل جاهز)",
+      "en": "Card (integration ready)",
+      "enabled": false,
+      "fee": 0,
+      "noteAr": "نقطة التكامل جاهزة: اربط بوبعة الدفع ويفعلها.",
+      "noteEn": "Integration point ready: connect a gateway to switch it on."
+    }
+  ],
+  "tracking": {
+    "courier": "Aramex",
+    "urlTemplate": "https://www.aramex.com/eg/en/track/results?ShipmentNumber={tracking}",
+    "helpAr": "ابعت رقم الشحنة للمندوب أو للعميل، وأي حد يتابعها من رابط الشركة مباشرة.",
+    "helpEn": "Hand the waybill number to the courier or the customer; anyone can follow it on the carrier link."
+  },
+  "shop": {
+    "pageSize": 12,
+    "lowStockAt": 5,
+    "compareLimit": 4
+  },
+  "assistant": {
+    "apiEndpoint": null,
+    "voiceReplies": true,
+    "speechLang": "ar-EG"
+  },
+  "storageKeys": {
+    "cart": "dukkan:cart",
+    "wishlist": "dukkan:wishlist",
+    "compare": "dukkan:compare",
+    "orders": "dukkan:orders",
+    "theme": "dukkan:theme",
+    "lang": "dukkan:lang",
+    "catalogOverride": "dukkan:catalog-override",
+    "merchant": "dukkan:merchant-override"
+  }
+};

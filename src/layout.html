@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light" data-palette="saffron">
+<html lang="ar" dir="rtl" data-theme="light" data-palette="{{PALETTE}}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{{TITLE}} | دكان</title>
+  <title>{{TITLE}} | {{BRAND_AR}}</title>
   <meta name="description" content="{{DESC}}" />
   <meta name="theme-color" content="#0a111d" />
-  <meta property="og:title" content="{{TITLE}} | دكان" />
+  <meta property="og:title" content="{{TITLE}} | {{BRAND_AR}}" />
   <meta property="og:description" content="{{DESC}}" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/merchant.generated.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/components-2.css" />
@@ -76,11 +77,11 @@
         <svg class="icon"><use href="#i-menu"></use></svg>
       </button>
 
-      <a class="brand" href="index.html" aria-label="دكان، الصفحة الرئيسية">
-        <span class="brand__mark" aria-hidden="true">د</span>
+      <a class="brand" href="index.html" aria-label="{{BRAND_AR}}، الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true">{{BRAND_INITIAL}}</span>
         <span class="brand__text">
-          <span class="brand__name">دكان</span>
-          <span class="brand__tag" data-i18n data-en="EVERYTHING, IN ONE PLACE">كل حاجة، في مكان واحد</span>
+          <span class="brand__name">{{BRAND_AR}}</span>
+          <span class="brand__tag" data-i18n data-en="{{TAGLINE_EN}}">{{TAGLINE_AR}}</span>
         </span>
       </a>
 
@@ -165,7 +166,7 @@
       <div class="drawer__head">
         <a class="brand" href="index.html">
           <span class="brand__mark" aria-hidden="true">د</span>
-          <span class="brand__name">دكان</span>
+          <span class="brand__name">{{BRAND_AR}}</span>
         </a>
         <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق" data-en-aria-label="Close">
           <svg class="icon"><use href="#i-close"></use></svg>
@@ -182,7 +183,7 @@
         <span class="drawer__section" data-i18n data-en="Help">مساعدة</span>
         <a href="faq.html"><span data-i18n data-en="FAQ">أسئلة شائعة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
         <a href="shipping.html"><span data-i18n data-en="Shipping and returns">الشحن والاسترجاع</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
-        <a href="about.html"><span data-i18n data-en="About us">عن دكان</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="about.html"><span data-i18n data-en="About us">عن {{BRAND_AR}}</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
         <a href="contact.html"><span data-i18n data-en="Contact">اتصل بنا</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
         <a href="admin.html"><span data-i18n data-en="Admin: import products">لوحة الإدارة: استيراد المنتجات</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
       </div>
@@ -200,7 +201,7 @@
         <div class="footer__about">
           <a class="brand" href="index.html" style="margin-bottom:1rem">
             <span class="brand__mark" aria-hidden="true">د</span>
-            <span class="brand__name">دكان</span>
+            <span class="brand__name">{{BRAND_AR}}</span>
           </a>
           <p data-i18n data-en="A general store for electronics, home, kitchen and personal care. Order on the site, confirm on WhatsApp, pay on delivery.">
             متجر عام للإلكترونيات والأدوات المنزلية والمطبخ والعناية الشخصية. اطلب من الموقع، وأكد على واتساب، وادفع عند الاستلام.
@@ -241,7 +242,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> <span data-i18n data-en="Dukkan. All rights reserved.">دكان. جميع الحقوق محفوظة.</span></span>
+        <span>© <span data-year>2026</span> <span data-i18n data-en="{{BRAND_EN}}. All rights reserved.">{{BRAND_AR}}. جميع الحقوق محفوظة.</span></span>
         <div class="footer__social" aria-label="تابعنا">
           <a href="contact.html" aria-label="فيسبوك"><svg class="icon" style="width:16px;height:16px"><use href="#i-globe"></use></svg></a>
           <a href="https://wa.me/201273474911" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" style="width:16px;height:16px"><use href="#i-whatsapp"></use></svg></a>
@@ -280,6 +281,7 @@
 
   {{> assistant}}
 
+  <script src="assets/js/merchant.generated.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/catalog.js"></script>
   <script src="assets/js/core.js"></script>

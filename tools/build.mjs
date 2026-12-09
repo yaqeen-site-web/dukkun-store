@@ -81,6 +81,32 @@ async function main() {
     partials[f.replace(/\.html?$/, "")] = await read(path.join(partialsDir, f));
   }
 
+  /* ---- merchant config: single source for brand, colours, zones, payments ---- */
+  const merchant = JSON.parse(await read(path.join(ROOT, "merchant.config.json"), "utf8"));
+  await writeFile(
+    path.join(ROOT, "assets/js/merchant.generated.js"),
+    "/* generated from merchant.config.json by tools/build.mjs - do not edit */\n" +
+      "window.DUKKAN_MERCHANT = " + JSON.stringify(merchant, null, 2) + ";\n",
+    "utf8"
+  );
+  await writeFile(
+    path.join(ROOT, "assets/css/merchant.generated.css"),
+    "/* generated from merchant.config.json by tools/build.mjs - do not edit */\n" +
+      (merchant.brand.accent
+        ? `:root{--accent:${merchant.brand.accent};--brand:${merchant.brand.accent}}\n.brand__mark{background:${merchant.brand.accent}}\n`
+        : "\n"),
+    "utf8"
+  );
+  const brandTokens = {
+    "{{BRAND_AR}}": merchant.brand.nameAr,
+    "{{BRAND_EN}}": merchant.brand.nameEn,
+    "{{BRAND_INITIAL}}": merchant.brand.initial,
+    "{{TAGLINE_AR}}": merchant.brand.taglineAr,
+    "{{TAGLINE_EN}}": merchant.brand.taglineEn,
+    "{{LOGO}}": merchant.brand.logo,
+    "{{PALETTE}}": merchant.brand.palette || "saffron",
+  };
+
   const bits = buildNavBits();
   const pagesDir = path.join(SRC, "pages");
   const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
@@ -114,6 +140,7 @@ async function main() {
       .replace(/\{\{DRAWER_CATEGORIES\}\}/g, bits.drawerCategories)
       .replace(/\{\{FOOTER_CATEGORIES\}\}/g, bits.footerCategories)
       .replace(/(assets\/(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(?=["'])/g, "$1?v=" + ASSET_V);
+    for (const [tok, val] of Object.entries(brandTokens)) html = html.split(tok).join(val);
 
     const outName = meta.output ?? file;
     await writeFile(path.join(ROOT, outName), html, "utf8");

@@ -88,3 +88,18 @@ window.DUKKAN_CONFIG = {
     catalogOverride: "dukkan:catalog-override",
   },
 };
+
+/* merchant.config.json (generated to merchant.generated.js) wins over the defaults above.
+   Edit the JSON, run `node tools/build.mjs`, deploy: same code, different shop. */
+(function () {
+  const M = window.DUKKAN_MERCHANT;
+  if (!M) return;
+  const C = window.DUKKAN_CONFIG;
+  ["brand", "whatsapp", "contact", "money", "shop", "assistant", "storageKeys"].forEach((k) => {
+    if (M[k]) Object.assign(C[k], M[k]);
+  });
+  C.locale = M.locale || C.locale || {};
+  C.deliveryZones = M.deliveryZones || [];
+  C.payments = M.payments || [];
+  C.tracking = M.tracking || {};
+})();
