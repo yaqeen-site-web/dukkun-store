@@ -111,6 +111,10 @@
       for (let i = 6; i >= 0; i--) days.push(dayKey(Date.now() - i * 864e5));
       const perDay = days.map((d) => liveO.filter((o) => dayKey(o.date) === d).reduce((a, o) => a + o.total, 0));
       const max = Math.max(1, ...perDay);
+      const chartAlt = t(
+        "مبيعات آخر 7 أيام: " + perDay.map((v, i) => new Date(days[i] + "T12:00:00Z").getDate() + " " + money(v)).join("، "),
+        "Revenue for the last 7 days: " + perDay.map((v, i) => new Date(days[i] + "T12:00:00Z").getDate() + " " + money(v)).join(", ")
+      );
       const counts = Object.keys(LBL).map((s) => [s, S.orders.filter((o) => o.status === s).length]);
       return `
       <div class="kpis">
@@ -122,9 +126,10 @@
       </div>
       <div class="dash__grid">
         <div class="panel"><h2>${t("مبيعات آخر 7 أيام", "Revenue, last 7 days")}</h2>
-          <div class="bars" role="img" aria-label="${esc(t("رسم أعمدة لمبيعات آخر 7 أيام", "Bar chart of revenue for the last 7 days"))}">
-            ${perDay.map((v, i) => `<div><span>${v ? Math.round(v / 1000) + "k" : "0"}</span><i style="height:${Math.round((v / max) * 100)}%"></i><span>${fmtDate(days[i] + "T12:00:00Z")}</span></div>`).join("")}
-          </div></div>
+          <div class="bars" role="img" aria-label="${esc(chartAlt)}">
+            ${perDay.map((v, i) => `<div class="bar"><span class="bar__v">${v ? Math.round(v / 1000) + "k" : "0"}</span><i style="height:${Math.max(v > 0 ? 4 : 2, Math.round((v / max) * 108))}px"></i><span class="bar__d">${new Date(days[i] + "T12:00:00Z").getDate()}</span></div>`).join("")}
+          </div>
+          <p class="small muted" style="margin:var(--sp-2) 0 0">${t("آخر 7 أيام · بالألف جنيه", "Last 7 days · thousands of EGP")}</p></div>
         <div class="panel"><h2>${t("الطلبات حسب الحالة", "Orders by status")}</h2>
           <div class="ord__act">${counts.map(([s, n]) => `<button class="chip" type="button" data-go-orders="${s}">${esc(lbl(s))}: ${n}</button>`).join("")}</div>
           <h2 style="margin-top:var(--sp-4)">${t("محتاج مخزون", "Needs restocking")}</h2>
