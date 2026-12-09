@@ -1,0 +1,103 @@
+<!--meta
+{
+  "title": "دليل المنصة",
+  "desc": "إزاي تغيّر المتجر لماركة تانية في ثلاث ملفات، وإزاي تضيف كتالوجك، وتشغل الأوردرات والتتبع والتحليلات.",
+  "page": "docs",
+  "output": "docs.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Platform guide">دليل المنصة</span></li>
+    </ol>
+    <h1 data-i18n data-en="This store is a platform: swap three files and it becomes another business">المتجر ده منصة: غيّر تلات ملفات يبقى بيزنس تاني</h1>
+    <p class="muted" style="margin:0;max-width:70ch" data-i18n data-en="Everything a merchant sees is data. No page has a product name, a colour, a delivery fee or a phone number written inside it, so a new shop is a config change, not a rebuild.">
+      كل حاجة التاجر بيشوفها بيانات. مفيش صفحة فيها اسم منتج أو لون أو سعر شحن أو رقم تليفون مكتوب جواها، عشان كده المتجر الجديد إعداد، مش بناء من الأول.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap stack" style="gap:var(--sp-5)">
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="The three files that define a shop">التلات ملفات اللي بتعرّف المتجر</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-tag"></use></svg>
+        <h3>merchant.config.json</h3>
+        <p data-i18n data-en="Name, tagline, logo, palette, currency, WhatsApp number, delivery zones and fees, payment methods, courier tracking template, campaign banner, analytics ids.">
+          الاسم والشعار واللون والعملة ورقم واتساب ومناطق الشحن وأسعارها وطرق الدفع وقالب تتبع الشحنة وبانر الحملة ومعرّفات التحليلات.
+        </p>
+      </div>
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-box"></use></svg>
+        <h3>assets/js/catalog.js</h3>
+        <p data-i18n data-en="The catalogue: one row per product with price, stock, images, specs, category, brand and search tags. Imported from Excel or CSV through the admin page.">
+          الكتالوج: صف لكل منتج فيه السعر والمخزون والصور والمواصفات والقسم والماركة وكلمات البحث. بيتستورد من Excel أو CSV من صفحة الإدارة.
+        </p>
+      </div>
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-image"></use></svg>
+        <h3>assets/img/</h3>
+        <p data-i18n data-en="The logo and the product photography. Three sizes per product is the sweet spot: a large one, a card one, and a thumbnail.">
+          اللوجو وصور المنتجات. التلات مقاسات لكل منتج هي الأنسب: صورة كبيرة، وصورة كارت، وصورة مصغّرة.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="What is in the config file">اللي جوه ملف الإعدادات</h2>
+    <dl class="specs">
+      <dt>brand</dt><dd data-i18n data-en="Arabic and English name, tagline, logo path, palette (saffron, clay or citrus) and an optional accent colour.">الاسم بالعربي والإنجليزي، والتاجلاين، ومسار اللوجو، والبالِت (زعفران أو طَفلة أو حمضيات)، ولون إضافي اختياري.</dd>
+      <dt>whatsapp</dt><dd data-i18n data-en="The number every order message is sent to, plus the display form. The demo number is 010 0000 0000 and must be replaced.">الرقم اللي بيتبعت عليه كل أوردر، والشكل اللي بيظهر للعميل. الرقم التجريبي 010 0000 0000 ولازم يتغيّر.</dd>
+      <dt>money</dt><dd data-i18n data-en="Currency, free-shipping threshold, flat fee used when a zone has none, and whether prices include tax.">العملة، وحد الشحن المجاني، والسعر الثابت لو المنطقة مش محددة، وهل السعر شامل الضريبة.</dd>
+      <dt>deliveryZones</dt><dd data-i18n data-en="Each zone: name, expected days, fee, and the governorates it covers. The checkout reads the fee from here, so a Delta order is priced differently from an Upper Egypt one.">كل منطقة: الاسم والمدة المتوقعة والسعر والمحافظات اللي بتغطيها. الشيك أوت بيقرأ السعر من هنا، فأوردر الدلتا مش زي أوردر الصعيد.</dd>
+      <dt>payments</dt><dd data-i18n data-en="One row per method with an enabled flag. Cash on delivery and wallet are on; card is present but switched off, which is the documented integration point for a real gateway.">صف لكل طريقة دفع مع علامة التفعيل. الدفع عند الاستلام والمحفظة شغالين، والكارت موجود بس مقفول، وده نقطة التكامل الموثقة مع أي بوابة دفع.</dd>
+      <dt>tracking</dt><dd data-i18n data-en="Courier name and a URL template with {tracking}. The order page builds the link as soon as a waybill number exists.">اسم شركة الشحن وقالب رابط فيه {tracking}. صفحة الطلب بتبني الرابط أول ما رقم البوليصة يتسجل.</dd>
+      <dt>site</dt><dd data-i18n data-en="The public URL, used for canonical links, the sitemap, structured data and share previews.">رابط الموقع العام، وبيستخدم في الروابط الأساسية والـ sitemap والبيانات المهيكلة ومعاينة المشاركة.</dd>
+    </dl>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="Adding a catalogue without touching code">إضافة كتالوج من غير كود</h2>
+    <ol class="stack" style="gap:var(--sp-2);padding-inline-start:1.2em">
+      <li data-i18n data-en="Open admin.html with the importer switched on, then drop an .xlsx or .csv file, or paste JSON.">افتح admin.html والاستيراد مفعّل، وارمي ملف .xlsx أو .csv، أو الصق JSON.</li>
+      <li data-i18n data-en="Every row is validated on its own: a bad price, a missing name or a duplicate id is reported against its row number and the rest still import.">كل صف بيتفحص لوحده: سعر غلط أو اسم ناقص أو كود مكرر بيترجع برقم الصف والباقي بيتستورد عادي.</li>
+      <li data-i18n data-en="The import is stored in the browser and replaces the file catalogue until you clear it, so you can try a real catalogue without a deploy.">الاستيراد بيتحفظ في المتصفح وبيحل محل كتالوج الملف لحد ما تمسحه، فتقدر تجرب كتالوج حقيقي من غير نشر.</li>
+      <li data-i18n data-en="Columns: id, name, name_en, category, brand, price, old_price, stock, rating, reviews, images, tags, description, description_en, sku.">الأعمدة: id وname وname_en وcategory وbrand وprice وold_price وstock وrating وreviews وimages وtags وdescription وdescription_en وsku.</li>
+    </ol>
+    <p class="small muted" style="margin:0" data-i18n data-en="Excel and CSV are supported today. PDF catalogues are deliberately off until the parser can ship on a patched, pinned build.">
+      Excel وCSV مدعومين حالياً. كتالوجات PDF مقفولة عن قصد لحد ما المحلل ينزل على نسخة محدّثة ومثبّتة.
+    </p>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="An order, step by step">الأوردر خطوة بخطوة</h2>
+    <dl class="specs">
+      <dt data-i18n data-en="Placed">اتسجل</dt><dd data-i18n data-en="The order is written with its items, totals, zone and payment method, and a random order number.">الأوردر بيتسجل بمنتجاته وإجماليه والمنطقة وطريقة الدفع، وبرقم عشوائي.</dd>
+      <dt data-i18n data-en="Awaiting WhatsApp confirmation">مستني تأكيد واتساب</dt><dd data-i18n data-en="Nothing ships before this step. The buyer presses one button and the message arrives at the merchant already written.">مفيش شحن قبل الخطوة دي. العميل بيدوس زرار واحد والرسالة بتوصل للتاجر مكتوبة.</dd>
+      <dt data-i18n data-en="Confirmed, preparing, shipped, delivered">اتأكد، بيتجهز، اتشحن، اتسلم</dt><dd data-i18n data-en="Each step updates the timeline the buyer sees on the order page, and the courier link appears once a waybill exists.">كل خطوة بتحدّث الشريط اللي العميل بيشوفه في صفحة الطلب، ورابط الشحن بيظهر أول ما البوليصة تتسجل.</dd>
+      <dt data-i18n data-en="Cash on delivery">الدفع عند الاستلام</dt><dd data-i18n data-en="Its own flow: nothing is charged up front, the buyer pays the courier, and refusing the shipment costs nothing.">فلو لوحده: مفيش أي مبلغ بيتخصم مقدماً، العميل بيدفع للمندوب، ورفض الشحنة مش عليه رسوم.</dd>
+    </dl>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="What ships switched off, on purpose">اللي بينزل مقفول عن قصد</h2>
+    <ul class="stack" style="gap:var(--sp-2);padding-inline-start:1.2em">
+      <li data-i18n data-en="Card payment: the option is visible with an integration-ready badge and no gateway is faked.">الدفع بالكارت: الخيار ظاهر بعلامة "تكامل جاهز" ومفيش بوابة وهمية.</li>
+      <li data-i18n data-en="Analytics: GA4 and Meta pixel hooks exist and send nothing until an id is configured.">التحليلات: هوكات GA4 وMeta موجودة ومش بتبعت حاجة لحد ما معرّف يتحدد.</li>
+      <li data-i18n data-en="Admin import: off in any public deployment, because a browser-only importer is not a login.">استيراد الإدارة: مقفول في أي نشر عام، لأن أداة استيراد في المتصفح مش تسجيل دخول.</li>
+      <li data-i18n data-en="Third-party requests: none. Fonts, scripts and images are served from this site.">طلبات خارجية: ولا واحد. الخطوط والسكربتات والصور كلها من الموقع نفسه.</li>
+    </ul>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="Limits worth knowing before you buy">حدود لازم تعرفها قبل ما تشتري</h2>
+    <p style="margin:0" data-i18n data-en="Orders, the cart and the wishlist live in the buyer's browser. That is honest for a static site and enough for a WhatsApp-led shop, but a server is what turns orders into a shared database, sends automatic messages and stores real payment records. The integration points for that are documented, not faked.">
+      الأوردرات والسلة والمفضلة بتتحفظ في متصفح العميل. ده صادق لموقع ثابت وكافي لمتجر بيشتغل على واتساب، لكن السيرفر هو اللي بيحوّل الأوردرات لقاعدة بيانات مشتركة ويبعت رسائل تلقائية ويحفظ سجلات دفع حقيقية. نقاط التكامل دي موثقة، مش متظاهر بيها.
+    </p>
+  </div>
+</section>

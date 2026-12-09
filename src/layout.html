@@ -214,16 +214,18 @@
             <li><a href="faq.html" data-i18n data-en="FAQ">أسئلة شائعة</a></li>
             <li><a href="contact.html" data-i18n data-en="Contact us">اتصل بنا</a></li>
             <li><a href="account.html" data-i18n data-en="My orders">طلباتي</a></li>
+            <li><a href="docs.html" data-i18n data-en="Platform guide">دليل المنصة</a></li>
+            <li><a href="onboarding.html" data-i18n data-en="Open a store">افتح متجرك</a></li>
           </ul>
         </div>
         <div>
           <h4 data-i18n data-en="Contact">تواصل</h4>
           <ul>
-            <li><a href="https://wa.me/201273474911" target="_blank" rel="noopener">واتساب: 0127 347 4911</a></li>
-            <li><a href="tel:+201273474911">0127 347 4911</a></li>
-            <li><a href="mailto:hello@dukkan.example">hello@dukkan.example</a></li>
-            <li><span data-i18n data-en="Damanhour, Beheira">دمنهور، البحيرة</span></li>
-            <li><span data-i18n data-en="Sat-Thu, 10am-8pm">السبت-الخميس، 10ص-8م</span></li>
+            <li><a href="https://wa.me/{{WA_NUMBER}}" target="_blank" rel="noopener"><span data-i18n data-en="WhatsApp: ">واتساب: </span><span dir="ltr">{{WA_DISPLAY}}</span></a></li>
+            <li><a href="tel:+{{WA_NUMBER}}"><span dir="ltr">{{WA_DISPLAY}}</span></a></li>
+            <li><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></li>
+            <li><span data-i18n data-en="{{CONTACT_ADDRESS_EN}}">{{CONTACT_ADDRESS_AR}}</span></li>
+            <li><span data-i18n data-en="{{CONTACT_HOURS_EN}}">{{CONTACT_HOURS_AR}}</span></li>
           </ul>
         </div>
       </div>
@@ -231,7 +233,7 @@
         <span>© <span data-year>2026</span> <span data-i18n data-en="{{BRAND_EN}}. All rights reserved.">{{BRAND_AR}}. جميع الحقوق محفوظة.</span></span>
         <div class="footer__social" aria-label="تابعنا">
           <a href="contact.html" aria-label="فيسبوك"><svg class="icon" style="width:16px;height:16px"><use href="#i-globe"></use></svg></a>
-          <a href="https://wa.me/201273474911" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" style="width:16px;height:16px"><use href="#i-whatsapp"></use></svg></a>
+          <a href="https://wa.me/{{WA_NUMBER}}" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" style="width:16px;height:16px"><use href="#i-whatsapp"></use></svg></a>
           <a href="contact.html" aria-label="إنستجرام"><svg class="icon" style="width:16px;height:16px"><use href="#i-sparkle"></use></svg></a>
         </div>
       </div>

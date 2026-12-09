@@ -111,6 +111,13 @@ async function main() {
       ? `<img src="${merchant.brand.logo}" alt="" width="30" height="30" decoding="async" />`
       : merchant.brand.initial,
     "{{PALETTE}}": merchant.brand.palette || "saffron",
+    "{{WA_NUMBER}}": (merchant.whatsapp && merchant.whatsapp.number) || "",
+    "{{WA_DISPLAY}}": (merchant.whatsapp && merchant.whatsapp.display) || "",
+    "{{CONTACT_EMAIL}}": (merchant.contact && merchant.contact.email) || "",
+    "{{CONTACT_ADDRESS_AR}}": (merchant.contact && merchant.contact.addressAr) || "",
+    "{{CONTACT_ADDRESS_EN}}": (merchant.contact && merchant.contact.addressEn) || "",
+    "{{CONTACT_HOURS_AR}}": (merchant.contact && merchant.contact.hoursAr) || "",
+    "{{CONTACT_HOURS_EN}}": (merchant.contact && merchant.contact.hoursEn) || "",
     "{{SITE_URL}}": siteUrl,
   };
 
