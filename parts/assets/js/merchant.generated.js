@@ -258,5 +258,22 @@ window.DUKKAN_MERCHANT = {
       "product": "ters-socket-set-24",
       "nameEn": "Ahmed Fathy"
     }
+  ],
+  "network": [
+    {
+      "ar": "دكان",
+      "en": "Dukkan",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/"
+    },
+    {
+      "ar": "دار",
+      "en": "Dar",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/dar/"
+    },
+    {
+      "ar": "ترس",
+      "en": "Ters",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/parts/"
+    }
   ]
 };

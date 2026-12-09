@@ -233,6 +233,23 @@ window.DUKKAN_MERCHANT = {
       "en": "I asked the assistant for a power bank under 1000 and it gave me two options. I bought one and it works well.",
       "product": ""
     }
+  ],
+  "network": [
+    {
+      "ar": "دكان",
+      "en": "Dukkan",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/"
+    },
+    {
+      "ar": "دار",
+      "en": "Dar",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/dar/"
+    },
+    {
+      "ar": "ترس",
+      "en": "Ters",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/parts/"
+    }
   ]
 };
 

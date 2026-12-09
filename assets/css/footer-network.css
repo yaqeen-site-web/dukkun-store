@@ -1,0 +1,5 @@
+
+.footer__network{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;padding-block:var(--sp-4);border-top:1px solid var(--line);font-size:.9rem}
+.footer__network>span{color:var(--text-muted,inherit);opacity:.8}
+.footer__network a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.footer__network a[aria-current]{background:var(--brand-500,currentColor);color:var(--brand-ink,#000);border-color:transparent;font-weight:700}

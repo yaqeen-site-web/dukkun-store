@@ -102,6 +102,30 @@ async function main() {
         : "\n"),
     "utf8"
   );
+  /* ---- catalogue validation: fail loudly, with the row number, before anything is built ---- */
+  {
+    const vSrc = await read(path.join(ROOT, "assets", "js", "catalog.js"));
+    const vWin = {};
+    try { new Function("window", vSrc)(vWin); } catch (e) { throw new Error(`catalog.js does not parse: ${e.message}`); }
+    const rows = vWin.DUKKAN_CATALOG;
+    if (!Array.isArray(rows)) throw new Error("catalog.js must define window.DUKKAN_CATALOG as an array");
+    const catIds = new Set(CATEGORIES.map((c) => c.id));
+    const seen = new Map();
+    const errs = [];
+    rows.forEach((r, i) => {
+      const n = i + 1, tag = `catalogue row ${n}${r && r.id ? ` (${r.id})` : ""}`;
+      if (!r || typeof r !== "object") return errs.push(`catalogue row ${n}: not an object`);
+      if (typeof r.id !== "string" || !/^[a-z0-9][a-z0-9-]*$/i.test(r.id)) errs.push(`${tag}: "id" is missing or not url-safe`);
+      else if (seen.has(r.id)) errs.push(`${tag}: duplicate id, first used in row ${seen.get(r.id)}`);
+      else seen.set(r.id, n);
+      if (typeof r.name !== "string" || !r.name.trim()) errs.push(`${tag}: "name" is missing`);
+      if (typeof r.price !== "number" || !isFinite(r.price) || r.price < 0) errs.push(`${tag}: "price" must be a number of 0 or more`);
+      if (!Array.isArray(r.images) || !r.images.length || r.images.some((x) => typeof x !== "string" || !x)) errs.push(`${tag}: "images" needs at least one image path`);
+      if (r.category && !catIds.has(r.category)) errs.push(`${tag}: category "${r.category}" is not a department in the config`);
+    });
+    if (errs.length) throw new Error(`catalogue is invalid (${errs.length} problem${errs.length > 1 ? "s" : ""}):\n  - ${errs.join("\n  - ")}`);
+  }
+
   const siteUrl = (merchant.site && merchant.site.url) || "";
   const ogImage = siteUrl + ((merchant.site && merchant.site.ogImage) || merchant.brand.logo || "");
 
@@ -121,7 +145,16 @@ async function main() {
   const campaignHtml = campaignLive ? renderCampaign(merchant.campaign) : "";
 
   const freeShipFmt = new Intl.NumberFormat("en-US").format((merchant.money && merchant.money.freeShippingOver) || 0);
+  const networkHtml = (merchant.network || []).length
+    ? `<nav class="footer__network" aria-label="متاجر تجريبية من نفس المنصة"><span data-i18n data-en="Demo stores on the same platform:">متاجر تجريبية على نفس المنصة:</span> ` +
+      merchant.network.map((n) => {
+        const here = siteUrl && n.url === siteUrl;
+        const esc2 = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+        return `<a href="${esc2(n.url)}"${here ? ' aria-current="true"' : ""} data-i18n data-en="${esc2(n.en)}">${esc2(n.ar)}</a>`;
+      }).join("") + `</nav>`
+    : "";
   const brandTokens = {
+    "{{NETWORK}}": networkHtml,
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
     "{{BRAND_INITIAL}}": merchant.brand.initial,
@@ -176,7 +209,7 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
      is unchanged; the versioned query string already busts caches per deploy. */
   const CSS_ORDER = [
     "fonts.css", "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
-    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css",
+    "components-3.css", "pages.css", "pages-2.css", "pages-3.css", "print.css", "footer-network.css",
   ];
   const JS_ORDER = [
     "merchant.generated.js", "config.js", "catalog.js", "core.js", "ui.js",

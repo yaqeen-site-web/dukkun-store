@@ -238,6 +238,23 @@ window.DUKKAN_MERCHANT = {
       "en": "The lamp is nicer than the photos, though I expected slightly stronger packing for the shade.",
       "product": "lamp-brass"
     }
+  ],
+  "network": [
+    {
+      "ar": "دكان",
+      "en": "Dukkan",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/"
+    },
+    {
+      "ar": "دار",
+      "en": "Dar",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/dar/"
+    },
+    {
+      "ar": "ترس",
+      "en": "Ters",
+      "url": "https://yaqeen-site-web.github.io/dukkun-store/parts/"
+    }
   ]
 };
 
