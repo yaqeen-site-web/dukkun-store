@@ -258,7 +258,7 @@
       const cats = (window.DUKKAN_CATEGORIES || []).map((c) => (DK.lang() === "en" ? c.en : c.ar));
       return {
         html: t("بنيبع: ", "We sell: ") + cats.join(" · ") + t('. قولي القسم اللي يهمك.', ". Tell me which one interests you."),
-        say: t("عندنا إلكترونيات وأدوات منزلية ومطبخ وعناية شخصية ورياضة وأطفال.", "We have electronics, home, kitchen, personal care, sports and kids."),
+        say: t("عندنا إلكترونيات، أثاث وأدوات منزلية، مطبخ، عطور وعناية، ساعات، وشنط ونظارات.", "We have electronics, home and furniture, kitchen, care and fragrance, watches, bags and eyewear."),
       };
     }
 

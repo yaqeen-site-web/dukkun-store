@@ -31,11 +31,11 @@ function parsePage(raw) {
 
 const CATEGORIES = [
   { id: "electronics", ar: "إلكترونيات", en: "Electronics", icon: "plug" },
-  { id: "home", ar: "أدوات منزلية", en: "Home", icon: "home" },
+  { id: "home", ar: "البيت والأثاث", en: "Home and furniture", icon: "home" },
   { id: "kitchen", ar: "مطبخ", en: "Kitchen", icon: "cup" },
-  { id: "personal", ar: "عناية شخصية", en: "Personal care", icon: "sparkle" },
-  { id: "sport", ar: "رياضة", en: "Sports", icon: "dumbbell" },
-  { id: "kids", ar: "أطفال", en: "Kids", icon: "star" },
+  { id: "personal", ar: "عناية وعطور", en: "Care and fragrance", icon: "sparkle" },
+  { id: "watches", ar: "ساعات", en: "Watches", icon: "star" },
+  { id: "accessories", ar: "شنط ونظارات", en: "Bags and eyewear", icon: "box" },
 ];
 
 function buildNavBits() {

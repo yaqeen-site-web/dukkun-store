@@ -44,6 +44,29 @@
   function renderHome() {
     const products = getCatalog();
 
+    /* hero pick card: rotate the three best-rated products */
+    const heroPicks = [...products].sort((a, b) => b.rating - a.rating).slice(0, 3);
+    const heroImg = $("[data-hero-img]");
+    const heroName = $("[data-hero-name]");
+    const heroCount = $("[data-hero-count]");
+    if (heroImg && heroPicks.length) {
+      let hi = 0;
+      const paintHero = () => {
+        const p = heroPicks[hi % heroPicks.length];
+        heroImg.src = p.images[0];
+        heroImg.alt = DK.lang() === "en" ? p.name_en || p.name : p.name;
+        if (heroName) heroName.textContent = DK.lang() === "en" ? p.name_en || p.name : p.name;
+        if (heroCount) heroCount.textContent = String((hi % heroPicks.length) + 1).padStart(2, "0") + " / " + String(heroPicks.length).padStart(2, "0");
+        if (heroImg.animate) heroImg.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });
+        hi += 1;
+      };
+      paintHero();
+      clearInterval(window.__heroTimer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.__heroTimer = setInterval(paintHero, 4500);
+      }
+    }
+
     const catHost = $('[data-render="categories"]');
     if (catHost) {
       catHost.innerHTML = (window.DUKKAN_CATEGORIES || [])
