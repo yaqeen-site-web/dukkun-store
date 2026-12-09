@@ -94,6 +94,25 @@
     </ul>
   </div>
 
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="Motion: one scale, and it switches itself off">الحركة: مقياس واحد، وبيطفي نفسه</h2>
+    <p style="margin:0" data-i18n data-en="Every transition on the site uses the same two easing curves and the same four durations, so nothing feels faster or slower than the rest of the page: 120ms for a press, 220ms for a hover or a colour change, 380ms for a panel, 620ms for an entrance.">
+      كل حركة في الموقع بتستخدم نفس منحنيي التسارع ونفس الأربع مدد، فمفيش حاجة أسرع أو أبطأ من باقي الصفحة: 120 مللي للدوسة، 220 للمرور أو تغيير اللون، 380 للبانل، 620 للدخول.
+    </p>
+    <dl class="specs">
+      <dt>--ease</dt><dd data-i18n data-en="cubic-bezier(0.22, 0.61, 0.36, 1) for anything that settles in place.">cubic-bezier(0.22, 0.61, 0.36, 1) لأي حاجة بتستقر في مكانها.</dd>
+      <dt>--ease-out</dt><dd data-i18n data-en="cubic-bezier(0.16, 1, 0.3, 1) for things that arrive, like the cart drawer and toasts.">cubic-bezier(0.16, 1, 0.3, 1) للحاجات اللي بتوصل، زي درج السلة والتنبيهات.</dd>
+      <dt>prefers-reduced-motion</dt><dd data-i18n data-en="When the visitor asks their system for less motion, durations drop to almost zero and the reveal animations are skipped, so content appears instantly and nothing slides.">لما الزائر يطلب من نظامه حركة أقل، المدد بتنزل لصفر تقريباً وحركات الظهور بتتشال، فالمحتوى بيظهر فوراً ومفيش حاجة بتتزحلق.</dd>
+    </dl>
+  </div>
+
+  <div class="panel stack">
+    <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="The assistant, in plain words">المساعد بكلام واضح</h2>
+    <p style="margin:0" data-i18n data-en="Search and the assistant match the shopper's words against the catalogue in the browser. That is real and it works with no key. A free-form assistant that answers anything would need a model API key and a server to keep it, and that is the documented next step, not something the site pretends to have.">
+      البحث والمساعد بيطابقوا كلام العميل مع الكتالوج جوه المتصفح. ده حقيقي وشغال من غير أي مفتاح. المساعد اللي يجاوب على أي سؤال محتاج مفتاح API من مزود موديل وسيرفر يحفظه، وده الخطوة الجاية الموثقة، مش حاجة الموقع بيتظاهر بيها.
+    </p>
+  </div>
   <div class="panel stack">
     <h2 style="margin:0;font-size:var(--step-2)" data-i18n data-en="Limits worth knowing before you buy">حدود لازم تعرفها قبل ما تشتري</h2>
     <p style="margin:0" data-i18n data-en="Orders, the cart and the wishlist live in the buyer's browser. That is honest for a static site and enough for a WhatsApp-led shop, but a server is what turns orders into a shared database, sends automatic messages and stores real payment records. The integration points for that are documented, not faked.">
