@@ -18,8 +18,10 @@ window.DUKKAN_MERCHANT = {
     "currencyEn": "EGP"
   },
   "whatsapp": {
-    "number": "201273474911",
-    "display": "0127 347 4911"
+    "number": "201000000000",
+    "display": "010 0000 0000",
+    "noteAr": "رقم تجريبي للمتجر الافتراضي — بدّله برقم التاجر في ملف الإعدادات.",
+    "noteEn": "Demo number for the sample storefront — replace it with the merchant number in the settings file."
   },
   "contact": {
     "email": "hello@dukkan.example",
@@ -996,11 +998,21 @@ window.DUKKAN_CATALOG = [
     count() {
       return this.items().reduce((s, i) => s + i.qty, 0);
     },
+    /* never let the cart hold more than the shelf does: an imported catalogue
+       can say stock 0 for a product that is already in someone's cart */
     add(id, qty = 1) {
+      const p = productById(id);
+      const max = p ? Math.max(0, Number(p.stock) || 0) : 0;
       const list = readList(KEY.cart);
       const found = list.find((i) => i.id === id);
-      if (found) found.qty += qty;
-      else list.push({ id, qty });
+      const want = (found ? found.qty : 0) + Math.max(1, Number(qty) || 1);
+      const capped = Math.min(want, max);
+      if (capped <= 0) {
+        emit("cart:change");
+        return this.count();
+      }
+      if (found) found.qty = capped;
+      else list.push({ id, qty: capped });
       writeList(KEY.cart, list);
       emit("cart:change");
       return this.count();
@@ -1009,10 +1021,12 @@ window.DUKKAN_CATALOG = [
       const list = readList(KEY.cart);
       const found = list.find((i) => i.id === id);
       if (!found) return;
+      const p = productById(id);
+      const max = p ? Math.max(0, Number(p.stock) || 0) : 0;
       if (qty <= 0) {
         writeList(KEY.cart, list.filter((i) => i.id !== id));
       } else {
-        found.qty = qty;
+        found.qty = Math.min(Math.floor(Number(qty) || 1), max || 1);
         writeList(KEY.cart, list);
       }
       emit("cart:change");
@@ -1736,7 +1750,7 @@ document.addEventListener("click", (e) => {
       catHost.innerHTML = (window.DUKKAN_CATEGORIES || [])
         .map((c) => {
           const count = products.filter((p) => p.category === c.id).length;
-          return `<a class="cat-tile reveal" href="category.html?cat=${c.id}">
+          return `<a class="cat-tile reveal" href="category.html?cat=${esc(c.id)}">
             <span class="cat-tile__art"><svg class="icon"><use href="#i-${c.icon}"></use></svg></span>
             <b data-i18n data-en="${esc(c.en)}">${esc(c.ar)}</b>
             <span>${count} ${t("منتج", "items")}</span>
@@ -1765,7 +1779,7 @@ document.addEventListener("click", (e) => {
       brandHost.innerHTML = (window.DUKKAN_BRANDS || [])
         .map(
           (b) =>
-            `<a href="search.html?brand=${b.id}" style="font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--muted)">${
+            `<a href="search.html?brand=${esc(b.id)}" style="font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--muted)">${
               DK.lang() === "en" ? b.en : b.ar
             }</a>`
         )
@@ -1888,7 +1902,7 @@ document.addEventListener("click", (e) => {
               .filter((c) => catCounts[c.id])
               .map(
                 (c) =>
-                  `<label><input type="radio" name="f-cat" value="${c.id}" ${state.cat === c.id ? "checked" : ""}> ${
+                  `<label><input type="radio" name="f-cat" value="${esc(c.id)}" ${state.cat === c.id ? "checked" : ""}> ${
                     DK.lang() === "en" ? c.en : c.ar
                   } <span class="n">${catCounts[c.id]}</span></label>`
               )
@@ -1902,7 +1916,7 @@ document.addEventListener("click", (e) => {
               .filter((b) => brandCounts[b.id])
               .map(
                 (b) =>
-                  `<label><input type="checkbox" name="f-brand" value="${b.id}" ${
+                  `<label><input type="checkbox" name="f-brand" value="${esc(b.id)}" ${
                     state.brands.includes(b.id) ? "checked" : ""
                   }> ${DK.lang() === "en" ? b.en : b.ar} <span class="n">${brandCounts[b.id]}</span></label>`
               )
@@ -3228,8 +3242,8 @@ document.addEventListener("click", (e) => {
     if (has(q, ["رقم", "واتساب", "اتصال", "تواصل", "contact", "phone", "whatsapp"])) {
       return {
         html: t(
-          `الرقم ${CFG.whatsapp.display} على واتساب واتصال، من ${CFG.contact.hoursAr}.`,
-          `Call or WhatsApp ${CFG.whatsapp.display}, ${CFG.contact.hoursEn}.`
+          `الرقم ${esc(CFG.whatsapp.display)} على واتساب واتصال، من ${CFG.contact.hoursAr}.`,
+          `Call or WhatsApp ${esc(CFG.whatsapp.display)}, ${CFG.contact.hoursEn}.`
         ),
         say: t("الرقم موجود على واتساب، من عشرة الصبح لتمانية بالليل.", "You can reach us on WhatsApp from ten to eight."),
       };
@@ -3251,7 +3265,7 @@ document.addEventListener("click", (e) => {
         const p = sorted[0];
         return {
           html: t(`أرخص حاجة ${cat ? "في " + catName(cat.id) : "عندنا"}: `, `Cheapest ${cat ? "in " + catName(cat.id) : "overall"}: `) + productCard(p),
-          say: t(`أرخص واحد ${pName(p)} بـ ${money(p.price)}.`, `The cheapest is ${pName(p)} at ${money(p.price)}.`),
+          say: t(`أرخص واحد ${esc(pName(p))} بـ ${money(p.price)}.`, `The cheapest is ${esc(pName(p))} at ${money(p.price)}.`),
         };
       }
     }
@@ -3288,7 +3302,7 @@ document.addEventListener("click", (e) => {
             ". " +
             (p.stock > 0 ? t("متوفر دلوقتي.", "In stock now.") : t("نفد حالياً، أقدر أقولك بدائل.", "Sold out right now; I can suggest alternatives.")) +
             productCard(p),
-          say: t(`${pName(p)} بـ ${money(p.price)}.`, `${pName(p)} is ${money(p.price)}.`),
+          say: t(`${esc(pName(p))} بـ ${money(p.price)}.`, `${esc(pName(p))} is ${money(p.price)}.`),
         };
       }
       if (has(q, ["متوفر", "موجود", "فيه", "مخزون", "available", "stock", "in stock"])) {
@@ -3299,8 +3313,8 @@ document.addEventListener("click", (e) => {
               : t(`<b>${esc(pName(p))}</b> نفد دلوقتي.`, `<b>${esc(pName(p))}</b> is sold out right now.`)) + productCard(p),
           say:
             p.stock > 0
-              ? t(`${pName(p)} متوفر.`, `${pName(p)} is available.`)
-              : t(`${pName(p)} نفد.`, `${pName(p)} is sold out.`),
+              ? t(`${esc(pName(p))} متوفر.`, `${esc(pName(p))} is available.`)
+              : t(`${esc(pName(p))} نفد.`, `${esc(pName(p))} is sold out.`),
         };
       }
       // generic: show the matches

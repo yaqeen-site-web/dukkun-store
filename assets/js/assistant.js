@@ -247,8 +247,8 @@
     if (has(q, ["رقم", "واتساب", "اتصال", "تواصل", "contact", "phone", "whatsapp"])) {
       return {
         html: t(
-          `الرقم ${CFG.whatsapp.display} على واتساب واتصال، من ${CFG.contact.hoursAr}.`,
-          `Call or WhatsApp ${CFG.whatsapp.display}, ${CFG.contact.hoursEn}.`
+          `الرقم ${esc(CFG.whatsapp.display)} على واتساب واتصال، من ${CFG.contact.hoursAr}.`,
+          `Call or WhatsApp ${esc(CFG.whatsapp.display)}, ${CFG.contact.hoursEn}.`
         ),
         say: t("الرقم موجود على واتساب، من عشرة الصبح لتمانية بالليل.", "You can reach us on WhatsApp from ten to eight."),
       };
@@ -270,7 +270,7 @@
         const p = sorted[0];
         return {
           html: t(`أرخص حاجة ${cat ? "في " + catName(cat.id) : "عندنا"}: `, `Cheapest ${cat ? "in " + catName(cat.id) : "overall"}: `) + productCard(p),
-          say: t(`أرخص واحد ${pName(p)} بـ ${money(p.price)}.`, `The cheapest is ${pName(p)} at ${money(p.price)}.`),
+          say: t(`أرخص واحد ${esc(pName(p))} بـ ${money(p.price)}.`, `The cheapest is ${esc(pName(p))} at ${money(p.price)}.`),
         };
       }
     }
@@ -307,7 +307,7 @@
             ". " +
             (p.stock > 0 ? t("متوفر دلوقتي.", "In stock now.") : t("نفد حالياً، أقدر أقولك بدائل.", "Sold out right now; I can suggest alternatives.")) +
             productCard(p),
-          say: t(`${pName(p)} بـ ${money(p.price)}.`, `${pName(p)} is ${money(p.price)}.`),
+          say: t(`${esc(pName(p))} بـ ${money(p.price)}.`, `${esc(pName(p))} is ${money(p.price)}.`),
         };
       }
       if (has(q, ["متوفر", "موجود", "فيه", "مخزون", "available", "stock", "in stock"])) {
@@ -318,8 +318,8 @@
               : t(`<b>${esc(pName(p))}</b> نفد دلوقتي.`, `<b>${esc(pName(p))}</b> is sold out right now.`)) + productCard(p),
           say:
             p.stock > 0
-              ? t(`${pName(p)} متوفر.`, `${pName(p)} is available.`)
-              : t(`${pName(p)} نفد.`, `${pName(p)} is sold out.`),
+              ? t(`${esc(pName(p))} متوفر.`, `${esc(pName(p))} is available.`)
+              : t(`${esc(pName(p))} نفد.`, `${esc(pName(p))} is sold out.`),
         };
       }
       // generic: show the matches

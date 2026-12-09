@@ -128,11 +128,21 @@
     count() {
       return this.items().reduce((s, i) => s + i.qty, 0);
     },
+    /* never let the cart hold more than the shelf does: an imported catalogue
+       can say stock 0 for a product that is already in someone's cart */
     add(id, qty = 1) {
+      const p = productById(id);
+      const max = p ? Math.max(0, Number(p.stock) || 0) : 0;
       const list = readList(KEY.cart);
       const found = list.find((i) => i.id === id);
-      if (found) found.qty += qty;
-      else list.push({ id, qty });
+      const want = (found ? found.qty : 0) + Math.max(1, Number(qty) || 1);
+      const capped = Math.min(want, max);
+      if (capped <= 0) {
+        emit("cart:change");
+        return this.count();
+      }
+      if (found) found.qty = capped;
+      else list.push({ id, qty: capped });
       writeList(KEY.cart, list);
       emit("cart:change");
       return this.count();
@@ -141,10 +151,12 @@
       const list = readList(KEY.cart);
       const found = list.find((i) => i.id === id);
       if (!found) return;
+      const p = productById(id);
+      const max = p ? Math.max(0, Number(p.stock) || 0) : 0;
       if (qty <= 0) {
         writeList(KEY.cart, list.filter((i) => i.id !== id));
       } else {
-        found.qty = qty;
+        found.qty = Math.min(Math.floor(Number(qty) || 1), max || 1);
         writeList(KEY.cart, list);
       }
       emit("cart:change");

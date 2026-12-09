@@ -72,7 +72,7 @@
       catHost.innerHTML = (window.DUKKAN_CATEGORIES || [])
         .map((c) => {
           const count = products.filter((p) => p.category === c.id).length;
-          return `<a class="cat-tile reveal" href="category.html?cat=${c.id}">
+          return `<a class="cat-tile reveal" href="category.html?cat=${esc(c.id)}">
             <span class="cat-tile__art"><svg class="icon"><use href="#i-${c.icon}"></use></svg></span>
             <b data-i18n data-en="${esc(c.en)}">${esc(c.ar)}</b>
             <span>${count} ${t("منتج", "items")}</span>
@@ -101,7 +101,7 @@
       brandHost.innerHTML = (window.DUKKAN_BRANDS || [])
         .map(
           (b) =>
-            `<a href="search.html?brand=${b.id}" style="font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--muted)">${
+            `<a href="search.html?brand=${esc(b.id)}" style="font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--muted)">${
               DK.lang() === "en" ? b.en : b.ar
             }</a>`
         )
@@ -224,7 +224,7 @@
               .filter((c) => catCounts[c.id])
               .map(
                 (c) =>
-                  `<label><input type="radio" name="f-cat" value="${c.id}" ${state.cat === c.id ? "checked" : ""}> ${
+                  `<label><input type="radio" name="f-cat" value="${esc(c.id)}" ${state.cat === c.id ? "checked" : ""}> ${
                     DK.lang() === "en" ? c.en : c.ar
                   } <span class="n">${catCounts[c.id]}</span></label>`
               )
@@ -238,7 +238,7 @@
               .filter((b) => brandCounts[b.id])
               .map(
                 (b) =>
-                  `<label><input type="checkbox" name="f-brand" value="${b.id}" ${
+                  `<label><input type="checkbox" name="f-brand" value="${esc(b.id)}" ${
                     state.brands.includes(b.id) ? "checked" : ""
                   }> ${DK.lang() === "en" ? b.en : b.ar} <span class="n">${brandCounts[b.id]}</span></label>`
               )

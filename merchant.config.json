@@ -16,8 +16,10 @@
     "currencyEn": "EGP"
   },
   "whatsapp": {
-    "number": "201273474911",
-    "display": "0127 347 4911"
+    "number": "201000000000",
+    "display": "010 0000 0000",
+    "noteAr": "رقم تجريبي للمتجر الافتراضي — بدّله برقم التاجر في ملف الإعدادات.",
+    "noteEn": "Demo number for the sample storefront — replace it with the merchant number in the settings file."
   },
   "contact": {
     "email": "hello@dukkan.example",
