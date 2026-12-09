@@ -2,6 +2,12 @@
 <html lang="ar" dir="rtl" data-theme="light" data-palette="saffron">
 <head>
   <meta charset="utf-8" />
+  <!-- Content-Security-Policy. GitHub Pages cannot send headers, so this is the
+       meta form; frame-ancestors and report-uri are ignored here and belong in
+       server headers on any other host (see _headers).
+       style-src allows 'unsafe-inline' only because the markup uses style=""
+       attributes for layout; scripts are strictly same-origin. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self' https://wa.me; frame-src 'none'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>المقارنة | دكان</title>
   <meta name="description" content="قارن لحد 4 منتجات جنب بعض: السعر، التقييم، المواصفات والتوفر." />
@@ -13,32 +19,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tokens.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/merchant.generated.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/base.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/components.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/components-2.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/components-3.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/pages.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/pages-2.css?v=6c74ffa830" />
-  <link rel="stylesheet" href="assets/css/pages-3.css?v=6c74ffa830" />
-  <script>
-    // Paint theme + language before first paint (no flash).
-    (function () {
-      try {
-        var t = localStorage.getItem("dukkan:theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-        var pal = new URLSearchParams(location.search).get("palette");
-        if (pal && ["saffron", "clay", "citrus"].indexOf(pal) >= 0) document.documentElement.dataset.palette = pal;
-        var l = localStorage.getItem("dukkan:lang");
-        if (l === "en") {
-          document.documentElement.lang = "en";
-          document.documentElement.dir = "ltr";
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/merchant.generated.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/base.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/components.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/components-2.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/components-3.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/pages.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/pages-2.css?v=41cd79e1be" />
+  <link rel="stylesheet" href="assets/css/pages-3.css?v=41cd79e1be" />
+  <script src="assets/js/boot.js?v=41cd79e1be"></script>
   
 </head>
 <body data-page="compare">
@@ -464,14 +454,14 @@
 </section>
 
 
-  <script src="assets/js/merchant.generated.js?v=6c74ffa830"></script>
-  <script src="assets/js/config.js?v=6c74ffa830"></script>
-  <script src="assets/js/catalog.js?v=6c74ffa830"></script>
-  <script src="assets/js/core.js?v=6c74ffa830"></script>
-  <script src="assets/js/ui.js?v=6c74ffa830"></script>
-  <script src="assets/js/pages.js?v=6c74ffa830"></script>
-  <script src="assets/js/pages-shop.js?v=6c74ffa830"></script>
-  <script src="assets/js/assistant.js?v=6c74ffa830"></script>
+  <script src="assets/js/merchant.generated.js?v=41cd79e1be"></script>
+  <script src="assets/js/config.js?v=41cd79e1be"></script>
+  <script src="assets/js/catalog.js?v=41cd79e1be"></script>
+  <script src="assets/js/core.js?v=41cd79e1be"></script>
+  <script src="assets/js/ui.js?v=41cd79e1be"></script>
+  <script src="assets/js/pages.js?v=41cd79e1be"></script>
+  <script src="assets/js/pages-shop.js?v=41cd79e1be"></script>
+  <script src="assets/js/assistant.js?v=41cd79e1be"></script>
   
 </body>
 </html>

@@ -15,13 +15,13 @@
     </ol>
     <h1 data-list-title data-i18n data-en="Search">بحث</h1>
     <div class="searchbar" style="max-width:640px;margin-top:1rem">
-      <form class="searchbar__form" role="search" onsubmit="return false">
+      <form class="searchbar__form" role="search">
         <label class="sr-only" for="search-input">ابحث</label>
         <input id="search-input" type="search" placeholder="ابحث بالكلمة أو بالصوت..." data-en-placeholder="Search by word or voice..." autocomplete="off" />
         <button class="searchbar__mic" type="button" data-voice-search aria-label="بحث بالصوت" data-en-aria-label="Voice search">
           <svg class="icon" style="width:20px;height:20px"><use href="#i-mic"></use></svg>
         </button>
-        <button class="searchbar__go" type="button" aria-label="بحث" data-en-aria-label="Search" onclick="document.getElementById('search-input').dispatchEvent(new Event('input'))">
+        <button class="searchbar__go" type="button" data-search-go aria-label="بحث" data-en-aria-label="Search">
           <svg class="icon" style="width:19px;height:19px"><use href="#i-search"></use></svg>
         </button>
       </form>

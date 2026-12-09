@@ -1,0 +1,10 @@
+# Only honoured by hosts that support custom headers (Netlify, Cloudflare Pages).
+# GitHub Pages ignores this file; there the same policy ships as a meta tag in
+# every page, minus frame-ancestors and report-uri, which meta cannot express.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), camera=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin

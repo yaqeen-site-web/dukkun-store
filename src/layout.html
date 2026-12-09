@@ -2,6 +2,12 @@
 <html lang="ar" dir="rtl" data-theme="light" data-palette="{{PALETTE}}">
 <head>
   <meta charset="utf-8" />
+  <!-- Content-Security-Policy. GitHub Pages cannot send headers, so this is the
+       meta form; frame-ancestors and report-uri are ignored here and belong in
+       server headers on any other host (see _headers).
+       style-src allows 'unsafe-inline' only because the markup uses style=""
+       attributes for layout; scripts are strictly same-origin. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self' https://wa.me; frame-src 'none'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{TITLE}} | {{BRAND_AR}}</title>
   <meta name="description" content="{{DESC}}" />
@@ -22,23 +28,7 @@
   <link rel="stylesheet" href="assets/css/pages.css" />
   <link rel="stylesheet" href="assets/css/pages-2.css" />
   <link rel="stylesheet" href="assets/css/pages-3.css" />
-  <script>
-    // Paint theme + language before first paint (no flash).
-    (function () {
-      try {
-        var t = localStorage.getItem("dukkan:theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-        var pal = new URLSearchParams(location.search).get("palette");
-        if (pal && ["saffron", "clay", "citrus"].indexOf(pal) >= 0) document.documentElement.dataset.palette = pal;
-        var l = localStorage.getItem("dukkan:lang");
-        if (l === "en") {
-          document.documentElement.lang = "en";
-          document.documentElement.dir = "ltr";
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="assets/js/boot.js"></script>
   {{EXTRA_HEAD}}
 </head>
 <body data-page="{{PAGE}}">

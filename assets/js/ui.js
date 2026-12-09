@@ -246,3 +246,16 @@
   /* ---------- offline notice ---------- */
   window.addEventListener("offline", () => ui.toast(t("مفيش نت", "You are offline"), "warn"));
 })();
+
+/* search bar: no inline handlers (CSP forbids them), so both the form submit and
+   the round button are handled here for every page that has a search bar */
+document.addEventListener("submit", (e) => {
+  if (e.target.closest(".searchbar__form")) e.preventDefault();
+});
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-search-go]");
+  if (!go) return;
+  const form = go.closest(".searchbar__form");
+  const input = form ? form.querySelector("input") : document.getElementById("search-input");
+  if (input) input.dispatchEvent(new Event("input", { bubbles: true }));
+});
