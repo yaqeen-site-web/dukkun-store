@@ -180,6 +180,51 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
        stay intact. JS is left readable on purpose: it ships gzipped, and a
        hand-rolled JS minifier is a bug factory. Run a real minifier (esbuild)
        in a CI step if the bundle ever needs to shrink further. */
+    /* Guard against the minifier eating calc(): a dropped calc() declaration
+       fails silently in the browser, which is how the assistant button once
+       ended up parked at the top of the page. Runs on every build. */
+    const assertCss = (src, out) => {
+      /* comments go away in the bundle, so count them out of the source first */
+      const count = (s) => (s.match(/calc\(/g) || []).length;
+      const srcCount = count(src.replace(/\/\*[\s\S]*?\*\//g, ""));
+      if (srcCount !== count(out)) {
+        throw new Error(`css minify dropped calc(): ${srcCount} in source, ${count(out)} in bundle`);
+      }
+      const bad = [];
+      const re = /calc\(/g;
+      let m;
+      while ((m = re.exec(out))) {
+        let depth = 0;
+        let j = m.index + 4;
+        for (; j < out.length; j++) {
+          if (out[j] === "(") depth++;
+          else if (out[j] === ")") {
+            depth--;
+            if (depth === 0) break;
+          }
+        }
+        const body = out.slice(m.index + 5, j);
+        for (let k = 0; k < body.length; k++) {
+          const c = body[k];
+          if (c === "-" && body[k + 1] === "-") {
+            const close = body.indexOf(")", k);
+            k = close < 0 ? body.length : close;
+            continue;
+          }
+          if (c !== "+" && c !== "-") continue;
+          const prev = body[k - 1] || "";
+          const next = body[k + 1] || "";
+          if (prev === "(" || prev === "," || prev === "") continue;
+          if (prev === " " && next === " ") continue;
+          /* a hyphen inside a name such as safe-area-inset-bottom is not an operator */
+          if (/[A-Za-z0-9_.]/.test(prev) && /[A-Za-z0-9_.]/.test(next)) continue;
+          bad.push(body.slice(Math.max(0, k - 16), k + 16));
+        }
+      }
+      if (bad.length) {
+        throw new Error(`css minify broke calc() spacing in ${bad.length} place(s): ${bad.slice(0, 3).join(" | ")}`);
+      }
+    };
     const minifyCss = (src) => {
       /* calc()/min()/max()/clamp() need the space around + and -: without it
          the browser drops the whole declaration. Collect their ranges first so
@@ -236,7 +281,10 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
     };
     const cssParts = [];
     for (const f of CSS_ORDER) cssParts.push(`/* ==== ${f} ==== */\n` + (await read(path.join(ROOT, "assets", "css", f))));
-    await writeFile(path.join(ROOT, "assets", "css", "app.css"), minifyCss(cssParts.join("\n")), "utf8");
+    const cssSource = cssParts.join("\n");
+    const cssBundle = minifyCss(cssSource);
+    assertCss(cssSource, cssBundle);
+    await writeFile(path.join(ROOT, "assets", "css", "app.css"), cssBundle, "utf8");
     const jsParts = [];
     for (const f of JS_ORDER) jsParts.push(`/* ==== ${f} ==== */\n` + (await read(path.join(ROOT, "assets", "js", f))));
     await writeFile(path.join(ROOT, "assets", "js", "app.js"), jsParts.join("\n"), "utf8");
