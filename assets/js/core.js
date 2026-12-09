@@ -85,6 +85,13 @@
 
   /* ---------- money ---------- */
   const fmt = new Intl.NumberFormat("en-US");
+  /* delivery zone for a governorate: fees, ETA and the carrier note */
+  function zoneFor(gov) {
+    const zones = (CFG.deliveryZones || []);
+    const hit = zones.find((z) => (z.governorates || []).indexOf(gov) >= 0);
+    return hit || zones[zones.length - 1] || null;
+  }
+
   function money(value, opts = {}) {
     const n = Number(value) || 0;
     const cur = lang === "en" ? CFG.money.currencyEn : CFG.money.currencyAr;
@@ -429,6 +436,7 @@
     isRTL,
     applyLang,
     money,
+    zoneFor,
     discountPct,
     cart,
     wishlist,

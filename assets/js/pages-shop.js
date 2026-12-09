@@ -207,7 +207,13 @@
         subtotal: cart.subtotal(),
         shipping: cart.shipping(),
         total: cart.total(),
-        status: "awaiting_whatsapp",
+        status: "awaiting_confirmation",
+        statusHistory: [
+          { state: "placed", at: new Date().toISOString() },
+          { state: "awaiting_confirmation", at: new Date().toISOString() },
+        ],
+        payment: { method: data.payment, state: data.payment === "cod" ? "pending_cod" : "pending" },
+        zone: DK.zoneFor(data.governorate),
       };
       orders.add(order);
 
@@ -257,9 +263,9 @@
               <svg class="icon"><use href="#i-whatsapp"></use></svg>
               ${t("افتح واتساب تاني", "Open WhatsApp again")}
             </a>
-            <a class="btn btn--ghost" href="track.html?number=${encodeURIComponent(number)}">
+            <a class="btn btn--ghost" href="order.html?number=${encodeURIComponent(number)}">
               <svg class="icon"><use href="#i-box"></use></svg>
-              ${t("تتبع الطلب", "Track the order")}
+              ${t("صفحة الطلب", "Order page")}
             </a>
           </div>
           <p class="small muted">${t("الطلب محفوظ في المتصفح ده عشان تقدر تتابعه.", "The order is saved in this browser so you can track it.")}</p>

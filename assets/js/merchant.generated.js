@@ -41,7 +41,12 @@ window.DUKKAN_MERCHANT = {
       "en": "Cairo and Giza",
       "daysAr": "24 ساعة",
       "daysEn": "24 hours",
-      "fee": 60
+      "fee": 60,
+      "governorates": [
+        "القاهرة",
+        "الجيزة",
+        "القليوبية"
+      ]
     },
     {
       "id": "delta",
@@ -49,7 +54,20 @@ window.DUKKAN_MERCHANT = {
       "en": "Alexandria and the Delta",
       "daysAr": "24-48 ساعة",
       "daysEn": "24-48 hours",
-      "fee": 60
+      "fee": 60,
+      "governorates": [
+        "الإسكندرية",
+        "البحيرة",
+        "الدقهلية",
+        "الغربية",
+        "المنوفية",
+        "كفر الشيخ",
+        "دمياط",
+        "الشرقية",
+        "بورسعيد",
+        "الإسماعيلية",
+        "السويس"
+      ]
     },
     {
       "id": "upper",
@@ -57,7 +75,17 @@ window.DUKKAN_MERCHANT = {
       "en": "Upper Egypt",
       "daysAr": "3-4 أيام",
       "daysEn": "3-4 days",
-      "fee": 75
+      "fee": 75,
+      "governorates": [
+        "الفيوم",
+        "بني سويف",
+        "المنيا",
+        "أسيوط",
+        "سوهاج",
+        "قنا",
+        "الأقصر",
+        "أسوان"
+      ]
     },
     {
       "id": "remote",
@@ -65,7 +93,14 @@ window.DUKKAN_MERCHANT = {
       "en": "Remote areas",
       "daysAr": "4-5 أيام",
       "daysEn": "4-5 days",
-      "fee": 90
+      "fee": 90,
+      "governorates": [
+        "مطروح",
+        "البحر الأحمر",
+        "الوادي الجديد",
+        "شمال سيناء",
+        "جنوب سيناء"
+      ]
     }
   ],
   "payments": [
