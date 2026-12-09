@@ -202,14 +202,114 @@
   fileInput?.addEventListener("change", () => fileInput.files[0] && readFile(fileInput.files[0]));
 
   let fileText = "";
-  function readFile(file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      fileText = String(reader.result || "");
-      if (status) status.textContent = t("اتقرأ: ", "Loaded: ") + file.name + " (" + Math.round(file.size / 1024) + " KB)";
-      $("#paste-area").value = fileText;
-    };
-    reader.readAsText(file, "utf-8");
+
+  /* ---------- vendor loaders (only fetched when a file needs them) ---------- */
+  const loaded = {};
+  function loadScript(src) {
+    if (loaded[src]) return loaded[src];
+    loaded[src] = new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = src;
+      el.onload = resolve;
+      el.onerror = () => reject(new Error("failed to load " + src));
+      document.head.appendChild(el);
+    });
+    return loaded[src];
+  }
+
+  function say(msg) {
+    if (status) status.textContent = msg;
+  }
+
+  /* ---------- Excel (.xlsx / .xls) ---------- */
+  async function rowsFromExcel(buf) {
+    await loadScript("assets/vendor/xlsx.full.min.js");
+    const wb = window.XLSX.read(new Uint8Array(buf), { type: "array" });
+    const out = [];
+    wb.SheetNames.forEach((name) => {
+      const sheet = wb.Sheets[name];
+      const rows = window.XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
+      rows.forEach((r) => out.push(r));
+    });
+    return out;
+  }
+
+  /* ---------- PDF: best effort text-table read ---------- */
+  async function rowsFromPdf(buf) {
+    await loadScript("assets/vendor/pdf.min.js");
+    const pdfjs = window.pdfjsLib;
+    pdfjs.GlobalWorkerOptions.workerSrc = "assets/vendor/pdf.worker.min.js";
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+    const lines = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const content = await page.getTextContent();
+      const byLine = new Map();
+      content.items.forEach((it) => {
+        if (!it.str || !it.str.trim()) return;
+        const y = Math.round(it.transform[5] / 3) * 3;
+        if (!byLine.has(y)) byLine.set(y, []);
+        byLine.get(y).push({ x: it.transform[4], s: it.str });
+      });
+      [...byLine.entries()]
+        .sort((a, b) => b[0] - a[0])
+        .forEach(([, parts]) => {
+          const text = parts.sort((a, b) => a.x - b.x).map((p) => p.s).join(" ").replace(/\s+/g, " ").trim();
+          if (text) lines.push(text);
+        });
+    }
+    /* heuristic: a row is a line with at least one number; last number = price,
+       a second integer under 1000 = stock, the rest = the product name */
+    const rows = [];
+    lines.forEach((line) => {
+      const nums = line.match(/\d[\d.,]*/g);
+      if (!nums || !nums.length) return;
+      const price = Number(nums[nums.length - 1].replace(/,/g, ""));
+      if (!isFinite(price) || price <= 0) return;
+      let name = line;
+      nums.forEach((x) => (name = name.replace(x, " ")));
+      name = name.replace(/[|•·]+/g, " ").replace(/\s+/g, " ").trim();
+      if (name.length < 3) return;
+      const stock = nums.length > 1 ? Math.round(Number(nums[nums.length - 2].replace(/,/g, ""))) : "";
+      rows.push({ name, price, stock: isFinite(stock) && stock < 10000 ? stock : "" });
+    });
+    return rows;
+  }
+
+  /* ---------- one entry point for every file type ---------- */
+  async function readFile(file) {
+    const name = (file.name || "").toLowerCase();
+    const kb = Math.round(file.size / 1024);
+    try {
+      if (/\.(xlsx|xls|xlsm)$/.test(name)) {
+        say(t("بقرأ ملف إكسل...", "Reading Excel file..."));
+        const rows = await rowsFromExcel(await file.arrayBuffer());
+        fileText = JSON.stringify(rows, null, 2);
+        $("#paste-area").value = fileText;
+        say(t("اتقرأ: ", "Loaded: ") + file.name + " (" + kb + " KB) — " + rows.length + t(" صف", " rows"));
+        return;
+      }
+      if (/\.pdf$/.test(name)) {
+        say(t("بقرأ ملف PDF...", "Reading PDF..."));
+        const rows = await rowsFromPdf(await file.arrayBuffer());
+        fileText = JSON.stringify(rows, null, 2);
+        $("#paste-area").value = fileText;
+        say(
+          t("اتقرأ: ", "Loaded: ") + file.name + " (" + kb + " KB) — " +
+            rows.length + t(" صف مستخرج. راجع الأسماء والأسعار قبل الحفظ: قراءة PDF تقديرية.", " rows extracted. Review names and prices before saving: PDF reading is best effort.")
+        );
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        fileText = String(reader.result || "");
+        say(t("اتقرأ: ", "Loaded: ") + file.name + " (" + kb + " KB)");
+        $("#paste-area").value = fileText;
+      };
+      reader.readAsText(file, "utf-8");
+    } catch (err) {
+      say(t("مش عارف أقرأ الملف ده: ", "Could not read this file: ") + (err && err.message ? err.message : "error"));
+    }
   }
 
   $("#load-demo")?.addEventListener("click", () => {
