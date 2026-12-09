@@ -5,7 +5,10 @@
 /* ---- Assistant widget ---- */
 .assistant-fab {
   position: fixed;
-  inset-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom));
+  /* plain offsets on purpose: an env() inside calc() in this rule was being
+     dropped by the browser, which parked the button at the top of the page.
+     The bottom nav clearance is handled in the media query below. */
+  bottom: var(--sp-5);
   inset-inline-end: var(--sp-5);
   z-index: var(--z-assistant);
   display: inline-flex;
@@ -59,13 +62,13 @@
 }
 @media (max-width: 860px) {
   .assistant-fab {
-    inset-block-end: calc(var(--bottomnav-h) + var(--sp-4));
+    bottom: calc(var(--bottomnav-h) + var(--sp-4));
   }
 }
 
 .assistant {
   position: fixed;
-  inset-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom));
+  bottom: var(--sp-5);
   inset-inline-end: var(--sp-5);
   width: min(400px, calc(100vw - 2 * var(--sp-4)));
   height: min(620px, calc(100vh - 6rem));
@@ -523,6 +526,20 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--sp-4);
 }
+/* brands index: a catalogue of eight fills 4 / 2 / 1 columns exactly, so no
+   row is left with an empty cell, and every tile in a row is the same height */
+[data-brands] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+[data-brands] .card {
+  height: 100%;
+}
+@media (max-width: 899px) {
+  [data-brands] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  [data-brands] { grid-template-columns: minmax(0, 1fr); }
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -662,7 +679,7 @@ dd.spec-label {
 @media (max-width: 860px) {
   main { padding-bottom: calc(var(--bottomnav-h) + 84px); }
   .assistant-fab {
-    inset-block-end: calc(var(--bottomnav-h) + var(--sp-3));
+    bottom: calc(var(--bottomnav-h) + var(--sp-3));
     inset-inline-end: var(--sp-3);
     padding: 0.62em 0.9em;
   }

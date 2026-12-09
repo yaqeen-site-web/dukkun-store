@@ -181,6 +181,27 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
        hand-rolled JS minifier is a bug factory. Run a real minifier (esbuild)
        in a CI step if the bundle ever needs to shrink further. */
     const minifyCss = (src) => {
+      /* calc()/min()/max()/clamp() need the space around + and -: without it
+         the browser drops the whole declaration. Collect their ranges first so
+         the whitespace pass knows where it must keep a space. */
+      const mathRanges = [];
+      {
+        const re = /\b(?:calc|min|max|clamp)\(/g;
+        let m;
+        while ((m = re.exec(src))) {
+          let depth = 0;
+          let j = m.index + m[0].length - 1;
+          for (; j < src.length; j++) {
+            if (src[j] === "(") depth++;
+            else if (src[j] === ")") {
+              depth--;
+              if (depth === 0) break;
+            }
+          }
+          mathRanges.push([m.index, j]);
+        }
+      }
+      const inMath = (pos) => mathRanges.some(([a, b]) => pos > a && pos < b);
       let out = "";
       let i = 0;
       const n = src.length;
@@ -203,7 +224,8 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
           while (j < n && /\s/.test(src[j])) j++;
           const prev = out[out.length - 1] || "";
           const next = src[j] || "";
-          out += /[{};:,>~+()]/.test(prev) || /[{};:,>~+()]/.test(next) ? "" : " ";
+          const tight = /[{};:,>~+()]/.test(prev) || /[{};:,>~+()]/.test(next);
+          out += tight && !(inMath(i) && prev !== "(" && prev !== "," && next !== ")" && next !== ",") ? "" : " ";
           i = j;
           continue;
         }
