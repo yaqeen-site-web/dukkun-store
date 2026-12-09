@@ -62,19 +62,31 @@
   backdrop-filter: blur(6px);
 }
 .hero h1 {
-  font-size: var(--step-6);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  /* fluid, and capped against the viewport width so a long Arabic headline can
+     never run past the screen edge on a phone */
+  font-size: clamp(1.55rem, 7.2vw, var(--step-6));
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   margin: var(--sp-5) 0 var(--sp-4);
   color: #fff;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
 }
 .hero h1 em {
   font-style: normal;
   color: var(--brand-300);
   position: relative;
-  white-space: nowrap;
+  /* was nowrap: that made the long Arabic line overflow at 390 */
+  white-space: normal;
+  /* the underline follows every wrapped line instead of one fixed bar */
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 96% / 100% 3px;
+  padding-bottom: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .hero h1 em::after {
+  content: none !important;
   content: "";
   position: absolute;
   inset-inline: 0;
