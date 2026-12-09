@@ -177,7 +177,9 @@
   font-weight: 600;
 }
 .hero__float--1 {
-  inset-block-start: 6%;
+  /* sits on the card's empty side, below the "picked for you" label: at 6% it
+     covered the start of that label */
+  inset-block-start: 24%;
   inset-inline-start: -4%;
   animation: heroCard 7s var(--ease) infinite alternate-reverse;
 }
