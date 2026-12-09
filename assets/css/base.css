@@ -1,3 +1,33 @@
+/* Images: soft shimmer while they decode on a slow link, a visible
+   broken state instead of an empty box, and no motion when the user
+   asked for reduced motion. */
+img {
+  background-color: var(--bg-alt, #f1ece2);
+  background-image: linear-gradient(100deg, transparent 22%, rgba(255, 255, 255, 0.55) 45%, transparent 68%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: img-shimmer 1.4s linear infinite;
+}
+img.is-loaded,
+img.is-failed {
+  animation: none;
+  background: none;
+}
+img.is-failed {
+  outline: 1px dashed var(--line, #ddd);
+  outline-offset: -1px;
+  padding: 0.5rem;
+  font-size: var(--step--2, 0.75rem);
+  color: var(--ink-500, #6b6b6b);
+}
+@keyframes img-shimmer {
+  from { background-position: 180% 0; }
+  to { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  img { animation: none; }
+}
+
 /* [hidden] must win over component display rules (grid/flex) */
 [hidden] { display: none !important; }
 

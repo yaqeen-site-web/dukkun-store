@@ -397,6 +397,16 @@
     })
   );
 
+  /* no speech recognition in this browser: hide the microphones instead of
+     leaving a control that can only apologise when pressed */
+  if (!SR) {
+    $$("[data-voice-search]").forEach((b) => {
+      b.hidden = true;
+    });
+    const amic = $("#assistant-mic");
+    if (amic) amic.hidden = true;
+  }
+
   /* ---------- header voice search ---------- */
   $$("[data-voice-search]").forEach((btn) => {
     btn.addEventListener("click", () =>

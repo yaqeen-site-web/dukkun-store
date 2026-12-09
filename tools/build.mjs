@@ -100,6 +100,21 @@ async function main() {
   const siteUrl = (merchant.site && merchant.site.url) || "";
   const ogImage = siteUrl + ((merchant.site && merchant.site.ogImage) || merchant.brand.logo || "");
 
+  /* an offer that is live at build time reserves its strip's height in the
+     static HTML, so the page does not jump before the script measures it */
+  const camp = merchant.campaign || {};
+  const nowMs = Date.now();
+  const campaignLive =
+    !!camp.enabled &&
+    (!camp.startsAt || nowMs >= Date.parse(camp.startsAt)) &&
+    (!camp.endsAt || nowMs <= Date.parse(camp.endsAt));
+  const campaignClass = campaignLive ? "has-campaign" : "";
+
+  /* The offer strip is rendered at build time so it is in the first paint: no
+     layout jump while the script loads, and the offer still shows with JS off.
+     The script only adds the live countdown and the dismiss behaviour. */
+  const campaignHtml = campaignLive ? renderCampaign(merchant.campaign) : "";
+
   const brandTokens = {
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
@@ -111,6 +126,8 @@ async function main() {
       ? `<img src="${merchant.brand.logo}" alt="" width="30" height="30" decoding="async" />`
       : merchant.brand.initial,
     "{{PALETTE}}": merchant.brand.palette || "saffron",
+    "{{CAMPAIGN_CLASS}}": campaignClass,
+    "{{CAMPAIGN}}": campaignHtml,
     "{{WA_NUMBER}}": (merchant.whatsapp && merchant.whatsapp.number) || "",
     "{{WA_DISPLAY}}": (merchant.whatsapp && merchant.whatsapp.display) || "",
     "{{CONTACT_EMAIL}}": (merchant.contact && merchant.contact.email) || "",
@@ -384,3 +401,24 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+
+/* Static markup for the campaign strip (same classes the runtime uses). */
+function renderCampaign(c) {
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const href = c.collection ? "category.html?cat=" + encodeURIComponent(c.collection) : "search.html?sale=1";
+  const timer = c.countdown && c.endsAt ? '<span class="campaign__timer" data-campaign-timer aria-live="off"></span>' : "";
+  const x = c.dismissible
+    ? '<button type="button" class="campaign__x" aria-label="اقفل العرض" data-en-aria-label="Dismiss offer"><svg class="icon"><use href="#i-close"></use></svg></button>'
+    : "";
+  return (
+    '<div class="campaign" role="region" aria-label="عرض حالي" data-en-aria-label="Current offer">' +
+    '<div class="campaign__in">' +
+    '<svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>' +
+    '<span class="campaign__text" data-i18n data-en="' + esc(c.en) + '">' + esc(c.ar) + "</span>" +
+    timer +
+    '<a class="campaign__cta" href="' + href + '" data-i18n data-en="' + esc(c.ctaEn) + '">' + esc(c.ctaAr) + "</a>" +
+    x +
+    "</div></div>"
+  );
+}

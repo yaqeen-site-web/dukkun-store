@@ -264,23 +264,33 @@
      harmless under prefers-reduced-motion. */
   function initCampaign() {
     const c = CFG.campaign || {};
-    if (!c.enabled) return;
+    /* the strip may already be in the HTML (the build renders it): keep one
+       way to clear it and its reserved space */
+    const prebuilt = document.querySelector(".campaign");
+    const clear = () => {
+      if (prebuilt) prebuilt.remove();
+      document.documentElement.classList.remove("has-campaign");
+    };
+    if (!c.enabled) return clear();
     const now = Date.now();
     const start = c.startsAt ? Date.parse(c.startsAt) : null;
     const end = c.endsAt ? Date.parse(c.endsAt) : null;
-    if (start && now < start) return;
-    if (end && now > end) return;
+    if (start && now < start) return clear();
+    if (end && now > end) return clear();
     try {
-      if (c.dismissible && sessionStorage.getItem("dukkan:campaign-off") === "1") return;
+      if (c.dismissible && sessionStorage.getItem("dukkan:campaign-off") === "1") return clear();
     } catch (e) {}
     if (c.accent) document.documentElement.style.setProperty("--campaign-accent", c.accent);
-    const strip = document.createElement("div");
-    strip.className = "campaign";
+    /* built into the page already? reuse it, otherwise create it */
+    let strip = prebuilt;
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.className = "campaign";
     strip.setAttribute("role", "region");
     strip.setAttribute("aria-label", t("عرض حالي", "Current offer"));
     const href = c.collection ? "category.html?cat=" + encodeURIComponent(c.collection) : "search.html?sale=1";
-    strip.innerHTML =
-      '<div class="campaign__in">' +
+      strip.innerHTML =
+        '<div class="campaign__in">' +
       '<svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>' +
       '<span class="campaign__text">' + esc(DK.lang() === "en" ? c.en : c.ar) + "</span>" +
       (c.countdown && end ? '<span class="campaign__timer" data-campaign-timer aria-live="off"></span>' : "") +
@@ -288,15 +298,13 @@
       (c.dismissible
         ? '<button type="button" class="campaign__x" aria-label="' + t("اقفل العرض", "Dismiss offer") + '"><svg class="icon"><use href="#i-close"></use></svg></button>'
         : "") +
-      "</div>";
-    document.body.insertBefore(strip, document.body.firstChild);
+        "</div>";
+      document.body.insertBefore(strip, document.body.firstChild);
+    }
     /* the strip is fixed so it survives scrolling: push the header and the page
        down by its measured height, and re-measure when it wraps on a narrow screen */
-    const basePad = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
     const fit = () => {
-      const h = strip.offsetHeight;
-      document.documentElement.style.setProperty("--campaign-h", h + "px");
-      document.body.style.paddingTop = basePad + h + "px";
+      document.documentElement.style.setProperty("--campaign-h", strip.offsetHeight + "px");
     };
     document.documentElement.classList.add("has-campaign");
     fit();
@@ -330,7 +338,6 @@
       } catch (e) {}
       strip.remove();
       document.documentElement.classList.remove("has-campaign");
-      document.body.style.paddingTop = basePad + "px";
     });
   }
 

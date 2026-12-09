@@ -24,6 +24,24 @@
   };
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /* ---------- image loading / broken states ---------- */
+  const markImg = (img, cls) => {
+    img.classList.remove(cls === "is-loaded" ? "is-failed" : "is-loaded");
+    img.classList.add(cls);
+  };
+  document.addEventListener("load", (e) => {
+    if (e.target && e.target.tagName === "IMG") markImg(e.target, "is-loaded");
+  }, true);
+  document.addEventListener("error", (e) => {
+    if (e.target && e.target.tagName === "IMG") markImg(e.target, "is-failed");
+  }, true);
+  const sweepImgs = () =>
+    $$("img").forEach((img) => {
+      if (img.complete) markImg(img, img.naturalWidth ? "is-loaded" : "is-failed");
+    });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sweepImgs);
+  else sweepImgs();
+
   const debounce = (fn, ms = 180) => {
     let id;
     return (...a) => {
