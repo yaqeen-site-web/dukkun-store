@@ -124,7 +124,7 @@ async function main() {
      Concatenation only, in the dependency order the layout used, so behaviour
      is unchanged; the versioned query string already busts caches per deploy. */
   const CSS_ORDER = [
-    "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
+    "fonts.css", "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
     "components-3.css", "pages.css", "pages-2.css", "pages-3.css",
   ];
   const JS_ORDER = [
