@@ -1,0 +1,458 @@
+/* ==========================================================================
+   دكان — Components part 1: buttons, inputs, badges, topbar, header, nav
+   ========================================================================== */
+
+/* ---- Buttons ---- */
+.btn {
+  --btn-bg: var(--brand-500);
+  --btn-fg: var(--on-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0.72em 1.35em;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: var(--step-0);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease),
+    background var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:hover {
+  color: var(--btn-fg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-brand);
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn .icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  border-color: var(--line-strong);
+}
+.btn--ghost:hover {
+  --btn-bg: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.btn--soft {
+  --btn-bg: var(--brand-soft);
+  --btn-fg: var(--brand-text);
+}
+.btn--soft:hover {
+  --btn-bg: var(--brand-100);
+  box-shadow: none;
+}
+
+.btn--dark {
+  --btn-bg: var(--ink-800);
+  --btn-fg: #fff;
+}
+[data-theme="dark"] .btn--dark {
+  --btn-bg: #eef1f6;
+  --btn-fg: #0a1018;
+}
+
+.btn--danger {
+  --btn-bg: var(--danger);
+  --btn-fg: #fff;
+}
+
+.btn--block {
+  width: 100%;
+}
+.btn--sm {
+  padding: 0.5em 0.9em;
+  font-size: var(--step--1);
+}
+.btn--lg {
+  padding: 0.9em 1.8em;
+  font-size: var(--step-1);
+}
+
+/* Icon button */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+.icon-btn:hover {
+  background: var(--bg-alt);
+  color: var(--brand-text);
+}
+.icon-btn:active {
+  transform: scale(0.94);
+}
+.icon-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Count badge on icon buttons */
+.icon-btn .count {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 0;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 4px;
+  border-radius: var(--r-pill);
+  background: var(--brand-500);
+  color: var(--on-brand);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bg);
+  transform: scale(0);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.icon-btn .count.is-on {
+  transform: scale(1);
+}
+.icon-btn .count.bump {
+  animation: bump var(--dur-3) var(--ease-out);
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* ---- Inputs ---- */
+.field {
+  display: grid;
+  gap: var(--sp-2);
+}
+.field > label,
+.label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.72em 0.9em;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500) 25%, transparent);
+}
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.select[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.hint {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.error-text {
+  font-size: var(--step--1);
+  color: var(--danger);
+  font-weight: 600;
+  display: none;
+}
+.error-text.is-on {
+  display: block;
+}
+
+/* Checkbox / radio */
+.check {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: start;
+  cursor: pointer;
+  font-size: var(--step-0);
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand-500);
+  margin-top: 3px;
+  flex: none;
+}
+
+/* ---- Badges & pills ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.28em 0.7em;
+  border-radius: var(--r-pill);
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--bg-alt);
+  color: var(--text-soft);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.badge--brand {
+  background: var(--brand-500);
+  color: var(--on-brand);
+  border-color: transparent;
+}
+.badge--sale {
+  background: var(--danger);
+  color: #fff;
+  border-color: transparent;
+}
+.badge--soft {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  border-color: transparent;
+}
+.badge--ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: transparent;
+}
+.badge--out {
+  background: var(--bg-alt);
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.45em 0.9em;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-2) var(--ease);
+}
+.chip:hover {
+  border-color: var(--brand-500);
+  color: var(--brand-text);
+}
+.chip[aria-pressed="true"],
+.chip.is-active {
+  background: var(--ink-800);
+  color: #fff;
+  border-color: transparent;
+}
+[data-theme="dark"] .chip[aria-pressed="true"],
+[data-theme="dark"] .chip.is-active {
+  background: var(--brand-400);
+  color: var(--on-brand);
+}
+.chip .x {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  background: var(--ink-800);
+  color: #e9edf3;
+  font-size: var(--step--1);
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: calc(var(--z-header) + 1);
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.topbar__msg {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.topbar__msg .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-300);
+  flex: none;
+}
+.topbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  border: 1px solid transparent;
+  color: #cfd8e5;
+  cursor: pointer;
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition: all var(--dur-2) var(--ease);
+}
+.topbar__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.topbar__link .icon {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 720px) {
+  .topbar__msg span.long {
+    display: none;
+  }
+}
+
+/* merchant logo inside the brand mark (falls back to the initial letter) */
+.brand__mark img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: inherit; }
+
+/* The strip is fixed, so its height is reserved on the body. The build adds
+   .has-campaign to <html> when an offer is live, and the script publishes the
+   measured height as --campaign-h. The fallback keeps the page from jumping
+   while the script is still loading on a slow connection.
+   The strip carries no min-height of its own: clamping it to --campaign-h made
+   the measurement feed itself, so a tall English banner kept its height after
+   switching back to Arabic. Its height is always its own content height now. */
+:root { --campaign-h: 48px; }
+/* fallbacks track the real banner height per width (measured in both languages)
+   so the page does not jump before the script publishes the exact value */
+@media (max-width: 600px) { :root { --campaign-h: 84px; } }
+@media (max-width: 380px) { :root { --campaign-h: 104px; } }
+@media (max-width: 340px) { :root { --campaign-h: 126px; } }
+html.has-campaign body { padding-top: var(--campaign-h); }
+
+/* ---------- campaign strip (dated offer from merchant config) ---------- */
+.campaign {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 80;
+  background: var(--campaign-accent, var(--brand));
+  color: #fff;
+  font-size: var(--step--1);
+}
+.campaign__in {
+  max-width: var(--wrap, 1200px);
+  margin-inline: auto;
+  padding: .5rem var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.campaign .icon { width: 16px; height: 16px; flex: none; }
+/* the fixed header sits below the strip, and the page starts below both */
+.has-campaign .header { top: var(--campaign-h, 0px); }
+.campaign__text { font-weight: 600; }
+.campaign__timer:empty { display: none; }
+.campaign__timer {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, .22);
+  border-radius: 999px;
+  padding: .15em .6em;
+  font-variant-numeric: tabular-nums;
+}
+.campaign__cta {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.campaign__x {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  padding: .35rem;
+  margin-inline-start: auto;
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.campaign__x:hover { background: rgba(0, 0, 0, .2); }
+@media (max-width: 520px) {
+  .campaign__in { justify-content: flex-start; text-align: start; }
+  .campaign__cta { order: 3; }
+}
+
+/* ---------- printable quote ---------- */
+.quote { display: grid; gap: var(--sp-4); }
+.quote__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--line);
+}
+.quote__brand { font-size: var(--step-2); font-weight: 700; }
+.quote__meta { display: grid; gap: .35rem; font-size: var(--step--1); }
+.quote__meta > div { display: flex; gap: .5rem; justify-content: space-between; min-width: 12ch; }
+.quote__table { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+.quote__table th, .quote__table td {
+  text-align: start;
+  padding: .6rem .5rem;
+  border-bottom: 1px solid var(--line);
+}
+.quote__table thead th { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+.quote__table tfoot td { border-bottom: 0; border-top: 2px solid var(--line); padding-top: .8rem; }
+.quote__note { margin: 0; max-width: 70ch; }
+@media (max-width: 560px) {
+  .quote__table th:nth-child(3), .quote__table td:nth-child(3) { display: none; }
+}

@@ -1,0 +1,11 @@
+/* Print: the quote is the document; the shop chrome is not. */
+@media print {
+  .header, .footer, .topbar, .bottomnav, .assistant, .assistant-fab,
+  .campaign, .no-print, .breadcrumbs, .skip-link, .toast-host { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .section, .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .panel { border: 0 !important; box-shadow: none !important; background: #fff !important; }
+  .quote__table th, .quote__table td { border-bottom: 1px solid #bbb !important; }
+  a[href]::after { content: ""; }
+  @page { margin: 16mm; }
+}

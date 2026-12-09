@@ -29,7 +29,9 @@ function parsePage(raw) {
   return { meta, body };
 }
 
-const CATEGORIES = [
+/* the merchant may declare its own departments in merchant.config.json
+   (shop.categories); otherwise the platform defaults below apply */
+let CATEGORIES = [
   { id: "electronics", ar: "إلكترونيات", en: "Electronics", icon: "plug" },
   { id: "home", ar: "البيت والأثاث", en: "Home and furniture", icon: "home" },
   { id: "kitchen", ar: "مطبخ", en: "Kitchen", icon: "cup" },
@@ -83,6 +85,9 @@ async function main() {
 
   /* ---- merchant config: single source for brand, colours, zones, payments ---- */
   const merchant = JSON.parse(await read(path.join(ROOT, "merchant.config.json"), "utf8"));
+  if (Array.isArray(merchant.shop && merchant.shop.categories) && merchant.shop.categories.length) {
+    CATEGORIES = merchant.shop.categories;
+  }
   await writeFile(
     path.join(ROOT, "assets/js/merchant.generated.js"),
     "/* generated from merchant.config.json by tools/build.mjs - do not edit */\n" +
