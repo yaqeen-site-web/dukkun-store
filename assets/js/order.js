@@ -21,8 +21,9 @@
   const host = $("#order-confirm");
   if (!host) return;
 
-  const number = new URLSearchParams(location.search).get("number");
-  const order = number ? orders.find(number) : null;
+  const qs = new URLSearchParams(location.search);
+  const number = qs.get("number");
+  const order = number ? orders.own(number) || orders.find(number, qs.get("phone")) : null;
 
   if (!order) {
     host.innerHTML = `<div class="empty" style="max-width:60ch;margin-inline:auto">

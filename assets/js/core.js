@@ -250,6 +250,21 @@
         (o) => o.number === String(number).trim().toUpperCase() && norm(o.phone).slice(-9) === want
       );
     },
+    /* the browser that just placed this order may open its confirmation
+       without retyping the phone; every other browser must prove the phone */
+    markOwn(number) {
+      try {
+        sessionStorage.setItem("dukkan:own-order", String(number));
+      } catch (e) {}
+    },
+    own(number) {
+      try {
+        if (sessionStorage.getItem("dukkan:own-order") !== String(number)) return undefined;
+      } catch (e) {
+        return undefined;
+      }
+      return this.all().find((o) => o.number === String(number));
+    },
     remove(number) {
       const list = readList(KEY.orders).filter((o) => o.number !== number);
       writeList(KEY.orders, list);

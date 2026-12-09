@@ -219,6 +219,7 @@
         zone: DK.zoneFor(data.governorate),
       };
       orders.add(order);
+      orders.markOwn(number);
 
       const payLabel = {
         cod: t("الدفع عند الاستلام", "Cash on delivery"),
