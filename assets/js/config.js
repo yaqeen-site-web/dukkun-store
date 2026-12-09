@@ -104,4 +104,6 @@ window.DUKKAN_CONFIG = {
   C.payments = M.payments || [];
   C.tracking = M.tracking || {};
   C.admin = M.admin || { enabled: false };
+  C.campaign = M.campaign || { enabled: false };
+  C.analytics = M.analytics || { ga4: "", metaPixel: "" };
 })();

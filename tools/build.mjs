@@ -127,6 +127,25 @@ async function main() {
   const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
   const built = [];
 
+  /* analytics: emitted only when the merchant set an id, so an unconfigured
+     deployment ships an empty file and makes no third-party request */
+  const an = merchant.analytics || {};
+  const ga = (an.ga4 || "").trim();
+  const px = (an.metaPixel || "").trim();
+  let analytics = "/* no analytics id configured: nothing loads, nothing is sent */\nwindow.DUKKAN_ANALYTICS = function () {};\n";
+  if (ga || px) {
+    analytics = `/* analytics loaded from merchant config */
+window.DUKKAN_ANALYTICS = function () {
+${ga ? `  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=${ga}"; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
+  gtag("js", new Date()); gtag("config", "${ga}");` : ""}
+${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", "${px}"); fbq("track", "PageView");` : ""}
+};
+`;
+  }
+  await writeFile(path.join(ROOT, "assets", "js", "analytics.js"), analytics, "utf8");
+
   /* ---------- bundle: one css + one js request instead of 17 ----------
      Concatenation only, in the dependency order the layout used, so behaviour
      is unchanged; the versioned query string already busts caches per deploy. */
@@ -208,6 +227,7 @@ async function main() {
       .replace(/\{\{CANONICAL\}\}/g, siteUrl ? siteUrl + (meta.output ?? file) : "")
       .replace(/\{\{OG_IMAGE\}\}/g, ogImage)
       .replace(/\{\{EXTRA_JS\}\}/g, meta.js ?? "")
+      .replace(/<script src="assets\/js\/app\.js"><\/script>/, '<script src="assets/js/analytics.js"></script>\n  <script src="assets/js/app.js"></script>')
       .replace(/\{\{CATEGORY_OPTIONS\}\}/g, bits.categoryOptions)
       .replace(/\{\{NAV_CATEGORIES\}\}/g, bits.navCategories)
       .replace(/\{\{MEGA_COLUMNS\}\}/g, bits.megaColumns)

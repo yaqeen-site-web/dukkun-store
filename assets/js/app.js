@@ -177,6 +177,24 @@ window.DUKKAN_MERCHANT = {
   "site": {
     "url": "https://yaqeen-site-web.github.io/dukkun-store/",
     "ogImage": "assets/img/og.svg"
+  },
+  "campaign": {
+    "enabled": true,
+    "ar": "عرض السنة الجديدة: خصم 10% على كل الساعات لحد 10 يناير",
+    "en": "New Year offer: 10% off every watch until January 10",
+    "ctaAr": "شوف الساعات",
+    "ctaEn": "See the watches",
+    "collection": "watches",
+    "startsAt": "2026-12-01T00:00:00+02:00",
+    "endsAt": "2027-01-10T23:59:59+02:00",
+    "accent": "#c2410c",
+    "countdown": true,
+    "dismissible": true
+  },
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "note": "Left empty on purpose: nothing loads and nothing is sent until a real id is set here."
   }
 };
 
@@ -287,6 +305,8 @@ window.DUKKAN_CONFIG = {
   C.payments = M.payments || [];
   C.tracking = M.tracking || {};
   C.admin = M.admin || { enabled: false };
+  C.campaign = M.campaign || { enabled: false };
+  C.analytics = M.analytics || { ga4: "", metaPixel: "" };
 })();
 
 /* ==== catalog.js ==== */
@@ -1670,6 +1690,95 @@ window.DUKKAN_CATALOG = [
 
   /* ---------- offline notice ---------- */
   window.addEventListener("offline", () => ui.toast(t("مفيش نت", "You are offline"), "warn"));
+
+  /* ---------- campaign strip ----------
+     A dated offer from merchant config: shown only inside its window, with an
+     optional countdown, its own accent, and a link to the featured collection.
+     Dismissal lasts the session, and the countdown only rewrites text, so it is
+     harmless under prefers-reduced-motion. */
+  function initCampaign() {
+    const c = CFG.campaign || {};
+    if (!c.enabled) return;
+    const now = Date.now();
+    const start = c.startsAt ? Date.parse(c.startsAt) : null;
+    const end = c.endsAt ? Date.parse(c.endsAt) : null;
+    if (start && now < start) return;
+    if (end && now > end) return;
+    try {
+      if (c.dismissible && sessionStorage.getItem("dukkan:campaign-off") === "1") return;
+    } catch (e) {}
+    if (c.accent) document.documentElement.style.setProperty("--campaign-accent", c.accent);
+    const strip = document.createElement("div");
+    strip.className = "campaign";
+    strip.setAttribute("role", "region");
+    strip.setAttribute("aria-label", t("عرض حالي", "Current offer"));
+    const href = c.collection ? "category.html?cat=" + encodeURIComponent(c.collection) : "search.html?sale=1";
+    strip.innerHTML =
+      '<div class="campaign__in">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>' +
+      '<span class="campaign__text">' + esc(DK.lang() === "en" ? c.en : c.ar) + "</span>" +
+      (c.countdown && end ? '<span class="campaign__timer" data-campaign-timer aria-live="off"></span>' : "") +
+      '<a class="campaign__cta" href="' + href + '">' + esc(DK.lang() === "en" ? c.ctaEn : c.ctaAr) + "</a>" +
+      (c.dismissible
+        ? '<button type="button" class="campaign__x" aria-label="' + t("اقفل العرض", "Dismiss offer") + '"><svg class="icon"><use href="#i-close"></use></svg></button>'
+        : "") +
+      "</div>";
+    document.body.insertBefore(strip, document.body.firstChild);
+    /* the strip is fixed so it survives scrolling: push the header and the page
+       down by its measured height, and re-measure when it wraps on a narrow screen */
+    const basePad = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+    const fit = () => {
+      const h = strip.offsetHeight;
+      document.documentElement.style.setProperty("--campaign-h", h + "px");
+      document.body.style.paddingTop = basePad + h + "px";
+    };
+    document.documentElement.classList.add("has-campaign");
+    fit();
+    /* the strip wraps to two or three lines on a narrow screen, and the Arabic
+       webfont changes those line boxes: re-measure until it settles */
+    requestAnimationFrame(fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(strip);
+    window.addEventListener("resize", fit, { passive: true });
+    const timer = strip.querySelector("[data-campaign-timer]");
+    if (timer && end) {
+      const tick = () => {
+        const left = end - Date.now();
+        if (left <= 0) {
+          timer.textContent = "";
+          strip.remove();
+          return;
+        }
+        const d = Math.floor(left / 86400000);
+        const h = Math.floor((left % 86400000) / 3600000);
+        const m = Math.floor((left % 3600000) / 60000);
+        const sec = Math.floor((left % 60000) / 1000);
+        timer.textContent = (d ? d + t(" ي ", "d ") : "") + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+    strip.querySelector(".campaign__x")?.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem("dukkan:campaign-off", "1");
+      } catch (e) {}
+      strip.remove();
+      document.documentElement.classList.remove("has-campaign");
+      document.body.style.paddingTop = basePad + "px";
+    });
+  }
+
+  /* ---------- analytics slots ----------
+     Inert until an id exists in merchant config. When one does, the build emits
+     assets/js/analytics.js and adds the host to the CSP; with no id, this is a
+     no-op and the page makes no third-party request. */
+  function initAnalytics() {
+    if (window.DUKKAN_ANALYTICS) window.DUKKAN_ANALYTICS();
+  }
+
+  /* run once the shell is in the DOM (this file is loaded at the end of body) */
+  initCampaign();
+  initAnalytics();
 })();
 
 /* search bar: no inline handlers (CSP forbids them), so both the form submit and

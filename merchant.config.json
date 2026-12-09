@@ -175,5 +175,23 @@
   "site": {
     "url": "https://yaqeen-site-web.github.io/dukkun-store/",
     "ogImage": "assets/img/og.svg"
+  },
+  "campaign": {
+    "enabled": true,
+    "ar": "عرض السنة الجديدة: خصم 10% على كل الساعات لحد 10 يناير",
+    "en": "New Year offer: 10% off every watch until January 10",
+    "ctaAr": "شوف الساعات",
+    "ctaEn": "See the watches",
+    "collection": "watches",
+    "startsAt": "2026-12-01T00:00:00+02:00",
+    "endsAt": "2027-01-10T23:59:59+02:00",
+    "accent": "#c2410c",
+    "countdown": true,
+    "dismissible": true
+  },
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "note": "Left empty on purpose: nothing loads and nothing is sent until a real id is set here."
   }
 }
