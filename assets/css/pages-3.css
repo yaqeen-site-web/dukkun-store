@@ -23,7 +23,8 @@
   font-size: var(--step--1);
   cursor: pointer;
   box-shadow: var(--shadow-3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease);
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease),
+    opacity var(--dur-2) var(--ease);
 }
 /* on the money path the floating button covered the add-to-cart button and the
    checkout form fields: hide it there, and each page carries its own entry */
@@ -31,6 +32,17 @@ body[data-page="product"] .assistant-fab,
 body[data-page="checkout"] .assistant-fab,
 body[data-page="order"] .assistant-fab {
   display: none;
+}
+@media (max-width: 900px) {
+  /* the header carries the assistant at these widths (see .header__askbtn) */
+  .assistant-fab { display: none; }
+}
+/* never sit on top of something the shopper can tap: the script samples what is
+   under the button and steps it aside while a tile, link or field is beneath it */
+.assistant-fab--aside {
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  pointer-events: none;
 }
 .assistant-fab:hover {
   transform: translateY(-2px) scale(1.02);

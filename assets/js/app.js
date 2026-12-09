@@ -1584,12 +1584,86 @@ window.DUKKAN_CATALOG = [
   window.DK.bus.addEventListener("wishlist:change", () => paintCounts(false));
   window.DK.bus.addEventListener("compare:change", () => paintCounts(false));
 
-  /* ---------- header stuck shadow ---------- */
+  /* ---------- header stuck shadow, and the compact bar on scroll ----------
+     Any header taller than a fifth of the viewport collapses once the page
+     scrolls, whatever the width, so the page keeps the screen it needs. */
   const header = $(".header");
   if (header) {
-    const onScroll = () => header.classList.toggle("is-stuck", window.scrollY > 8);
+    const narrow = window.matchMedia("(max-width: 900px)");
+    let expandedH = 0;
+    const measure = () => {
+      if (!header.classList.contains("is-compact")) expandedH = header.offsetHeight;
+    };
+    const onScroll = () => {
+      header.classList.toggle("is-stuck", window.scrollY > 8);
+      if (!expandedH) measure();
+      const tall = expandedH > window.innerHeight * 0.2;
+      const compact = (narrow.matches || tall) && window.scrollY > 96;
+      header.classList.toggle("is-compact", compact);
+      if (!compact) header.classList.remove("header--searching");
+    };
+    const onResize = () => {
+      const wasCompact = header.classList.contains("is-compact");
+      header.classList.remove("is-compact");
+      expandedH = header.offsetHeight;
+      if (wasCompact) onScroll();
+    };
+    measure();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    if (narrow.addEventListener) narrow.addEventListener("change", onResize);
+    $$("[data-search-toggle]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const open = header.classList.toggle("header--searching");
+        if (open) {
+          const q = $("#q");
+          if (q) setTimeout(() => q.focus(), 60);
+        }
+      })
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") header.classList.remove("header--searching");
+    });
+  }
+
+  /* ---------- the floating assistant never covers something tappable ----------
+     A fixed bubble in the corner will eventually land on a category tile, a card
+     or a button. Sample what is under it and step it aside while that is true;
+     it comes back as soon as the area is clear. */
+  const fab = $(".assistant-fab");
+  if (fab) {
+    const TAPPABLE = 'a,button,input,select,textarea,label,summary,[role="button"],[data-ask]';
+    const busy = () => {
+      const r = fab.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      const pts = [
+        [r.left + 6, r.top + 6],
+        [r.right - 6, r.top + 6],
+        [r.left + 6, r.bottom - 6],
+        [r.right - 6, r.bottom - 6],
+        [(r.left + r.right) / 2, (r.top + r.bottom) / 2]
+      ];
+      for (const [x, y] of pts) {
+        const hit = document
+          .elementsFromPoint(x, y)
+          .find((el) => el !== fab && !fab.contains(el) && !(el.contains && el.contains(fab)));
+        if (hit && hit.closest(TAPPABLE)) return true;
+      }
+      return false;
+    };
+    let timer = 0;
+    const check = () => {
+      timer = 0;
+      fab.classList.toggle("assistant-fab--aside", busy());
+    };
+    const queue = () => {
+      if (!timer) timer = setTimeout(check, 140);
+    };
+    check();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    document.addEventListener("langchange", queue);
   }
 
   /* ---------- drawer ---------- */

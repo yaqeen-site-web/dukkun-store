@@ -401,3 +401,42 @@
     font-size: 1.2rem;
   }
 }
+
+/* ---------- compact header once the page scrolls ----------
+   The expanded header carries the brand row, the icon row and the search field.
+   On a phone that is close to half the screen, so after the first scroll it
+   collapses to one slim bar: menu, logo mark, search, cart. The search button
+   opens the real search row underneath, and everything expands again at the
+   top of the page. Desktop keeps the full header. */
+.header__searchbtn { display: none; }
+@media (max-width: 900px) {
+  .header__main { transition: height var(--dur-2) var(--ease); }
+  .header.is-compact .header__main {
+    flex-wrap: nowrap;
+    height: 52px;
+    padding-block: 0;
+    gap: var(--sp-2);
+    align-items: center;
+  }
+  .header.is-compact .brand__text { display: none; }
+  .header.is-compact .brand__mark { width: 32px; height: 32px; font-size: 17px; }
+  .header.is-compact .searchbar { display: none; }
+  .header.is-compact .header__searchbtn { display: inline-flex; margin-inline-start: auto; }
+  .header.is-compact .header__actions { margin-inline-start: 0; gap: var(--sp-1); }
+  .header.is-compact .header__actions > a:not([href="cart.html"]) { display: none; }
+  .header.is-compact.header--searching .header__main {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: var(--sp-2);
+    row-gap: var(--sp-2);
+  }
+  .header.is-compact.header--searching .searchbar { display: block; order: 5; flex: 1 0 100%; }
+  .header.is-compact.header--searching .header__searchbtn { display: none; }
+}
+
+/* the assistant lives in the header on small screens: a fixed corner bubble
+   cannot avoid the tile grid there, so the header button carries it instead */
+.header__askbtn { display: none; }
+@media (max-width: 900px) {
+  .header__askbtn { display: inline-flex; }
+}
