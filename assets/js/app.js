@@ -2571,6 +2571,10 @@ document.addEventListener("click", (e) => {
             <svg class="icon"><use href="#i-whatsapp"></use></svg>
             ${t("اسأل عن المنتج على واتساب", "Ask about this on WhatsApp")}
           </a>
+          <button class="btn btn--ghost btn--sm" type="button" data-open-assistant>
+            <svg class="icon"><use href="#i-support"></use></svg>
+            ${t("اسأل المساعد", "Ask the assistant")}
+          </button>
         </div>
 
         <div>
@@ -2664,6 +2668,12 @@ document.addEventListener("click", (e) => {
     );
 
     // related
+    /* the floating button is hidden on product pages (it covered the buy box),
+       so the buy box carries its own way into the assistant */
+    $$("[data-open-assistant]", host).forEach((b) =>
+      b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant())
+    );
+
     const rel = getCatalog().filter((x) => x.id !== p.id && (x.category === p.category || x.brand === p.brand)).slice(0, 4);
     const relHost = $("[data-related]");
     if (relHost && rel.length) paintGrid(relHost, rel);

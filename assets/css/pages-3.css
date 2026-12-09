@@ -25,6 +25,11 @@
   box-shadow: var(--shadow-3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
   transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease);
 }
+/* on a product page the floating button sat on top of the add-to-cart button,
+   which is the money path: hide it there and use the entry inside the buy box */
+body[data-page="product"] .assistant-fab {
+  display: none;
+}
 .assistant-fab:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: var(--shadow-3), 0 0 0 1px var(--brand-400) inset;
