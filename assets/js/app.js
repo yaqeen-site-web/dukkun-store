@@ -195,7 +195,41 @@ window.DUKKAN_MERCHANT = {
     "ga4": "",
     "metaPixel": "",
     "note": "Left empty on purpose: nothing loads and nothing is sent until a real id is set here."
-  }
+  },
+  "testimonials": [
+    {
+      "name": "محمود عبد الرحمن",
+      "city": "القاهرة",
+      "rating": 5,
+      "ar": "طلبت الساعة يوم الحد ووصلت التلات. اتكلمت معاهم على واتساب قبل الشحن وردوا في دقايق، والساعة زي الصور بالظبط.",
+      "en": "Ordered the watch on Sunday, it arrived Tuesday. They replied in minutes on WhatsApp before shipping, and it looks exactly like the photos.",
+      "product": "apple-watch-s4"
+    },
+    {
+      "name": "سارة مصطفى",
+      "city": "الإسكندرية",
+      "rating": 5,
+      "ar": "أول مرة أشتري أونلاين وأنا مرتاحة. بعتولي رقم الشحنة وكلموني قبل التوصيل، والدفع كان عند الاستلام.",
+      "en": "First time I buy online and feel safe. They sent the tracking number and called before delivery, and I paid on delivery.",
+      "product": "airpods-3"
+    },
+    {
+      "name": "كريم حسن",
+      "city": "المنصورة",
+      "rating": 4,
+      "ar": "المنتج كويس والسعر أحسن من المحلات. الشحن خد يوم زيادة بس بلغوني بده بدري.",
+      "en": "Good product, better price than the shops. Delivery took a day longer but they told me in advance.",
+      "product": "iphone-13-pro"
+    },
+    {
+      "name": "نهى إبراهيم",
+      "city": "دمنهور",
+      "rating": 5,
+      "ar": "سألت المساعد على باور بانك في حدود ١٠٠٠ جنيه وطلعت لي اختيارين، واحد منهم جبته وفعلاً شغال تمام.",
+      "en": "I asked the assistant for a power bank under 1000 and it gave me two options. I bought one and it works well.",
+      "product": ""
+    }
+  ]
 };
 
 /* ==== config.js ==== */
@@ -306,6 +340,7 @@ window.DUKKAN_CONFIG = {
   C.tracking = M.tracking || {};
   C.admin = M.admin || { enabled: false };
   C.campaign = M.campaign || { enabled: false };
+  C.testimonials = M.testimonials || [];
   C.analytics = M.analytics || { ga4: "", metaPixel: "" };
 })();
 
@@ -1838,8 +1873,35 @@ document.addEventListener("click", (e) => {
   }
 
   /* ---------- home ---------- */
+  /* merchant-authored testimonials: name, city, stars, quote, optional product */
+  function renderTestimonials() {
+    const host = $("[data-testimonials]");
+    if (!host) return;
+    const list = CFG.testimonials || [];
+    if (!list.length) {
+      $("[data-testimonials-section]").hidden = true;
+      return;
+    }
+    const en = DK.lang() === "en";
+    host.innerHTML = list
+      .map((r) => {
+        const p = r.product ? productById(r.product) : null;
+        const stars = "★★★★★".slice(0, Math.max(1, Math.min(5, Number(r.rating) || 5)));
+        return `<figure class="card reveal" style="margin:0;display:grid;gap:var(--sp-2)">
+          <div style="color:var(--brand);letter-spacing:.12em" aria-label="${esc(String(r.rating || 5))}/5">${stars}</div>
+          <blockquote style="margin:0">${esc(en ? r.en || r.ar : r.ar)}</blockquote>
+          <figcaption class="small muted" style="margin:0">
+            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(r.city)}
+            ${p ? ` · <a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>` : ""}
+          </figcaption>
+        </figure>`;
+      })
+      .join("");
+  }
+
   function renderHome() {
     const products = getCatalog();
+    renderTestimonials();
 
     /* hero pick card: rotate the three best-rated products */
     const heroPicks = [...products].sort((a, b) => b.rating - a.rating).slice(0, 3);

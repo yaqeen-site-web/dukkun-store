@@ -194,5 +194,39 @@ window.DUKKAN_MERCHANT = {
     "ga4": "",
     "metaPixel": "",
     "note": "Left empty on purpose: nothing loads and nothing is sent until a real id is set here."
-  }
+  },
+  "testimonials": [
+    {
+      "name": "محمود عبد الرحمن",
+      "city": "القاهرة",
+      "rating": 5,
+      "ar": "طلبت الساعة يوم الحد ووصلت التلات. اتكلمت معاهم على واتساب قبل الشحن وردوا في دقايق، والساعة زي الصور بالظبط.",
+      "en": "Ordered the watch on Sunday, it arrived Tuesday. They replied in minutes on WhatsApp before shipping, and it looks exactly like the photos.",
+      "product": "apple-watch-s4"
+    },
+    {
+      "name": "سارة مصطفى",
+      "city": "الإسكندرية",
+      "rating": 5,
+      "ar": "أول مرة أشتري أونلاين وأنا مرتاحة. بعتولي رقم الشحنة وكلموني قبل التوصيل، والدفع كان عند الاستلام.",
+      "en": "First time I buy online and feel safe. They sent the tracking number and called before delivery, and I paid on delivery.",
+      "product": "airpods-3"
+    },
+    {
+      "name": "كريم حسن",
+      "city": "المنصورة",
+      "rating": 4,
+      "ar": "المنتج كويس والسعر أحسن من المحلات. الشحن خد يوم زيادة بس بلغوني بده بدري.",
+      "en": "Good product, better price than the shops. Delivery took a day longer but they told me in advance.",
+      "product": "iphone-13-pro"
+    },
+    {
+      "name": "نهى إبراهيم",
+      "city": "دمنهور",
+      "rating": 5,
+      "ar": "سألت المساعد على باور بانك في حدود ١٠٠٠ جنيه وطلعت لي اختيارين، واحد منهم جبته وفعلاً شغال تمام.",
+      "en": "I asked the assistant for a power bank under 1000 and it gave me two options. I bought one and it works well.",
+      "product": ""
+    }
+  ]
 };

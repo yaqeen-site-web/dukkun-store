@@ -105,5 +105,6 @@ window.DUKKAN_CONFIG = {
   C.tracking = M.tracking || {};
   C.admin = M.admin || { enabled: false };
   C.campaign = M.campaign || { enabled: false };
+  C.testimonials = M.testimonials || [];
   C.analytics = M.analytics || { ga4: "", metaPixel: "" };
 })();
