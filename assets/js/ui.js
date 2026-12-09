@@ -242,8 +242,18 @@
     }
     $$(".reveal:not(.is-in)", root).forEach((n) => io.observe(n));
   }
+  /* one binder for every assistant trigger, static or rendered later */
+  const bindAssistantButtons = (root = document) =>
+    $$("[data-open-assistant]", root).forEach((b) => {
+      if (b.dataset.assistantBound) return;
+      b.dataset.assistantBound = "1";
+      b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant());
+    });
+  window.DK.bindAssistantButtons = bindAssistantButtons;
+
   window.DK.observeReveals = observeReveals;
   observeReveals();
+  bindAssistantButtons();
   /* anything rendered after load must reveal too: watch for .reveal nodes
      arriving in the DOM (product grids, brand cards, testimonials) */
   if (window.MutationObserver) {

@@ -30,7 +30,7 @@
 <body data-page="{{PAGE}}">
   {{> icons}}
   {{CAMPAIGN}}
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <a class="skip-link" href="#main" data-i18n data-en="Skip to content">تخطَّ إلى المحتوى</a>
 
   <!-- ===== Top bar ===== -->
   <div class="topbar">
@@ -67,14 +67,14 @@
       <a class="brand" href="index.html" aria-label="{{BRAND_AR}}، الصفحة الرئيسية">
         <span class="brand__mark" aria-hidden="true">{{LOGO_MARK}}</span>
         <span class="brand__text">
-          <span class="brand__name">{{BRAND_AR}}</span>
+          <span class="brand__name" data-i18n data-en="{{BRAND_EN}}">{{BRAND_AR}}</span>
           <span class="brand__tag" data-i18n data-en="{{TAGLINE_EN}}">{{TAGLINE_AR}}</span>
         </span>
       </a>
 
       <div class="searchbar">
         <form class="searchbar__form" data-search-form role="search">
-          <label class="sr-only" for="q">ابحث</label>
+          <label class="sr-only" for="q" data-i18n data-en="Search">ابحث</label>
           <select class="searchbar__cat" aria-label="القسم" data-en-aria-label="Category" id="search-cat">
             <option value="" data-i18n data-en="All">الكل</option>
             {{CATEGORY_OPTIONS}}
@@ -153,7 +153,7 @@
       <div class="drawer__head">
         <a class="brand" href="index.html">
           <span class="brand__mark" aria-hidden="true">{{LOGO_MARK}}</span>
-          <span class="brand__name">{{BRAND_AR}}</span>
+          <span class="brand__name" data-i18n data-en="{{BRAND_EN}}">{{BRAND_AR}}</span>
         </a>
         <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق" data-en-aria-label="Close">
           <svg class="icon"><use href="#i-close"></use></svg>
@@ -188,7 +188,7 @@
         <div class="footer__about">
           <a class="brand" href="index.html" style="margin-bottom:1rem">
             <span class="brand__mark" aria-hidden="true">{{LOGO_MARK}}</span>
-            <span class="brand__name">{{BRAND_AR}}</span>
+            <span class="brand__name" data-i18n data-en="{{BRAND_EN}}">{{BRAND_AR}}</span>
           </a>
           <p data-i18n data-en="A general store for electronics, home, kitchen and personal care. Order on the site, confirm on WhatsApp, pay on delivery.">
             متجر عام للإلكترونيات والأدوات المنزلية والمطبخ والعناية الشخصية. اطلب من الموقع، وأكد على واتساب، وادفع عند الاستلام.

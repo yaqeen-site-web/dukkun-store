@@ -86,7 +86,7 @@
           <div style="color:var(--brand);letter-spacing:.12em" aria-label="${esc(String(r.rating || 5))}/5">${stars}</div>
           <blockquote style="margin:0">${esc(en ? r.en || r.ar : r.ar)}</blockquote>
           <figcaption class="small muted" style="margin:0">
-            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(r.city)}
+            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(en ? r.cityEn || r.city : r.city)}
             ${p ? ` · <a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>` : ""}
           </figcaption>
         </figure>`;
@@ -201,7 +201,7 @@
     if (stat) stat.textContent = products.length;
 
     $("#hero-ask")?.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant());
-    $$("[data-open-assistant]").forEach((b) => b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant()));
+    window.DK.bindAssistantButtons && window.DK.bindAssistantButtons();
 
     const news = $("[data-newsletter]");
     if (news) {
@@ -759,9 +759,7 @@
     // related
     /* the floating button is hidden on product pages (it covered the buy box),
        so the buy box carries its own way into the assistant */
-    $$("[data-open-assistant]", host).forEach((b) =>
-      b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant())
-    );
+    window.DK.bindAssistantButtons && window.DK.bindAssistantButtons(host);
 
     const rel = getCatalog().filter((x) => x.id !== p.id && (x.category === p.category || x.brand === p.brand)).slice(0, 4);
     const relHost = $("[data-related]");
@@ -781,5 +779,10 @@
     if (PAGE === "brands") renderBrands();
     if (PAGE === "category" || PAGE === "search") renderCategoryOrSearch();
     if (PAGE === "product") renderProduct();
+    /* rendered markup can carry data-en text: re-apply the chosen language so a
+       shopper who picked English does not see Arabic labels appear after render */
+    try {
+      DK.applyLang(DK.lang());
+    } catch (e) {}
   });
 })();

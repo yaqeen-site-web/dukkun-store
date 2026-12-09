@@ -199,6 +199,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "محمود عبد الرحمن",
       "city": "القاهرة",
+      "cityEn": "Cairo",
       "rating": 5,
       "ar": "طلبت الساعة يوم الحد ووصلت التلات. اتكلمت معاهم على واتساب قبل الشحن وردوا في دقايق، والساعة زي الصور بالظبط.",
       "en": "Ordered the watch on Sunday, it arrived Tuesday. They replied in minutes on WhatsApp before shipping, and it looks exactly like the photos.",
@@ -207,6 +208,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "سارة مصطفى",
       "city": "الإسكندرية",
+      "cityEn": "Alexandria",
       "rating": 5,
       "ar": "أول مرة أشتري أونلاين وأنا مرتاحة. بعتولي رقم الشحنة وكلموني قبل التوصيل، والدفع كان عند الاستلام.",
       "en": "First time I buy online and feel safe. They sent the tracking number and called before delivery, and I paid on delivery.",
@@ -215,6 +217,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "كريم حسن",
       "city": "المنصورة",
+      "cityEn": "Mansoura",
       "rating": 4,
       "ar": "المنتج كويس والسعر أحسن من المحلات. الشحن خد يوم زيادة بس بلغوني بده بدري.",
       "en": "Good product, better price than the shops. Delivery took a day longer but they told me in advance.",
@@ -223,6 +226,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "نهى إبراهيم",
       "city": "دمنهور",
+      "cityEn": "Damanhur",
       "rating": 5,
       "ar": "سألت المساعد على باور بانك في حدود ١٠٠٠ جنيه وطلعت لي اختيارين، واحد منهم جبته وفعلاً شغال تمام.",
       "en": "I asked the assistant for a power bank under 1000 and it gave me two options. I bought one and it works well.",

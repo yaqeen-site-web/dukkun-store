@@ -200,6 +200,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "محمود عبد الرحمن",
       "city": "القاهرة",
+      "cityEn": "Cairo",
       "rating": 5,
       "ar": "طلبت الساعة يوم الحد ووصلت التلات. اتكلمت معاهم على واتساب قبل الشحن وردوا في دقايق، والساعة زي الصور بالظبط.",
       "en": "Ordered the watch on Sunday, it arrived Tuesday. They replied in minutes on WhatsApp before shipping, and it looks exactly like the photos.",
@@ -208,6 +209,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "سارة مصطفى",
       "city": "الإسكندرية",
+      "cityEn": "Alexandria",
       "rating": 5,
       "ar": "أول مرة أشتري أونلاين وأنا مرتاحة. بعتولي رقم الشحنة وكلموني قبل التوصيل، والدفع كان عند الاستلام.",
       "en": "First time I buy online and feel safe. They sent the tracking number and called before delivery, and I paid on delivery.",
@@ -216,6 +218,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "كريم حسن",
       "city": "المنصورة",
+      "cityEn": "Mansoura",
       "rating": 4,
       "ar": "المنتج كويس والسعر أحسن من المحلات. الشحن خد يوم زيادة بس بلغوني بده بدري.",
       "en": "Good product, better price than the shops. Delivery took a day longer but they told me in advance.",
@@ -224,6 +227,7 @@ window.DUKKAN_MERCHANT = {
     {
       "name": "نهى إبراهيم",
       "city": "دمنهور",
+      "cityEn": "Damanhur",
       "rating": 5,
       "ar": "سألت المساعد على باور بانك في حدود ١٠٠٠ جنيه وطلعت لي اختيارين، واحد منهم جبته وفعلاً شغال تمام.",
       "en": "I asked the assistant for a power bank under 1000 and it gave me two options. I bought one and it works well.",
@@ -1768,8 +1772,18 @@ window.DUKKAN_CATALOG = [
     }
     $$(".reveal:not(.is-in)", root).forEach((n) => io.observe(n));
   }
+  /* one binder for every assistant trigger, static or rendered later */
+  const bindAssistantButtons = (root = document) =>
+    $$("[data-open-assistant]", root).forEach((b) => {
+      if (b.dataset.assistantBound) return;
+      b.dataset.assistantBound = "1";
+      b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant());
+    });
+  window.DK.bindAssistantButtons = bindAssistantButtons;
+
   window.DK.observeReveals = observeReveals;
   observeReveals();
+  bindAssistantButtons();
   /* anything rendered after load must reveal too: watch for .reveal nodes
      arriving in the DOM (product grids, brand cards, testimonials) */
   if (window.MutationObserver) {
@@ -1997,7 +2011,7 @@ document.addEventListener("click", (e) => {
           <div style="color:var(--brand);letter-spacing:.12em" aria-label="${esc(String(r.rating || 5))}/5">${stars}</div>
           <blockquote style="margin:0">${esc(en ? r.en || r.ar : r.ar)}</blockquote>
           <figcaption class="small muted" style="margin:0">
-            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(r.city)}
+            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(en ? r.cityEn || r.city : r.city)}
             ${p ? ` · <a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>` : ""}
           </figcaption>
         </figure>`;
@@ -2112,7 +2126,7 @@ document.addEventListener("click", (e) => {
     if (stat) stat.textContent = products.length;
 
     $("#hero-ask")?.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant());
-    $$("[data-open-assistant]").forEach((b) => b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant()));
+    window.DK.bindAssistantButtons && window.DK.bindAssistantButtons();
 
     const news = $("[data-newsletter]");
     if (news) {
@@ -2670,9 +2684,7 @@ document.addEventListener("click", (e) => {
     // related
     /* the floating button is hidden on product pages (it covered the buy box),
        so the buy box carries its own way into the assistant */
-    $$("[data-open-assistant]", host).forEach((b) =>
-      b.addEventListener("click", () => window.DK.openAssistant && window.DK.openAssistant())
-    );
+    window.DK.bindAssistantButtons && window.DK.bindAssistantButtons(host);
 
     const rel = getCatalog().filter((x) => x.id !== p.id && (x.category === p.category || x.brand === p.brand)).slice(0, 4);
     const relHost = $("[data-related]");
@@ -2692,6 +2704,11 @@ document.addEventListener("click", (e) => {
     if (PAGE === "brands") renderBrands();
     if (PAGE === "category" || PAGE === "search") renderCategoryOrSearch();
     if (PAGE === "product") renderProduct();
+    /* rendered markup can carry data-en text: re-apply the chosen language so a
+       shopper who picked English does not see Arabic labels appear after render */
+    try {
+      DK.applyLang(DK.lang());
+    } catch (e) {}
   });
 })();
 
@@ -3340,6 +3357,9 @@ document.addEventListener("click", (e) => {
     };
     const fn = map[PAGE];
     if (fn) fn();
+    try {
+      window.DK.applyLang(window.DK.lang());
+    } catch (e) {}
     document.addEventListener("langchange", () => {
       if (fn) fn();
     });

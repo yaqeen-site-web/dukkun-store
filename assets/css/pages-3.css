@@ -25,9 +25,11 @@
   box-shadow: var(--shadow-3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
   transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease);
 }
-/* on a product page the floating button sat on top of the add-to-cart button,
-   which is the money path: hide it there and use the entry inside the buy box */
-body[data-page="product"] .assistant-fab {
+/* on the money path the floating button covered the add-to-cart button and the
+   checkout form fields: hide it there, and each page carries its own entry */
+body[data-page="product"] .assistant-fab,
+body[data-page="checkout"] .assistant-fab,
+body[data-page="order"] .assistant-fab {
   display: none;
 }
 .assistant-fab:hover {

@@ -642,6 +642,9 @@
     };
     const fn = map[PAGE];
     if (fn) fn();
+    try {
+      window.DK.applyLang(window.DK.lang());
+    } catch (e) {}
     document.addEventListener("langchange", () => {
       if (fn) fn();
     });
