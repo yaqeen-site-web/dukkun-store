@@ -2501,7 +2501,7 @@ document.addEventListener("click", (e) => {
     host.innerHTML = `
       <div class="gallery">
         <div class="gallery__main" data-zoom>
-          <img src="${esc(p.images[0])}" alt="${esc(pName(p))}" width="800" height="800" id="pdp-main-img" />
+          <img src="${esc(p.images[0])}" alt="${esc(pName(p))}" width="800" height="800" id="pdp-main-img" fetchpriority="high" decoding="async" />
         </div>
         <div class="gallery__thumbs">
           ${p.images

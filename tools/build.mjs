@@ -437,11 +437,15 @@ ${px ? `  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMeth
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${escAttr(url)}"`)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${ldText}</script>`)
       .replace(/'sha256-[^']*'/, ldHash)
-      .replace(/<head>/, `<head>\n  <base href="../" />`)
+      .replace(
+        /<head>/,
+        `<head>\n  <base href="../" />\n  <link rel="preload" as="image" href="${escAttr(p.images[0])}" fetchpriority="high" />`
+      )
       .replace(/<body /, `<body data-product-id="${escAttr(p.id)}" `)
       .replace(
         /(<div class="pdp" id="pdp">)/,
-        `$1<noscript><h1>${escAttr(p.name)}</h1><p>${escAttr(desc)}</p><p>${p.price} ${(merchant.money && merchant.money.currencyAr) || "EGP"}</p></noscript>`
+        `$1<div class="gallery"><div class="gallery__main"><img src="${escAttr(p.images[0])}" alt="${escAttr(p.name)}" width="800" height="800" fetchpriority="high" decoding="async" /></div></div>` +
+          `<noscript><h1>${escAttr(p.name)}</h1><p>${escAttr(desc)}</p><p>${p.price} ${(merchant.money && merchant.money.currencyAr) || "EGP"}</p></noscript>`
       );
     await writeFile(path.join(ROOT, "p", p.id + ".html"), html, "utf8");
     productFiles.push("p/" + p.id + ".html");
