@@ -198,7 +198,10 @@
         return;
       }
 
-      const number = "DK-" + Date.now().toString(36).slice(-6).toUpperCase();
+      const rnd = new Uint8Array(4);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(rnd);
+      else rnd.forEach((_, i) => (rnd[i] = Math.floor(Math.random() * 256)));
+      const number = "DK-" + Array.from(rnd).map((b) => b.toString(36).padStart(2, "0")).join("").slice(0, 6).toUpperCase();
       const order = {
         number,
         date: new Date().toISOString(),
@@ -243,9 +246,16 @@
       ].filter(Boolean);
 
       const url = "https://wa.me/" + CFG.whatsapp.number + "?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(url, "_blank", "noopener");
-
-      cart.clear();
+      /* a blocked popup must not look like a placed order: keep the cart and
+         hand the buyer a visible link to the same message */
+      let opened = null;
+      try {
+        opened = window.open(url, "_blank", "noopener");
+      } catch (e) {
+        opened = null;
+      }
+      const blocked = !opened || opened.closed === true;
+      if (!blocked) cart.clear();
       $("#checkout-layout").hidden = true;
       const done = $("#order-done");
       done.hidden = false;
@@ -268,6 +278,7 @@
               ${t("صفحة الطلب", "Order page")}
             </a>
           </div>
+          ${blocked ? `<div class="notice notice--warn" style="text-align:start"><svg class="icon"><use href="#i-info"></use></svg><div><b>${t("المتصفح منع فتح واتساب", "The browser blocked WhatsApp")}</b><p class="small" style="margin:.35em 0 0">${t("سلة الطلب زي ما هي. دوس الزرار ده عشان تفتح الرسالة وتبعت التأكيد.", "Your cart is untouched. Press this button to open the message and send the confirmation.")}</p></div></div>` : ""}
           <p class="small muted">${t("الطلب محفوظ في المتصفح ده عشان تقدر تتابعه.", "The order is saved in this browser so you can track it.")}</p>
         </div>`;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -452,14 +463,45 @@
     if (params.get("number")) $("#tr-number").value = params.get("number");
 
     const steps = [
-      { key: "awaiting_whatsapp", ar: "الطلب اتسجل، مستني التأكيد على واتساب", en: "Order recorded, waiting for WhatsApp confirmation" },
+      { key: "awaiting_confirmation", ar: "الطلب اتسجل، مستني التأكيد على واتساب", en: "Order recorded, waiting for WhatsApp confirmation" },
       { key: "confirmed", ar: "اتأكد على واتساب", en: "Confirmed on WhatsApp" },
+      { key: "preparing", ar: "بيتجهز", en: "Preparing" },
       { key: "shipped", ar: "اتشحن مع المندوب", en: "Handed to the courier" },
       { key: "delivered", ar: "اتسلم", en: "Delivered" },
     ];
+    const GUARD = "dukkan:track-guard";
+    const guard = () => {
+      try {
+        return JSON.parse(localStorage.getItem(GUARD) || '{"n":0,"ts":0}');
+      } catch (e) {
+        return { n: 0, ts: 0 };
+      }
+    };
+    const bumpGuard = () => {
+      const g = guard();
+      const now = Date.now();
+      const next = now - g.ts > 10 * 60 * 1000 ? { n: 1, ts: now } : { n: g.n + 1, ts: g.ts };
+      try {
+        localStorage.setItem(GUARD, JSON.stringify(next));
+      } catch (e) {}
+    };
 
     function show(number) {
-      const order = DK.orders.find(number, $("#tr-phone").value);
+      const phone = ($("#tr-phone").value || "").replace(/[^0-9]/g, "");
+      const host0 = $("#track-result");
+      if (phone.length < 9) {
+        host0.innerHTML = `<div class="notice notice--warn"><svg class="icon"><use href="#i-info"></use></svg>
+          <span>${t("اكتب رقم الموبايل اللي طلبت بيه، عشان محدش يشوف طلبك غيرك.", "Enter the mobile number you ordered with, so only you can open your order.")}</span></div>`;
+        return;
+      }
+      const g = guard();
+      if (Date.now() - g.ts < 10 * 60 * 1000 && g.n >= 8) {
+        host0.innerHTML = `<div class="notice notice--bad"><svg class="icon"><use href="#i-alert"></use></svg>
+          <span>${t("محاولات كتير. استنى عشر دقايق أو كلمنا على واتساب.", "Too many attempts. Wait ten minutes or message us on WhatsApp.")}</span></div>`;
+        return;
+      }
+      bumpGuard();
+      const order = DK.orders.find(number, phone);
       const host = $("#track-result");
       if (!order) {
         host.innerHTML = `<div class="notice notice--bad"><svg class="icon"><use href="#i-alert"></use></svg>
@@ -505,7 +547,11 @@
       e.preventDefault();
       show($("#tr-number").value.trim());
     });
-    if (params.get("number")) show(params.get("number"));
+    /* never auto-open an order from the URL: it needs the phone too */
+    if (params.get("number") && params.get("phone")) {
+      $("#tr-phone").value = params.get("phone");
+      show(params.get("number"));
+    }
   }
 
   /* ---------------- contact ---------------- */

@@ -646,6 +646,10 @@
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
+    /* the stored language must be applied to static markup on load, not only on toggle */
+    try {
+      DK.applyLang(DK.lang());
+    } catch (e) {}
     if (PAGE === "home") renderHome();
     if (PAGE === "category" || PAGE === "search") renderCategoryOrSearch();
     if (PAGE === "product") renderProduct();

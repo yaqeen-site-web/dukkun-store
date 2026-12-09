@@ -236,15 +236,24 @@
     add(order) {
       const list = readList(KEY.orders);
       list.unshift(order);
-      writeList(KEY.orders, list);
+      writeList(KEY.orders, list.slice(0, 20));
       emit("orders:change");
       return order;
     },
     find(number, phone) {
+      /* an order number alone must never reveal a buyer: the last 9 digits of
+         the phone are required, and a short phone is treated as no match */
       const norm = (s) => String(s || "").replace(/[^0-9]/g, "");
+      const want = norm(phone).slice(-9);
+      if (want.length < 9) return undefined;
       return this.all().find(
-        (o) => o.number === String(number).trim().toUpperCase() && (!phone || norm(o.phone).endsWith(norm(phone).slice(-9)))
+        (o) => o.number === String(number).trim().toUpperCase() && norm(o.phone).slice(-9) === want
       );
+    },
+    remove(number) {
+      const list = readList(KEY.orders).filter((o) => o.number !== number);
+      writeList(KEY.orders, list);
+      emit("orders:change");
     },
   };
 
