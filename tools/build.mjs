@@ -97,6 +97,9 @@ async function main() {
         : "\n"),
     "utf8"
   );
+  const siteUrl = (merchant.site && merchant.site.url) || "";
+  const ogImage = siteUrl + ((merchant.site && merchant.site.ogImage) || merchant.brand.logo || "");
+
   const brandTokens = {
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
@@ -108,8 +111,10 @@ async function main() {
       ? `<img src="${merchant.brand.logo}" alt="" width="30" height="30" decoding="async" />`
       : merchant.brand.initial,
     "{{PALETTE}}": merchant.brand.palette || "saffron",
+    "{{SITE_URL}}": siteUrl,
   };
 
+  const crypto2 = await import("node:crypto");
   const bits = buildNavBits();
   const pagesDir = path.join(SRC, "pages");
   const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
@@ -193,6 +198,8 @@ async function main() {
       .replace(/\{\{PAGE\}\}/g, meta.page ?? "")
       .replace(/\{\{CONTENT\}\}/g, body)
       .replace(/\{\{EXTRA_HEAD\}\}/g, meta.head ?? "")
+      .replace(/\{\{CANONICAL\}\}/g, siteUrl ? siteUrl + (meta.output ?? file) : "")
+      .replace(/\{\{OG_IMAGE\}\}/g, ogImage)
       .replace(/\{\{EXTRA_JS\}\}/g, meta.js ?? "")
       .replace(/\{\{CATEGORY_OPTIONS\}\}/g, bits.categoryOptions)
       .replace(/\{\{NAV_CATEGORIES\}\}/g, bits.navCategories)
@@ -200,11 +207,70 @@ async function main() {
       .replace(/\{\{DRAWER_CATEGORIES\}\}/g, bits.drawerCategories)
       .replace(/\{\{FOOTER_CATEGORIES\}\}/g, bits.footerCategories)
       .replace(/(assets\/(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(?=["'])/g, "$1?v=" + ASSET_V);
+    /* structured data: one graph per page, hashed so the CSP allows it without
+       opening script-src to arbitrary inline code */
+    const ldGraph = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": siteUrl + "#store",
+          name: merchant.brand.nameAr,
+          alternateName: merchant.brand.nameEn,
+          url: siteUrl,
+          image: ogImage,
+          logo: siteUrl + (merchant.brand.logo || ""),
+          currenciesAccepted: (merchant.money && merchant.money.currencyAr) || "EGP",
+          paymentAccepted: (merchant.payments || []).filter((m) => m.enabled !== false).map((m) => m.en),
+          areaServed: "EG",
+          telephone: (merchant.whatsapp && merchant.whatsapp.number) || "",
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone: (merchant.whatsapp && merchant.whatsapp.number) || "",
+            contactType: "customer service",
+            availableLanguage: ["ar", "en"],
+          },
+        },
+        {
+          "@type": "WebSite",
+          "@id": siteUrl + "#website",
+          url: siteUrl,
+          name: merchant.brand.nameAr,
+          inLanguage: "ar",
+          publisher: { "@id": siteUrl + "#store" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: merchant.brand.nameAr, item: siteUrl },
+            ...(meta.output === "index.html" ? [] : [{ "@type": "ListItem", position: 2, name: meta.title ?? "", item: siteUrl + (meta.output ?? file) }]),
+          ],
+        },
+      ],
+    };
+    const ldText = JSON.stringify(ldGraph).replace(/</g, "\\u003c");
+    const ldHash = "'sha256-" + crypto2.createHash("sha256").update(ldText).digest("base64") + "'";
+    html = html.replace("{{LD_HASH}}", ldHash).replace("{{JSONLD}}", ldText);
     for (const [tok, val] of Object.entries(brandTokens)) html = html.split(tok).join(val);
 
     const outName = meta.output ?? file;
     await writeFile(path.join(ROOT, outName), html, "utf8");
     built.push(outName);
+  }
+
+  /* crawler files: a sitemap of every built page plus a robots file that points
+     at it, both generated from the same page list so they cannot drift */
+  if (siteUrl) {
+    const urls = built
+      .filter((f) => f !== "404.html")
+      .map((f) => `  <url><loc>${siteUrl}${f}</loc><changefreq>weekly</changefreq></url>`)
+      .join("\n");
+    await writeFile(
+      path.join(ROOT, "sitemap.xml"),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      "utf8"
+    );
+    await writeFile(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: ${siteUrl}sitemap.xml\n`, "utf8");
   }
 
   console.log(`built ${built.length} pages:`);

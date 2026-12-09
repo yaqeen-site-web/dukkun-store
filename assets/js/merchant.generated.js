@@ -171,5 +171,9 @@ window.DUKKAN_MERCHANT = {
     "enabled": false,
     "passphrase": "",
     "note": "Static demo: the importer runs in the browser only. Set enabled=true for a demo, and put the page behind real auth before a production backend is attached."
+  },
+  "site": {
+    "url": "https://yaqeen-site-web.github.io/dukkun-store/",
+    "ogImage": "assets/img/og.svg"
   }
 };
