@@ -6,9 +6,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+  /* opaque: the sticky header must never let page content show through it */
   background: var(--header-bg);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--line);
   transition: box-shadow var(--dur-2) var(--ease);
 }

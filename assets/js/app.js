@@ -1859,8 +1859,14 @@ window.DUKKAN_CATALOG = [
     /* the strip is fixed so it survives scrolling: push the header and the page
        down by its measured height, and re-measure when it wraps on a narrow screen */
     const fit = () => {
+      if (!strip.isConnected) return;
       document.documentElement.style.setProperty("--campaign-h", strip.offsetHeight + "px");
     };
+    /* the language toggle, the countdown and the webfont all change how the
+       banner wraps: every one of them re-measures, so the reserved space and
+       the sticky header offset are always the strip's real height */
+    window.DK.fitCampaignHeight = fit;
+    document.addEventListener("langchange", fit);
     document.documentElement.classList.add("has-campaign");
     fit();
     /* the strip wraps to two or three lines on a narrow screen, and the Arabic

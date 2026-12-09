@@ -208,7 +208,7 @@
   --success-soft: var(--success-50);
   --warn: var(--warn-500);
   --warn-soft: var(--warn-50);
-  --header-bg: rgba(248, 245, 239, 0.86);
+  --header-bg: #f8f5ef;
   --scrim: rgba(10, 17, 29, 0.48);
 
   --shadow-1: 0 1px 2px rgba(16, 24, 38, 0.06), 0 1px 3px rgba(16, 24, 38, 0.04);
@@ -244,7 +244,7 @@
   --success-soft: color-mix(in srgb, var(--success-500) 22%, #111a27);
   --warn: #ecc06a;
   --warn-soft: color-mix(in srgb, var(--warn-500) 22%, #111a27);
-  --header-bg: rgba(10, 16, 24, 0.82);
+  --header-bg: #0a1018;
   --scrim: rgba(2, 6, 12, 0.66);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);

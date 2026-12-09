@@ -361,12 +361,17 @@
 /* The strip is fixed, so its height is reserved on the body. The build adds
    .has-campaign to <html> when an offer is live, and the script publishes the
    measured height as --campaign-h. The fallback keeps the page from jumping
-   while the script is still loading on a slow connection. */
+   while the script is still loading on a slow connection.
+   The strip carries no min-height of its own: clamping it to --campaign-h made
+   the measurement feed itself, so a tall English banner kept its height after
+   switching back to Arabic. Its height is always its own content height now. */
 :root { --campaign-h: 48px; }
-@media (max-width: 560px) { :root { --campaign-h: 134px; } }
-@media (max-width: 380px) { :root { --campaign-h: 150px; } }
+/* fallbacks track the real banner height per width (measured in both languages)
+   so the page does not jump before the script publishes the exact value */
+@media (max-width: 600px) { :root { --campaign-h: 84px; } }
+@media (max-width: 380px) { :root { --campaign-h: 104px; } }
+@media (max-width: 340px) { :root { --campaign-h: 126px; } }
 html.has-campaign body { padding-top: var(--campaign-h); }
-html.has-campaign .campaign { min-height: var(--campaign-h); }
 
 /* ---------- campaign strip (dated offer from merchant config) ---------- */
 .campaign {
