@@ -120,6 +120,7 @@ async function main() {
      The script only adds the live countdown and the dismiss behaviour. */
   const campaignHtml = campaignLive ? renderCampaign(merchant.campaign) : "";
 
+  const freeShipFmt = new Intl.NumberFormat("en-US").format((merchant.money && merchant.money.freeShippingOver) || 0);
   const brandTokens = {
     "{{BRAND_AR}}": merchant.brand.nameAr,
     "{{BRAND_EN}}": merchant.brand.nameEn,
@@ -141,6 +142,8 @@ async function main() {
     "{{CONTACT_HOURS_AR}}": (merchant.contact && merchant.contact.hoursAr) || "",
     "{{CONTACT_HOURS_EN}}": (merchant.contact && merchant.contact.hoursEn) || "",
     "{{SITE_URL}}": siteUrl,
+    "{{FREE_SHIP_AR}}": freeShipFmt,
+    "{{FREE_SHIP_EN}}": freeShipFmt,
   };
 
   const crypto2 = await import("node:crypto");
