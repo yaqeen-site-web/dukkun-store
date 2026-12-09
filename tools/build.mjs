@@ -86,6 +86,17 @@ async function main() {
   const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
   const built = [];
 
+  /* asset version: hash every css/js file so a deploy busts browser caches */
+  const crypto = await import("node:crypto");
+  const hash = crypto.createHash("sha1");
+  for (const dir of ["css", "js"]) {
+    const d = path.join(ROOT, "assets", dir);
+    for (const f of (await readdir(d)).sort()) {
+      if (/\.(css|js)$/.test(f)) hash.update(f).update(await read(path.join(d, f)));
+    }
+  }
+  const ASSET_V = hash.digest("hex").slice(0, 10);
+
   for (const file of files) {
     const { meta, body } = parsePage(await read(path.join(pagesDir, file)));
 
@@ -101,7 +112,8 @@ async function main() {
       .replace(/\{\{NAV_CATEGORIES\}\}/g, bits.navCategories)
       .replace(/\{\{MEGA_COLUMNS\}\}/g, bits.megaColumns)
       .replace(/\{\{DRAWER_CATEGORIES\}\}/g, bits.drawerCategories)
-      .replace(/\{\{FOOTER_CATEGORIES\}\}/g, bits.footerCategories);
+      .replace(/\{\{FOOTER_CATEGORIES\}\}/g, bits.footerCategories)
+      .replace(/(assets\/(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(?=["'])/g, "$1?v=" + ASSET_V);
 
     const outName = meta.output ?? file;
     await writeFile(path.join(ROOT, outName), html, "utf8");
