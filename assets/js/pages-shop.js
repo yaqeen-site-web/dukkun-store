@@ -506,7 +506,7 @@
     const GUARD = "dukkan:track-guard";
     const guard = () => {
       try {
-        return JSON.parse(localStorage.getItem(GUARD) || '{"n":0,"ts":0}');
+        return JSON.parse(DK.store.get(GUARD) || '{"n":0,"ts":0}');
       } catch (e) {
         return { n: 0, ts: 0 };
       }
@@ -516,7 +516,7 @@
       const now = Date.now();
       const next = now - g.ts > 10 * 60 * 1000 ? { n: 1, ts: now } : { n: g.n + 1, ts: g.ts };
       try {
-        localStorage.setItem(GUARD, JSON.stringify(next));
+        DK.store.set(GUARD, JSON.stringify(next));
       } catch (e) {}
     };
 

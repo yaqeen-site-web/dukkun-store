@@ -7,13 +7,13 @@
 
   /* ---------- theme ---------- */
   function currentTheme() {
-    const saved = localStorage.getItem(CFG.storageKeys.theme);
+    const saved = DK.store.get(CFG.storageKeys.theme);
     if (saved === "light" || saved === "dark") return saved;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(CFG.storageKeys.theme, theme);
+    DK.store.set(CFG.storageKeys.theme, theme);
     $$("[data-theme-btn]").forEach((b) => {
       b.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       b.innerHTML =

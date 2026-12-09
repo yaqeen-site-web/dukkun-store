@@ -438,13 +438,13 @@
   $("#apply-catalog")?.addEventListener("click", () => {
     if (!parsed.products.length) return DK.ui.toast(t("مفيش منتجات صالحة", "No valid products"), "warn");
     const out = catalogSource();
-    localStorage.setItem(CFG.storageKeys.catalogOverride, JSON.stringify({ products: out.products }));
+    DK.store.set(CFG.storageKeys.catalogOverride, JSON.stringify({ products: out.products }));
     DK.ui.toast(t("اتطبق في المتصفح ده، افتح الرئيسية", "Applied in this browser, open the home page"));
     const note = $("#source-note");
     if (note) note.textContent = t("المتصفح ده بقى شغال على الكتالوج المستورد.", "This browser now runs the imported catalog.");
   });
   $("#reset-catalog")?.addEventListener("click", () => {
-    localStorage.removeItem(CFG.storageKeys.catalogOverride);
+    DK.store.remove(CFG.storageKeys.catalogOverride);
     DK.ui.toast(t("رجعت لكتالوج الملف", "Back to the file catalog"));
     const note = $("#source-note");
     if (note) note.textContent = t("المتصفح ده شغال على ملف الكتالوج الأصلي.", "This browser is running the original catalog file.");

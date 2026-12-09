@@ -41,14 +41,52 @@
   };
 
   /* ---------- language ---------- */
-  let lang = localStorage.getItem(KEY.lang) === "en" ? "en" : "ar";
+  /* One place that touches web storage. Private mode, blocked cookies and a
+     full quota all fall back to memory, so the cart and the wishlist keep
+     working for the visit instead of throwing on first write. */
+  const mem = new Map();
+  const store = {
+    get(k) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v != null) return v;
+      } catch (e) {}
+      return mem.has(k) ? mem.get(k) : null;
+    },
+    set(k, v) {
+      mem.set(k, String(v));
+      try {
+        localStorage.setItem(k, String(v));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove(k) {
+      mem.delete(k);
+      try {
+        localStorage.removeItem(k);
+      } catch (e) {}
+    },
+    available() {
+      try {
+        localStorage.setItem("__dk_probe", "1");
+        localStorage.removeItem("__dk_probe");
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+  };
+
+  let lang = store.get(KEY.lang) === "en" ? "en" : "ar";
   const isRTL = () => lang === "ar";
   const t = (ar, en) => (lang === "en" ? en : ar);
   const L = (obj, base) => (lang === "en" ? obj[base + "_en"] || obj[base] : obj[base]);
 
   function applyLang(next, opts = {}) {
     lang = next === "en" ? "en" : "ar";
-    localStorage.setItem(KEY.lang, lang);
+    store.set(KEY.lang, lang);
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
@@ -112,11 +150,11 @@
 
   /* ---------- storage-backed collections ---------- */
   function readList(key) {
-    const v = safeParse(localStorage.getItem(key), []);
+    const v = safeParse(store.get(key), []);
     return Array.isArray(v) ? v : [];
   }
   function writeList(key, list) {
-    localStorage.setItem(key, JSON.stringify(list));
+    store.set(key, JSON.stringify(list));
   }
   const bus = new EventTarget();
   const emit = (name, detail) => bus.dispatchEvent(new CustomEvent(name, { detail }));
@@ -325,7 +363,7 @@
   let catCache = null;
   let catKey = null;
   function getCatalog() {
-    const raw = localStorage.getItem(KEY.catalogOverride);
+    const raw = store.get(KEY.catalogOverride);
     const key = raw ? "o:" + raw.length + ":" + raw.slice(0, 48) : "f";
     if (catCache && catKey === key) return catCache;
     const override = safeParse(raw, null);
@@ -336,7 +374,7 @@
     return catCache;
   }
   function catalogSource() {
-    return localStorage.getItem(KEY.catalogOverride) ? "local-override" : "file";
+    return store.get(KEY.catalogOverride) ? "local-override" : "file";
   }
   const productById = (id) => getCatalog().find((p) => p.id === id) || null;
   const categoryById = (id) => (window.DUKKAN_CATEGORIES || []).find((c) => c.id === id) || { id, ar: id, en: id };
@@ -519,6 +557,7 @@
     money,
     zoneFor,
     productUrl,
+    store,
     discountPct,
     cart,
     wishlist,

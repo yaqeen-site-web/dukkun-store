@@ -965,14 +965,52 @@ window.DUKKAN_CATALOG = [
   };
 
   /* ---------- language ---------- */
-  let lang = localStorage.getItem(KEY.lang) === "en" ? "en" : "ar";
+  /* One place that touches web storage. Private mode, blocked cookies and a
+     full quota all fall back to memory, so the cart and the wishlist keep
+     working for the visit instead of throwing on first write. */
+  const mem = new Map();
+  const store = {
+    get(k) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v != null) return v;
+      } catch (e) {}
+      return mem.has(k) ? mem.get(k) : null;
+    },
+    set(k, v) {
+      mem.set(k, String(v));
+      try {
+        localStorage.setItem(k, String(v));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove(k) {
+      mem.delete(k);
+      try {
+        localStorage.removeItem(k);
+      } catch (e) {}
+    },
+    available() {
+      try {
+        localStorage.setItem("__dk_probe", "1");
+        localStorage.removeItem("__dk_probe");
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+  };
+
+  let lang = store.get(KEY.lang) === "en" ? "en" : "ar";
   const isRTL = () => lang === "ar";
   const t = (ar, en) => (lang === "en" ? en : ar);
   const L = (obj, base) => (lang === "en" ? obj[base + "_en"] || obj[base] : obj[base]);
 
   function applyLang(next, opts = {}) {
     lang = next === "en" ? "en" : "ar";
-    localStorage.setItem(KEY.lang, lang);
+    store.set(KEY.lang, lang);
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
@@ -1036,11 +1074,11 @@ window.DUKKAN_CATALOG = [
 
   /* ---------- storage-backed collections ---------- */
   function readList(key) {
-    const v = safeParse(localStorage.getItem(key), []);
+    const v = safeParse(store.get(key), []);
     return Array.isArray(v) ? v : [];
   }
   function writeList(key, list) {
-    localStorage.setItem(key, JSON.stringify(list));
+    store.set(key, JSON.stringify(list));
   }
   const bus = new EventTarget();
   const emit = (name, detail) => bus.dispatchEvent(new CustomEvent(name, { detail }));
@@ -1249,7 +1287,7 @@ window.DUKKAN_CATALOG = [
   let catCache = null;
   let catKey = null;
   function getCatalog() {
-    const raw = localStorage.getItem(KEY.catalogOverride);
+    const raw = store.get(KEY.catalogOverride);
     const key = raw ? "o:" + raw.length + ":" + raw.slice(0, 48) : "f";
     if (catCache && catKey === key) return catCache;
     const override = safeParse(raw, null);
@@ -1260,7 +1298,7 @@ window.DUKKAN_CATALOG = [
     return catCache;
   }
   function catalogSource() {
-    return localStorage.getItem(KEY.catalogOverride) ? "local-override" : "file";
+    return store.get(KEY.catalogOverride) ? "local-override" : "file";
   }
   const productById = (id) => getCatalog().find((p) => p.id === id) || null;
   const categoryById = (id) => (window.DUKKAN_CATEGORIES || []).find((c) => c.id === id) || { id, ar: id, en: id };
@@ -1443,6 +1481,7 @@ window.DUKKAN_CATALOG = [
     money,
     zoneFor,
     productUrl,
+    store,
     discountPct,
     cart,
     wishlist,
@@ -1476,13 +1515,13 @@ window.DUKKAN_CATALOG = [
 
   /* ---------- theme ---------- */
   function currentTheme() {
-    const saved = localStorage.getItem(CFG.storageKeys.theme);
+    const saved = DK.store.get(CFG.storageKeys.theme);
     if (saved === "light" || saved === "dark") return saved;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(CFG.storageKeys.theme, theme);
+    DK.store.set(CFG.storageKeys.theme, theme);
     $$("[data-theme-btn]").forEach((b) => {
       b.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       b.innerHTML =
@@ -3051,7 +3090,7 @@ document.addEventListener("click", (e) => {
     const GUARD = "dukkan:track-guard";
     const guard = () => {
       try {
-        return JSON.parse(localStorage.getItem(GUARD) || '{"n":0,"ts":0}');
+        return JSON.parse(DK.store.get(GUARD) || '{"n":0,"ts":0}');
       } catch (e) {
         return { n: 0, ts: 0 };
       }
@@ -3061,7 +3100,7 @@ document.addEventListener("click", (e) => {
       const now = Date.now();
       const next = now - g.ts > 10 * 60 * 1000 ? { n: 1, ts: now } : { n: g.n + 1, ts: g.ts };
       try {
-        localStorage.setItem(GUARD, JSON.stringify(next));
+        DK.store.set(GUARD, JSON.stringify(next));
       } catch (e) {}
     };
 
