@@ -65,6 +65,7 @@
         </a>`;
       })
       .join("");
+    observe();
   }
 
   /* merchant-authored testimonials: name, city, stars, quote, optional product */
@@ -91,6 +92,7 @@
         </figure>`;
       })
       .join("");
+    observe();
   }
 
 
@@ -122,6 +124,7 @@
           </a>`;
         })
         .join("");
+      observe();
     }
   }
 
@@ -164,6 +167,7 @@
           </a>`;
         })
         .join("");
+      observe();
     }
 
     const deals = products.filter((p) => p.old_price && p.old_price > p.price).slice(0, 4);

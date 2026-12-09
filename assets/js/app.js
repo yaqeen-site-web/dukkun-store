@@ -1770,6 +1770,21 @@ window.DUKKAN_CATALOG = [
   }
   window.DK.observeReveals = observeReveals;
   observeReveals();
+  /* anything rendered after load must reveal too: watch for .reveal nodes
+     arriving in the DOM (product grids, brand cards, testimonials) */
+  if (window.MutationObserver) {
+    const revealAdded = (node) => {
+      if (!node || node.nodeType !== 1) return;
+      if (node.classList.contains("reveal") && !node.classList.contains("is-in")) {
+        if (io) io.observe(node);
+        else node.classList.add("is-in");
+      }
+      node.querySelectorAll && node.querySelectorAll(".reveal:not(.is-in)").forEach((n) => (io ? io.observe(n) : n.classList.add("is-in")));
+    };
+    new MutationObserver((records) => {
+      records.forEach((r) => r.addedNodes.forEach(revealAdded));
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   /* ---------- toggles ---------- */
   $$("[data-theme-btn]").forEach((b) =>
@@ -1961,6 +1976,7 @@ document.addEventListener("click", (e) => {
         </a>`;
       })
       .join("");
+    observe();
   }
 
   /* merchant-authored testimonials: name, city, stars, quote, optional product */
@@ -1987,6 +2003,7 @@ document.addEventListener("click", (e) => {
         </figure>`;
       })
       .join("");
+    observe();
   }
 
 
@@ -2018,6 +2035,7 @@ document.addEventListener("click", (e) => {
           </a>`;
         })
         .join("");
+      observe();
     }
   }
 
@@ -2060,6 +2078,7 @@ document.addEventListener("click", (e) => {
           </a>`;
         })
         .join("");
+      observe();
     }
 
     const deals = products.filter((p) => p.old_price && p.old_price > p.price).slice(0, 4);
