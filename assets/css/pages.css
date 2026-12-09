@@ -122,14 +122,15 @@
 }
 .hero__card {
   width: min(100%, 420px);
-  aspect-ratio: 4/4.4;
   border-radius: var(--r-xl);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
   padding: var(--sp-5);
   display: grid;
-  align-content: space-between;
+  gap: var(--sp-4);
+  align-content: start;
+  align-items: start;
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
   animation: heroCard 9s var(--ease) infinite alternate;
 }
@@ -140,6 +141,9 @@
 }
 .hero__card img {
   width: 100%;
+  /* the height attribute would otherwise win over aspect-ratio and make the
+     photo 600px tall inside a 420px card */
+  height: auto;
   border-radius: var(--r-md);
   background: var(--bg-alt);
   aspect-ratio: 1;
@@ -163,30 +167,40 @@
   text-transform: uppercase;
   color: #e6d3ae;
 }
-.hero__float {
-  position: absolute;
-  background: var(--surface);
-  color: var(--text);
-  border-radius: var(--r-md);
-  padding: var(--sp-3) var(--sp-4);
-  box-shadow: var(--shadow-3);
+/* the delivery chips sit under the product, inside the card. Floating them over
+   the card edge covered the product photo and the assistant button covered them */
+/* the floating assistant sits over the bottom corner of the viewport: keep the
+   hero card and the stats strip out of that band so nothing sits under it */
+@media (min-width: 941px) {
+  /* lift the card out of the floating assistant's corner */
+  .hero__art {
+    padding-block-end: 140px;
+    /* keeps a gap between the card and the floating assistant in the corner */
+    padding-inline-end: 64px;
+  }
+  .hero__card {
+    width: min(100%, 380px);
+  }
+}
+.hero__tags {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.hero__float {
+  position: static;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill);
+  padding: 0.4em 0.7em;
+  display: inline-flex;
   align-items: center;
-  gap: var(--sp-3);
-  font-size: var(--step--1);
+  gap: var(--sp-2);
+  font-size: var(--step--2);
   font-weight: 600;
-}
-.hero__float--1 {
-  /* sits on the card's empty side, below the "picked for you" label: at 6% it
-     covered the start of that label */
-  inset-block-start: 24%;
-  inset-inline-start: -4%;
-  animation: heroCard 7s var(--ease) infinite alternate-reverse;
-}
-.hero__float--2 {
-  inset-block-end: 8%;
-  inset-inline-end: -6%;
-  animation: heroCard 11s var(--ease) infinite alternate;
+  white-space: nowrap;
 }
 .hero__float .icon {
   width: 22px;
