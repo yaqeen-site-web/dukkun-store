@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="saffron">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>قسم | دكان</title>
+  <meta name="description" content="تسوق منتجات دكان حسب القسم، مع فلترة بالسعر والماركة والتوفر." />
+  <meta name="theme-color" content="#0a111d" />
+  <meta property="og:title" content="قسم | دكان" />
+  <meta property="og:description" content="تسوق منتجات دكان حسب القسم، مع فلترة بالسعر والماركة والتوفر." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/components-2.css" />
+  <link rel="stylesheet" href="assets/css/components-3.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/pages-2.css" />
+  <link rel="stylesheet" href="assets/css/pages-3.css" />
+  <script>
+    // Paint theme + language before first paint (no flash).
+    (function () {
+      try {
+        var t = localStorage.getItem("dukkan:theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        var pal = new URLSearchParams(location.search).get("palette");
+        if (pal && ["saffron", "clay", "citrus"].indexOf(pal) >= 0) document.documentElement.dataset.palette = pal;
+        var l = localStorage.getItem("dukkan:lang");
+        if (l === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body data-page="category">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="half" x1="0" x2="1" y1="0" y2="0"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient>
+  </defs>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.9 3.6-6.5 8-6.5s8 2.6 8 6.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 12 21 4l-7 17-2.6-6.4Z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 3.5V16h-8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5-4.6-1.1-8-4.5-8-9.5V6Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a5 5 0 0 1 0 10H7"/><path d="m7 5-4 4 4 4"/></symbol>
+  <symbol id="i-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="6" rx="1.6"/><path d="M19.5 18.5c0 1.6-1.8 2.5-4 2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h13v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 8h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M4 21h14"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M18.5 15.5 19 17l1.5.5L19 18l-.5 1.5L18 18l-1.5-.5L18 17Z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1l-.6.8c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.8-1.8c-.1-.3-.3-.3-.4-.3h-.5a1 1 0 0 0-.7.3c-.6.6-.8 1.4-.6 2.2.4 1.6 1.6 3 2.9 3.9 1.4.9 2.6 1.2 3.4 1.2.7 0 1.3-.4 1.7-1 .2-.3.2-.6.1-.7Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.5a12 12 0 0 0 5.4 5.4L16 12l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5A16.5 16.5 0 0 1 4.1 5.7 2.5 2.5 0 0 1 6.6 3Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-4-4 4 4 4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.5A8 8 0 0 1 12 4h1a8 8 0 0 1 8 8Z"/></symbol>
+</svg>
+
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar__msg">
+        <svg class="icon"><use href="#i-truck"></use></svg>
+        <span class="long" data-i18n data-en="Free delivery on orders over 1,500 EGP · Cash on delivery available">توصيل مجاني للطلبات فوق 1,500 ج.م · الدفع عند الاستلام متاح</span>
+        <span class="short" data-i18n data-en="Free delivery over 1,500 EGP" hidden>توصيل مجاني فوق 1,500 ج.م</span>
+      </div>
+      <div class="topbar__links">
+        <a class="topbar__link" href="track.html">
+          <svg class="icon"><use href="#i-box"></use></svg>
+          <span data-i18n data-en="Track order">تتبع طلبك</span>
+        </a>
+        <a class="topbar__link" href="contact.html">
+          <svg class="icon"><use href="#i-support"></use></svg>
+          <span data-i18n data-en="Help">مساعدة</span>
+        </a>
+        <button class="topbar__link" type="button" data-lang-btn aria-label="Switch to English">EN</button>
+        <button class="topbar__link" type="button" data-theme-btn aria-pressed="false" aria-label="الوضع الليلي">
+          <svg class="icon"><use href="#i-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="wrap header__main">
+      <button class="icon-btn" type="button" data-drawer-open aria-label="القائمة" data-en-aria-label="Menu" style="margin-inline-start:-8px">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <a class="brand" href="index.html" aria-label="دكان، الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true">د</span>
+        <span class="brand__text">
+          <span class="brand__name">دكان</span>
+          <span class="brand__tag" data-i18n data-en="EVERYTHING, IN ONE PLACE">كل حاجة، في مكان واحد</span>
+        </span>
+      </a>
+
+      <div class="searchbar">
+        <form class="searchbar__form" data-search-form role="search">
+          <label class="sr-only" for="q">ابحث</label>
+          <select class="searchbar__cat" aria-label="القسم" data-en-aria-label="Category" id="search-cat">
+            <option value="" data-i18n data-en="All">الكل</option>
+                        <option value="electronics" data-i18n data-en="Electronics">إلكترونيات</option>
+            <option value="home" data-i18n data-en="Home">أدوات منزلية</option>
+            <option value="kitchen" data-i18n data-en="Kitchen">مطبخ</option>
+            <option value="personal" data-i18n data-en="Personal care">عناية شخصية</option>
+            <option value="sport" data-i18n data-en="Sports">رياضة</option>
+            <option value="kids" data-i18n data-en="Kids">أطفال</option>
+          </select>
+          <input id="q" type="search" name="q" placeholder="ابحث عن منتج، ماركة، أو قسم..." data-en-placeholder="Search products, brands, categories..." autocomplete="off" />
+          <button class="searchbar__mic" type="button" data-voice-search aria-label="بحث بالصوت" data-en-aria-label="Voice search">
+            <svg class="icon" style="width:20px;height:20px"><use href="#i-mic"></use></svg>
+          </button>
+          <button class="searchbar__go" type="submit" aria-label="بحث" data-en-aria-label="Search">
+            <svg class="icon" style="width:19px;height:19px"><use href="#i-search"></use></svg>
+          </button>
+        </form>
+        <div class="suggest" role="listbox" aria-label="اقتراحات البحث" hidden></div>
+      </div>
+
+      <div class="header__actions">
+        <a class="icon-btn" href="compare.html" aria-label="المقارنة" data-en-aria-label="Compare" data-en-title="Compare" title="المقارنة">
+          <svg class="icon"><use href="#i-compare"></use></svg>
+          <span class="count" data-compare-count>0</span>
+        </a>
+        <a class="icon-btn" href="wishlist.html" aria-label="المفضلة" data-en-aria-label="Wishlist" data-en-title="Wishlist" title="المفضلة">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+          <span class="count" data-wish-count>0</span>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="حسابي" data-en-aria-label="Account" data-en-title="Account" title="حسابي">
+          <svg class="icon"><use href="#i-user"></use></svg>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="السلة" data-en-aria-label="Cart" data-en-title="Cart" title="السلة">
+          <svg class="icon"><use href="#i-cart"></use></svg>
+          <span class="count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Nav ===== -->
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <div class="wrap">
+        <ul class="nav__list">
+          <li>
+            <button class="nav__link nav__link--all" type="button" data-mega-btn aria-expanded="false" aria-controls="mega">
+              <svg class="icon" style="width:17px;height:17px"><use href="#i-grid"></use></svg>
+              <span data-i18n data-en="All categories">كل الأقسام</span>
+              <svg class="icon" style="width:15px;height:15px"><use href="#i-down"></use></svg>
+            </button>
+          </li>
+                    <li><a class="nav__link" href="category.html?cat=electronics"><span data-i18n data-en="Electronics">إلكترونيات</span></a></li>
+          <li><a class="nav__link" href="category.html?cat=home"><span data-i18n data-en="Home">أدوات منزلية</span></a></li>
+          <li><a class="nav__link" href="category.html?cat=kitchen"><span data-i18n data-en="Kitchen">مطبخ</span></a></li>
+          <li><a class="nav__link" href="category.html?cat=personal"><span data-i18n data-en="Personal care">عناية شخصية</span></a></li>
+          <li><a class="nav__link nav__link--sale" href="search.html?sale=1">
+            <svg class="icon" style="width:15px;height:15px"><use href="#i-bolt"></use></svg>
+            <span data-i18n data-en="Deals">عروض</span>
+          </a></li>
+          <li class="nav__spacer" aria-hidden="true"></li>
+          <li><a class="nav__link" href="track.html" data-i18n data-en="Track order">تتبع الطلب</a></li>
+          <li><a class="nav__link" href="faq.html" data-i18n data-en="FAQ">أسئلة شائعة</a></li>
+          <li><span class="nav__cta"><span class="dot"></span><span data-i18n data-en="Support until 8pm">دعم لحد 8 مساءً</span></span></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Mega menu ===== -->
+    <div class="mega" id="mega">
+      <div class="wrap mega__grid">
+                <div>
+          <h4 data-i18n data-en="Electronics">إلكترونيات</h4>
+          <ul>
+            <li><a href="category.html?cat=electronics" data-i18n data-en="All electronics">كل إلكترونيات</a></li>
+            <li><a href="search.html?cat=electronics&amp;sale=1" data-i18n data-en="Electronics offers">عروض إلكترونيات</a></li>
+            <li><a href="search.html?cat=electronics&amp;sort=new" data-i18n data-en="New in electronics">الجديد في إلكترونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Home">أدوات منزلية</h4>
+          <ul>
+            <li><a href="category.html?cat=home" data-i18n data-en="All home">كل أدوات منزلية</a></li>
+            <li><a href="search.html?cat=home&amp;sale=1" data-i18n data-en="Home offers">عروض أدوات منزلية</a></li>
+            <li><a href="search.html?cat=home&amp;sort=new" data-i18n data-en="New in home">الجديد في أدوات منزلية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Kitchen">مطبخ</h4>
+          <ul>
+            <li><a href="category.html?cat=kitchen" data-i18n data-en="All kitchen">كل مطبخ</a></li>
+            <li><a href="search.html?cat=kitchen&amp;sale=1" data-i18n data-en="Kitchen offers">عروض مطبخ</a></li>
+            <li><a href="search.html?cat=kitchen&amp;sort=new" data-i18n data-en="New in kitchen">الجديد في مطبخ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Personal care">عناية شخصية</h4>
+          <ul>
+            <li><a href="category.html?cat=personal" data-i18n data-en="All personal care">كل عناية شخصية</a></li>
+            <li><a href="search.html?cat=personal&amp;sale=1" data-i18n data-en="Personal care offers">عروض عناية شخصية</a></li>
+            <li><a href="search.html?cat=personal&amp;sort=new" data-i18n data-en="New in personal care">الجديد في عناية شخصية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Sports">رياضة</h4>
+          <ul>
+            <li><a href="category.html?cat=sport" data-i18n data-en="All sports">كل رياضة</a></li>
+            <li><a href="search.html?cat=sport&amp;sale=1" data-i18n data-en="Sports offers">عروض رياضة</a></li>
+            <li><a href="search.html?cat=sport&amp;sort=new" data-i18n data-en="New in sports">الجديد في رياضة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Kids">أطفال</h4>
+          <ul>
+            <li><a href="category.html?cat=kids" data-i18n data-en="All kids">كل أطفال</a></li>
+            <li><a href="search.html?cat=kids&amp;sale=1" data-i18n data-en="Kids offers">عروض أطفال</a></li>
+            <li><a href="search.html?cat=kids&amp;sort=new" data-i18n data-en="New in kids">الجديد في أطفال</a></li>
+          </ul>
+        </div>
+        <div class="mega__promo">
+          <strong data-i18n data-en="This week's deals">عروض الأسبوع</strong>
+          <p data-i18n data-en="Up to 25% off chargers, cables and power banks.">خصم لحد 25% على الشواحن والكابلات والباور بانك.</p>
+          <a class="btn btn--sm" href="search.html?sale=1" style="justify-self:start" data-i18n data-en="See deals">شوف العروض</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile drawer ===== -->
+  <div class="drawer" id="drawer">
+    <div class="drawer__scrim"></div>
+    <div class="drawer__panel" role="dialog" aria-label="القائمة" aria-modal="true">
+      <div class="drawer__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">د</span>
+          <span class="brand__name">دكان</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق" data-en-aria-label="Close">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="drawer__body">
+        <span class="drawer__section" data-i18n data-en="Shop">تسوق</span>
+                <a href="category.html?cat=electronics"><span data-i18n data-en="Electronics">إلكترونيات</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="category.html?cat=home"><span data-i18n data-en="Home">أدوات منزلية</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="category.html?cat=kitchen"><span data-i18n data-en="Kitchen">مطبخ</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="category.html?cat=personal"><span data-i18n data-en="Personal care">عناية شخصية</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="category.html?cat=sport"><span data-i18n data-en="Sports">رياضة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="category.html?cat=kids"><span data-i18n data-en="Kids">أطفال</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <span class="drawer__section" data-i18n data-en="Account">حسابي</span>
+        <a href="account.html"><span data-i18n data-en="My account and orders">حسابي وطلباتي</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="wishlist.html"><span data-i18n data-en="Wishlist">المفضلة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="compare.html"><span data-i18n data-en="Compare">المقارنة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="track.html"><span data-i18n data-en="Track order">تتبع الطلب</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <span class="drawer__section" data-i18n data-en="Help">مساعدة</span>
+        <a href="faq.html"><span data-i18n data-en="FAQ">أسئلة شائعة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="shipping.html"><span data-i18n data-en="Shipping and returns">الشحن والاسترجاع</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="about.html"><span data-i18n data-en="About us">عن دكان</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="contact.html"><span data-i18n data-en="Contact">اتصل بنا</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="admin.html"><span data-i18n data-en="Admin: import products">لوحة الإدارة: استيراد المنتجات</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><a href="search.html" data-i18n data-en="Shop">المتجر</a></li>
+      <li><span aria-current="page" data-crumb data-i18n data-en="Category">القسم</span></li>
+    </ol>
+    <h1 data-list-title data-i18n data-en="Category">القسم</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Filter by price, brand and availability. Everything is in stock unless marked otherwise.">
+      فلتر بالسعر والماركة والتوفر. كل المنتجات متاحة إلا اللي مكتوب عليه غير كده.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="listing">
+    <aside class="filters" id="filters" aria-label="الفلاتر" data-en-aria-label="Filters"></aside>
+
+    <div>
+      <div class="toolbar">
+        <button class="btn btn--ghost btn--sm filters-toggle" type="button" data-toggle-filters>
+          <svg class="icon"><use href="#i-filter"></use></svg>
+          <span data-i18n data-en="Filters">الفلاتر</span>
+        </button>
+        <span class="toolbar__count" data-result-count>—</span>
+        <span class="toolbar__spacer"></span>
+        <label class="small muted" for="sort" data-i18n data-en="Sort">ترتيب</label>
+        <select class="select" id="sort" data-sort style="width:auto;padding-block:.45em">
+          <option value="relevance" data-i18n data-en="Relevance">الأنسب</option>
+          <option value="price-asc" data-i18n data-en="Price: low to high">السعر: من الأقل</option>
+          <option value="price-desc" data-i18n data-en="Price: high to low">السعر: من الأعلى</option>
+          <option value="rating" data-i18n data-en="Top rated">الأعلى تقييماً</option>
+          <option value="discount" data-i18n data-en="Biggest discount">أكبر خصم</option>
+          <option value="new" data-i18n data-en="Newest">الأحدث</option>
+        </select>
+      </div>
+
+      <div class="active-filters" data-active-filters></div>
+      <div class="pgrid" data-results></div>
+      <nav class="pager" data-pager aria-label="ترقيم الصفحات"></nav>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="index.html" style="margin-bottom:1rem">
+            <span class="brand__mark" aria-hidden="true">د</span>
+            <span class="brand__name">دكان</span>
+          </a>
+          <p data-i18n data-en="A general store for electronics, home, kitchen and personal care. Order on the site, confirm on WhatsApp, pay on delivery.">
+            متجر عام للإلكترونيات والأدوات المنزلية والمطبخ والعناية الشخصية. اطلب من الموقع، وأكد على واتساب، وادفع عند الاستلام.
+          </p>
+          <div class="footer__pay" aria-label="طرق الدفع">
+            <span data-i18n data-en="Cash on delivery">الدفع عند الاستلام</span>
+            <span data-i18n data-en="Vodafone Cash">فودافون كاش</span>
+            <span data-i18n data-en="InstaPay">إنستا باي</span>
+            <span data-i18n data-en="Bank transfer">تحويل بنكي</span>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Shop">تسوق</h4>
+          <ul>
+                        <li><a href="category.html?cat=electronics" data-i18n data-en="Electronics">إلكترونيات</a></li>
+            <li><a href="category.html?cat=home" data-i18n data-en="Home">أدوات منزلية</a></li>
+            <li><a href="category.html?cat=kitchen" data-i18n data-en="Kitchen">مطبخ</a></li>
+            <li><a href="category.html?cat=personal" data-i18n data-en="Personal care">عناية شخصية</a></li>
+            <li><a href="category.html?cat=sport" data-i18n data-en="Sports">رياضة</a></li>
+            <li><a href="category.html?cat=kids" data-i18n data-en="Kids">أطفال</a></li>
+            <li><a href="search.html?sale=1" data-i18n data-en="Deals">العروض</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Customer service">خدمة العملاء</h4>
+          <ul>
+            <li><a href="track.html" data-i18n data-en="Track order">تتبع الطلب</a></li>
+            <li><a href="shipping.html" data-i18n data-en="Shipping and returns">الشحن والاسترجاع</a></li>
+            <li><a href="faq.html" data-i18n data-en="FAQ">أسئلة شائعة</a></li>
+            <li><a href="contact.html" data-i18n data-en="Contact us">اتصل بنا</a></li>
+            <li><a href="account.html" data-i18n data-en="My orders">طلباتي</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Contact">تواصل</h4>
+          <ul>
+            <li><a href="https://wa.me/201273474911" target="_blank" rel="noopener">واتساب: 0127 347 4911</a></li>
+            <li><a href="tel:+201273474911">0127 347 4911</a></li>
+            <li><a href="mailto:hello@dukkan.example">hello@dukkan.example</a></li>
+            <li><span data-i18n data-en="Damanhour, Beheira">دمنهور، البحيرة</span></li>
+            <li><span data-i18n data-en="Sat-Thu, 10am-8pm">السبت-الخميس، 10ص-8م</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> <span data-i18n data-en="Dukkan. All rights reserved.">دكان. جميع الحقوق محفوظة.</span></span>
+        <div class="footer__social" aria-label="تابعنا">
+          <a href="contact.html" aria-label="فيسبوك"><svg class="icon" style="width:16px;height:16px"><use href="#i-globe"></use></svg></a>
+          <a href="https://wa.me/201273474911" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" style="width:16px;height:16px"><use href="#i-whatsapp"></use></svg></a>
+          <a href="contact.html" aria-label="إنستجرام"><svg class="icon" style="width:16px;height:16px"><use href="#i-sparkle"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Mobile bottom nav ===== -->
+  <nav class="bottomnav" aria-label="تنقل سريع">
+    <div class="bottomnav__list">
+      <a href="index.html" data-nav="home">
+        <svg class="icon"><use href="#i-home"></use></svg>
+        <span data-i18n data-en="Home">الرئيسية</span>
+      </a>
+      <button type="button" data-drawer-open>
+        <svg class="icon"><use href="#i-grid"></use></svg>
+        <span data-i18n data-en="Categories">الأقسام</span>
+      </button>
+      <a href="search.html" data-nav="search">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <span data-i18n data-en="Search">بحث</span>
+      </a>
+      <a href="cart.html" data-nav="cart">
+        <svg class="icon"><use href="#i-cart"></use></svg>
+        <span class="count" data-cart-count>0</span>
+        <span data-i18n data-en="Cart">السلة</span>
+      </a>
+      <a href="account.html" data-nav="account">
+        <svg class="icon"><use href="#i-user"></use></svg>
+        <span data-i18n data-en="Account">حسابي</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Assistant: floating button + panel. Wired by assets/js/assistant.js -->
+<button class="assistant-fab" id="assistant-fab" type="button" aria-expanded="false" aria-controls="assistant"
+  data-i18n data-en="Ask Dukkan">
+  <span class="assistant-fab__pulse" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:17px;height:17px"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1m-7.2 7.2-2.1 2.1"/></svg></span>
+  اسأل دكان
+</button>
+
+<section class="assistant" id="assistant" role="dialog" aria-modal="false" aria-label="مساعد دكان" data-en-aria-label="Dukkan assistant">
+  <header class="assistant__head">
+    <div class="assistant__avatar" aria-hidden="true">د</div>
+    <div>
+      <b data-i18n data-en="Dukkan assistant">مساعد دكان</b>
+      <span><span class="dot"></span><span data-i18n data-en="Online, answers from the catalog">شغال، بيرد من كتالوج المنتجات</span></span>
+    </div>
+    <button class="icon-btn" type="button" id="assistant-close" aria-label="إغلاق" data-en-aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </header>
+
+  <div class="assistant__log" id="assistant-log" role="log" aria-live="polite"></div>
+
+  <div class="assistant__chips" id="assistant-chips">
+    <button type="button" data-ask="سعر سماعة أنكر كام؟" data-en-ask="How much are the Anker headphones?">سعر السماعة</button>
+    <button type="button" data-ask="إيه المتوفر في المطبخ؟" data-en-ask="What is available in the kitchen?">المتوفر في المطبخ</button>
+    <button type="button" data-ask="الشحن بياخد قد إيه؟" data-en-ask="How long is shipping?">الشحن</button>
+    <button type="button" data-ask="إيه بدائل الباور بانك؟" data-en-ask="What are the power bank alternatives?">بدائل</button>
+    <button type="button" data-ask="سياسة الاسترجاع إيه؟" data-en-ask="What is the return policy?">الاسترجاع</button>
+  </div>
+
+  <form class="assistant__form" id="assistant-form" autocomplete="off">
+    <button type="button" class="assistant__mic" id="assistant-mic" aria-label="اسأل بالصوت" data-en-aria-label="Ask by voice">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="width:19px;height:19px"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+    </button>
+    <label class="sr-only" for="assistant-input">سؤالك</label>
+    <input id="assistant-input" type="text" placeholder="اكتب أو اتكلم..." data-en-placeholder="Type or speak..." />
+    <button type="submit" class="assistant__send" aria-label="إرسال" data-en-aria-label="Send">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 12 21 4l-7 17-2.6-6.4Z"/></svg>
+    </button>
+  </form>
+  <p class="assistant__note" data-i18n data-en="Answers come from the product catalog. Voice needs a browser with speech recognition (Chrome, Edge, Safari).">الإجابات من كتالوج المنتجات. الصوت محتاج متصفح بيدعم التعرف على الكلام (Chrome أو Edge أو Safari).</p>
+</section>
+
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/pages-shop.js"></script>
+  <script src="assets/js/assistant.js"></script>
+  
+</body>
+</html>

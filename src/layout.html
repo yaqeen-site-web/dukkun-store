@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="saffron">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{TITLE}} | دكان</title>
+  <meta name="description" content="{{DESC}}" />
+  <meta name="theme-color" content="#0a111d" />
+  <meta property="og:title" content="{{TITLE}} | دكان" />
+  <meta property="og:description" content="{{DESC}}" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/components-2.css" />
+  <link rel="stylesheet" href="assets/css/components-3.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/pages-2.css" />
+  <link rel="stylesheet" href="assets/css/pages-3.css" />
+  <script>
+    // Paint theme + language before first paint (no flash).
+    (function () {
+      try {
+        var t = localStorage.getItem("dukkan:theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        var pal = new URLSearchParams(location.search).get("palette");
+        if (pal && ["saffron", "clay", "citrus"].indexOf(pal) >= 0) document.documentElement.dataset.palette = pal;
+        var l = localStorage.getItem("dukkan:lang");
+        if (l === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {{EXTRA_HEAD}}
+</head>
+<body data-page="{{PAGE}}">
+  {{> icons}}
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar__msg">
+        <svg class="icon"><use href="#i-truck"></use></svg>
+        <span class="long" data-i18n data-en="Free delivery on orders over 1,500 EGP · Cash on delivery available">توصيل مجاني للطلبات فوق 1,500 ج.م · الدفع عند الاستلام متاح</span>
+        <span class="short" data-i18n data-en="Free delivery over 1,500 EGP" hidden>توصيل مجاني فوق 1,500 ج.م</span>
+      </div>
+      <div class="topbar__links">
+        <a class="topbar__link" href="track.html">
+          <svg class="icon"><use href="#i-box"></use></svg>
+          <span data-i18n data-en="Track order">تتبع طلبك</span>
+        </a>
+        <a class="topbar__link" href="contact.html">
+          <svg class="icon"><use href="#i-support"></use></svg>
+          <span data-i18n data-en="Help">مساعدة</span>
+        </a>
+        <button class="topbar__link" type="button" data-lang-btn aria-label="Switch to English">EN</button>
+        <button class="topbar__link" type="button" data-theme-btn aria-pressed="false" aria-label="الوضع الليلي">
+          <svg class="icon"><use href="#i-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="wrap header__main">
+      <button class="icon-btn" type="button" data-drawer-open aria-label="القائمة" data-en-aria-label="Menu" style="margin-inline-start:-8px">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+
+      <a class="brand" href="index.html" aria-label="دكان، الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true">د</span>
+        <span class="brand__text">
+          <span class="brand__name">دكان</span>
+          <span class="brand__tag" data-i18n data-en="EVERYTHING, IN ONE PLACE">كل حاجة، في مكان واحد</span>
+        </span>
+      </a>
+
+      <div class="searchbar">
+        <form class="searchbar__form" data-search-form role="search">
+          <label class="sr-only" for="q">ابحث</label>
+          <select class="searchbar__cat" aria-label="القسم" data-en-aria-label="Category" id="search-cat">
+            <option value="" data-i18n data-en="All">الكل</option>
+            {{CATEGORY_OPTIONS}}
+          </select>
+          <input id="q" type="search" name="q" placeholder="ابحث عن منتج، ماركة، أو قسم..." data-en-placeholder="Search products, brands, categories..." autocomplete="off" />
+          <button class="searchbar__mic" type="button" data-voice-search aria-label="بحث بالصوت" data-en-aria-label="Voice search">
+            <svg class="icon" style="width:20px;height:20px"><use href="#i-mic"></use></svg>
+          </button>
+          <button class="searchbar__go" type="submit" aria-label="بحث" data-en-aria-label="Search">
+            <svg class="icon" style="width:19px;height:19px"><use href="#i-search"></use></svg>
+          </button>
+        </form>
+        <div class="suggest" role="listbox" aria-label="اقتراحات البحث" hidden></div>
+      </div>
+
+      <div class="header__actions">
+        <a class="icon-btn" href="compare.html" aria-label="المقارنة" data-en-aria-label="Compare" data-en-title="Compare" title="المقارنة">
+          <svg class="icon"><use href="#i-compare"></use></svg>
+          <span class="count" data-compare-count>0</span>
+        </a>
+        <a class="icon-btn" href="wishlist.html" aria-label="المفضلة" data-en-aria-label="Wishlist" data-en-title="Wishlist" title="المفضلة">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+          <span class="count" data-wish-count>0</span>
+        </a>
+        <a class="icon-btn" href="account.html" aria-label="حسابي" data-en-aria-label="Account" data-en-title="Account" title="حسابي">
+          <svg class="icon"><use href="#i-user"></use></svg>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="السلة" data-en-aria-label="Cart" data-en-title="Cart" title="السلة">
+          <svg class="icon"><use href="#i-cart"></use></svg>
+          <span class="count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Nav ===== -->
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <div class="wrap">
+        <ul class="nav__list">
+          <li>
+            <button class="nav__link nav__link--all" type="button" data-mega-btn aria-expanded="false" aria-controls="mega">
+              <svg class="icon" style="width:17px;height:17px"><use href="#i-grid"></use></svg>
+              <span data-i18n data-en="All categories">كل الأقسام</span>
+              <svg class="icon" style="width:15px;height:15px"><use href="#i-down"></use></svg>
+            </button>
+          </li>
+          {{NAV_CATEGORIES}}
+          <li><a class="nav__link nav__link--sale" href="search.html?sale=1">
+            <svg class="icon" style="width:15px;height:15px"><use href="#i-bolt"></use></svg>
+            <span data-i18n data-en="Deals">عروض</span>
+          </a></li>
+          <li class="nav__spacer" aria-hidden="true"></li>
+          <li><a class="nav__link" href="track.html" data-i18n data-en="Track order">تتبع الطلب</a></li>
+          <li><a class="nav__link" href="faq.html" data-i18n data-en="FAQ">أسئلة شائعة</a></li>
+          <li><span class="nav__cta"><span class="dot"></span><span data-i18n data-en="Support until 8pm">دعم لحد 8 مساءً</span></span></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Mega menu ===== -->
+    <div class="mega" id="mega">
+      <div class="wrap mega__grid">
+        {{MEGA_COLUMNS}}
+        <div class="mega__promo">
+          <strong data-i18n data-en="This week's deals">عروض الأسبوع</strong>
+          <p data-i18n data-en="Up to 25% off chargers, cables and power banks.">خصم لحد 25% على الشواحن والكابلات والباور بانك.</p>
+          <a class="btn btn--sm" href="search.html?sale=1" style="justify-self:start" data-i18n data-en="See deals">شوف العروض</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile drawer ===== -->
+  <div class="drawer" id="drawer">
+    <div class="drawer__scrim"></div>
+    <div class="drawer__panel" role="dialog" aria-label="القائمة" aria-modal="true">
+      <div class="drawer__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">د</span>
+          <span class="brand__name">دكان</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق" data-en-aria-label="Close">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="drawer__body">
+        <span class="drawer__section" data-i18n data-en="Shop">تسوق</span>
+        {{DRAWER_CATEGORIES}}
+        <span class="drawer__section" data-i18n data-en="Account">حسابي</span>
+        <a href="account.html"><span data-i18n data-en="My account and orders">حسابي وطلباتي</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="wishlist.html"><span data-i18n data-en="Wishlist">المفضلة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="compare.html"><span data-i18n data-en="Compare">المقارنة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="track.html"><span data-i18n data-en="Track order">تتبع الطلب</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <span class="drawer__section" data-i18n data-en="Help">مساعدة</span>
+        <a href="faq.html"><span data-i18n data-en="FAQ">أسئلة شائعة</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="shipping.html"><span data-i18n data-en="Shipping and returns">الشحن والاسترجاع</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="about.html"><span data-i18n data-en="About us">عن دكان</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="contact.html"><span data-i18n data-en="Contact">اتصل بنا</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+        <a href="admin.html"><span data-i18n data-en="Admin: import products">لوحة الإدارة: استيراد المنتجات</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+{{CONTENT}}
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a class="brand" href="index.html" style="margin-bottom:1rem">
+            <span class="brand__mark" aria-hidden="true">د</span>
+            <span class="brand__name">دكان</span>
+          </a>
+          <p data-i18n data-en="A general store for electronics, home, kitchen and personal care. Order on the site, confirm on WhatsApp, pay on delivery.">
+            متجر عام للإلكترونيات والأدوات المنزلية والمطبخ والعناية الشخصية. اطلب من الموقع، وأكد على واتساب، وادفع عند الاستلام.
+          </p>
+          <div class="footer__pay" aria-label="طرق الدفع">
+            <span data-i18n data-en="Cash on delivery">الدفع عند الاستلام</span>
+            <span data-i18n data-en="Vodafone Cash">فودافون كاش</span>
+            <span data-i18n data-en="InstaPay">إنستا باي</span>
+            <span data-i18n data-en="Bank transfer">تحويل بنكي</span>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Shop">تسوق</h4>
+          <ul>
+            {{FOOTER_CATEGORIES}}
+            <li><a href="search.html?sale=1" data-i18n data-en="Deals">العروض</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Customer service">خدمة العملاء</h4>
+          <ul>
+            <li><a href="track.html" data-i18n data-en="Track order">تتبع الطلب</a></li>
+            <li><a href="shipping.html" data-i18n data-en="Shipping and returns">الشحن والاسترجاع</a></li>
+            <li><a href="faq.html" data-i18n data-en="FAQ">أسئلة شائعة</a></li>
+            <li><a href="contact.html" data-i18n data-en="Contact us">اتصل بنا</a></li>
+            <li><a href="account.html" data-i18n data-en="My orders">طلباتي</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n data-en="Contact">تواصل</h4>
+          <ul>
+            <li><a href="https://wa.me/201273474911" target="_blank" rel="noopener">واتساب: 0127 347 4911</a></li>
+            <li><a href="tel:+201273474911">0127 347 4911</a></li>
+            <li><a href="mailto:hello@dukkan.example">hello@dukkan.example</a></li>
+            <li><span data-i18n data-en="Damanhour, Beheira">دمنهور، البحيرة</span></li>
+            <li><span data-i18n data-en="Sat-Thu, 10am-8pm">السبت-الخميس، 10ص-8م</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> <span data-i18n data-en="Dukkan. All rights reserved.">دكان. جميع الحقوق محفوظة.</span></span>
+        <div class="footer__social" aria-label="تابعنا">
+          <a href="contact.html" aria-label="فيسبوك"><svg class="icon" style="width:16px;height:16px"><use href="#i-globe"></use></svg></a>
+          <a href="https://wa.me/201273474911" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" style="width:16px;height:16px"><use href="#i-whatsapp"></use></svg></a>
+          <a href="contact.html" aria-label="إنستجرام"><svg class="icon" style="width:16px;height:16px"><use href="#i-sparkle"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Mobile bottom nav ===== -->
+  <nav class="bottomnav" aria-label="تنقل سريع">
+    <div class="bottomnav__list">
+      <a href="index.html" data-nav="home">
+        <svg class="icon"><use href="#i-home"></use></svg>
+        <span data-i18n data-en="Home">الرئيسية</span>
+      </a>
+      <button type="button" data-drawer-open>
+        <svg class="icon"><use href="#i-grid"></use></svg>
+        <span data-i18n data-en="Categories">الأقسام</span>
+      </button>
+      <a href="search.html" data-nav="search">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <span data-i18n data-en="Search">بحث</span>
+      </a>
+      <a href="cart.html" data-nav="cart">
+        <svg class="icon"><use href="#i-cart"></use></svg>
+        <span class="count" data-cart-count>0</span>
+        <span data-i18n data-en="Cart">السلة</span>
+      </a>
+      <a href="account.html" data-nav="account">
+        <svg class="icon"><use href="#i-user"></use></svg>
+        <span data-i18n data-en="Account">حسابي</span>
+      </a>
+    </div>
+  </nav>
+
+  {{> assistant}}
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/pages-shop.js"></script>
+  <script src="assets/js/assistant.js"></script>
+  {{EXTRA_JS}}
+</body>
+</html>

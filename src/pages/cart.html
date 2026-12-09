@@ -1,0 +1,64 @@
+<!--meta
+{
+  "title": "السلة",
+  "desc": "راجع اللي في سلتك قبل ما تأكد الطلب على واتساب.",
+  "page": "cart",
+  "output": "cart.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Cart">السلة</span></li>
+    </ol>
+    <h1 data-i18n data-en="Your cart">سلة الطلبات</h1>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="cart-layout">
+    <div>
+      <div class="cart-list" id="cart-list"></div>
+      <div id="cart-empty" hidden></div>
+      <div class="row-between" style="margin-top:var(--sp-5)">
+        <a class="btn btn--ghost btn--sm" href="search.html">
+          <svg class="icon"><use href="#i-left"></use></svg>
+          <span data-i18n data-en="Continue shopping">كمّل تسوق</span>
+        </a>
+        <button class="link-btn" type="button" id="cart-clear" data-i18n data-en="Empty the cart">فضّي السلة</button>
+      </div>
+    </div>
+
+    <aside class="summary" aria-label="ملخص الطلب">
+      <h3 data-i18n data-en="Order summary">ملخص الطلب</h3>
+      <div class="summary__row"><span data-i18n data-en="Subtotal">الإجمالي الفرعي</span><b data-sum-subtotal>—</b></div>
+      <div class="summary__row"><span data-i18n data-en="Shipping">الشحن</span><b data-sum-shipping>—</b></div>
+      <div class="summary__row"><span data-i18n data-en="Items">عدد القطع</span><b data-sum-count>—</b></div>
+      <div class="summary__total"><span data-i18n data-en="Total">الإجمالي</span><span class="price" data-sum-total>—</span></div>
+      <div class="summary__note">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <span data-i18n data-en="Prices include VAT. Shipping is free over 1,500 EGP.">الأسعار شاملة الضريبة. الشحن مجاني للطلبات فوق 1,500 ج.م.</span>
+      </div>
+      <a class="btn btn--lg btn--block" href="checkout.html" id="to-checkout">
+        <svg class="icon"><use href="#i-bolt"></use></svg>
+        <span data-i18n data-en="Continue to checkout">إتمام الطلب</span>
+      </a>
+      <a class="btn btn--ghost btn--block" href="https://wa.me/201273474911" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-whatsapp"></use></svg>
+        <span data-i18n data-en="Ask about the order on WhatsApp">اسأل عن الطلب على واتساب</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tight wrap" id="cart-related-section" hidden>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow" data-i18n data-en="Before you go">قبل ما تمشي</span>
+      <h2 data-i18n data-en="Frequently bought together">الناس بتشتريها مع بعض</h2>
+    </div>
+  </div>
+  <div class="pgrid" id="cart-related"></div>
+</section>

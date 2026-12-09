@@ -1,0 +1,90 @@
+/* ==========================================================================
+   دكان — Site configuration
+   Everything a shop owner would change lives here: brand, contact, money.
+   ========================================================================== */
+window.DUKKAN_CONFIG = {
+  brand: {
+    nameAr: "دكان",
+    nameEn: "Dukkan",
+    initial: "د",
+    taglineAr: "كل اللي محتاجه، في مكان واحد",
+    taglineEn: "Everything you need, in one place",
+  },
+
+  /* Orders are completed on WhatsApp: the cart builds the message, the buyer
+     presses send in their own WhatsApp app. Change this number to go live. */
+  whatsapp: {
+    number: "201273474911", // international format, no + and no leading 0
+    display: "0127 347 4911",
+  },
+
+  contact: {
+    email: "hello@dukkan.example",
+    phoneDisplay: "0127 347 4911",
+    hoursAr: "السبت - الخميس، 10 صباحاً - 8 مساءً",
+    hoursEn: "Sat - Thu, 10am - 8pm",
+    addressAr: "دمنهور، البحيرة، مصر",
+    addressEn: "Damanhour, Beheira, Egypt",
+  },
+
+  money: {
+    currencyAr: "ج.م",
+    currencyEn: "EGP",
+    freeShippingOver: 1500,
+    shippingFlat: 60,
+    codFee: 0,
+    vatIncluded: true,
+  },
+
+  shop: {
+    pageSize: 12,
+    lowStockAt: 5,
+    compareLimit: 4,
+    governorates: [
+      "القاهرة",
+      "الجيزة",
+      "الإسكندرية",
+      "الدقهلية",
+      "البحيرة",
+      "الشرقية",
+      "المنوفية",
+      "الغربية",
+      "كفر الشيخ",
+      "دمياط",
+      "بورسعيد",
+      "الإسماعيلية",
+      "السويس",
+      "شمال سيناء",
+      "جنوب سيناء",
+      "الفيوم",
+      "بني سويف",
+      "المنيا",
+      "أسيوط",
+      "سوهاج",
+      "قنا",
+      "الأقصر",
+      "أسوان",
+      "البحر الأحمر",
+      "الوادي الجديد",
+      "مطروح",
+    ],
+  },
+
+  /* The assistant is a rules engine over the catalog: no key, no network.
+     Point apiEndpoint at your own service to upgrade it to an LLM. */
+  assistant: {
+    apiEndpoint: null,
+    voiceReplies: true,
+    speechLang: "ar-EG",
+  },
+
+  storageKeys: {
+    cart: "dukkan:cart",
+    wishlist: "dukkan:wishlist",
+    compare: "dukkan:compare",
+    orders: "dukkan:orders",
+    theme: "dukkan:theme",
+    lang: "dukkan:lang",
+    catalogOverride: "dukkan:catalog-override",
+  },
+};

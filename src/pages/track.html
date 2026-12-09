@@ -1,0 +1,45 @@
+<!--meta
+{
+  "title": "تتبع الطلب",
+  "desc": "تابع حالة طلبك برقم الطلب ورقم الموبايل.",
+  "page": "track",
+  "output": "track.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Track order">تتبع الطلب</span></li>
+    </ol>
+    <h1 data-i18n data-en="Track your order">تتبع طلبك</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Enter the order number and the mobile number you ordered with.">
+      اكتب رقم الطلب ورقم الموبايل اللي طلبت بيه.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap wrap--narrow">
+  <form class="panel stack" id="track-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="tr-number" data-i18n data-en="Order number">رقم الطلب</label>
+        <input class="input" id="tr-number" placeholder="DK-XXXXXX" required />
+      </div>
+      <div class="field">
+        <label for="tr-phone" data-i18n data-en="Mobile number">رقم الموبايل</label>
+        <input class="input" id="tr-phone" type="tel" placeholder="01xxxxxxxxx" required />
+      </div>
+    </div>
+    <button class="btn" type="submit">
+      <svg class="icon"><use href="#i-search"></use></svg>
+      <span data-i18n data-en="Find my order">دوّر على طلبي</span>
+    </button>
+    <p class="hint" data-i18n data-en="Orders placed in this browser are found here. Orders confirmed on WhatsApp are tracked there.">
+      الطلبات اللي اتعملت في المتصفح ده بتظهر هنا. الطلبات اللي اتأكدت على واتساب بتتابعها من هناك.
+    </p>
+  </form>
+
+  <div id="track-result" style="margin-top:var(--sp-6)"></div>
+</section>

@@ -1,0 +1,36 @@
+<!--meta
+{
+  "title": "المقارنة",
+  "desc": "قارن لحد 4 منتجات جنب بعض: السعر، التقييم، المواصفات والتوفر.",
+  "page": "compare",
+  "output": "compare.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Compare">المقارنة</span></li>
+    </ol>
+    <h1 data-i18n data-en="Compare products">مقارنة المنتجات</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Up to 4 products side by side. The cheapest and the best rated are marked.">
+      لحد 4 منتجات جنب بعض. الأرخص والأعلى تقييماً متعلم عليهم.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="row-between" style="margin-bottom:var(--sp-5)">
+    <span class="toolbar__count" data-compare-count-label>—</span>
+    <div class="cluster">
+      <a class="btn btn--ghost btn--sm" href="search.html">
+        <svg class="icon"><use href="#i-plus"></use></svg>
+        <span data-i18n data-en="Add another product">ضيف منتج تاني</span>
+      </a>
+      <button class="link-btn" type="button" id="compare-clear" data-i18n data-en="Clear the comparison">فضّي المقارنة</button>
+    </div>
+  </div>
+  <div class="compare-wrap" id="compare-wrap" hidden></div>
+  <div id="compare-empty" hidden></div>
+</section>

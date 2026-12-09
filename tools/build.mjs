@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/**
+ * دكان static site builder.
+ *
+ *   node tools/build.mjs
+ *
+ * Composes src/layout.html + src/pages/*.html into static HTML at the repo
+ * root. No framework, no dependencies: the output is what GitHub Pages serves.
+ *
+ * Page files start with a front-matter block:
+ *   <!--meta
+ *   { "title": "...", "desc": "...", "page": "home" }
+ *   -->
+ */
+import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const SRC = path.join(ROOT, "src");
+
+const read = (p) => readFile(p, "utf8");
+
+function parsePage(raw) {
+  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->/);
+  if (!m) throw new Error("missing <!--meta ...--> front matter");
+  const meta = JSON.parse(m[1]);
+  const body = raw.slice(m[0].length).trimStart();
+  return { meta, body };
+}
+
+const CATEGORIES = [
+  { id: "electronics", ar: "إلكترونيات", en: "Electronics", icon: "plug" },
+  { id: "home", ar: "أدوات منزلية", en: "Home", icon: "home" },
+  { id: "kitchen", ar: "مطبخ", en: "Kitchen", icon: "cup" },
+  { id: "personal", ar: "عناية شخصية", en: "Personal care", icon: "sparkle" },
+  { id: "sport", ar: "رياضة", en: "Sports", icon: "dumbbell" },
+  { id: "kids", ar: "أطفال", en: "Kids", icon: "star" },
+];
+
+function buildNavBits() {
+  const categoryOptions = CATEGORIES.map(
+    (c) => `            <option value="${c.id}" data-i18n data-en="${c.en}">${c.ar}</option>`
+  ).join("\n");
+
+  const navCategories = CATEGORIES.slice(0, 4)
+    .map(
+      (c) =>
+        `          <li><a class="nav__link" href="category.html?cat=${c.id}"><span data-i18n data-en="${c.en}">${c.ar}</span></a></li>`
+    )
+    .join("\n");
+
+  const megaColumns = CATEGORIES.map(
+    (c) => `        <div>
+          <h4 data-i18n data-en="${c.en}">${c.ar}</h4>
+          <ul>
+            <li><a href="category.html?cat=${c.id}" data-i18n data-en="All ${c.en.toLowerCase()}">كل ${c.ar}</a></li>
+            <li><a href="search.html?cat=${c.id}&amp;sale=1" data-i18n data-en="${c.en} offers">عروض ${c.ar}</a></li>
+            <li><a href="search.html?cat=${c.id}&amp;sort=new" data-i18n data-en="New in ${c.en.toLowerCase()}">الجديد في ${c.ar}</a></li>
+          </ul>
+        </div>`
+  ).join("\n");
+
+  const drawerCategories = CATEGORIES.map(
+    (c) =>
+      `        <a href="category.html?cat=${c.id}"><span data-i18n data-en="${c.en}">${c.ar}</span><svg class="icon" style="width:16px;height:16px"><use href="#i-left"></use></svg></a>`
+  ).join("\n");
+
+  const footerCategories = CATEGORIES.map(
+    (c) => `            <li><a href="category.html?cat=${c.id}" data-i18n data-en="${c.en}">${c.ar}</a></li>`
+  ).join("\n");
+
+  return { categoryOptions, navCategories, megaColumns, drawerCategories, footerCategories };
+}
+
+async function main() {
+  const layout = await read(path.join(SRC, "layout.html"));
+  const partialsDir = path.join(SRC, "partials");
+  const partials = {};
+  for (const f of await readdir(partialsDir)) {
+    partials[f.replace(/\.html?$/, "")] = await read(path.join(partialsDir, f));
+  }
+
+  const bits = buildNavBits();
+  const pagesDir = path.join(SRC, "pages");
+  const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
+  const built = [];
+
+  for (const file of files) {
+    const { meta, body } = parsePage(await read(path.join(pagesDir, file)));
+
+    let html = layout.replace(/\{\{> (\w+)\}\}/g, (_, name) => partials[name] ?? "");
+    html = html
+      .replace(/\{\{TITLE\}\}/g, meta.title ?? "دكان")
+      .replace(/\{\{DESC\}\}/g, meta.desc ?? "")
+      .replace(/\{\{PAGE\}\}/g, meta.page ?? "")
+      .replace(/\{\{CONTENT\}\}/g, body)
+      .replace(/\{\{EXTRA_HEAD\}\}/g, meta.head ?? "")
+      .replace(/\{\{EXTRA_JS\}\}/g, meta.js ?? "")
+      .replace(/\{\{CATEGORY_OPTIONS\}\}/g, bits.categoryOptions)
+      .replace(/\{\{NAV_CATEGORIES\}\}/g, bits.navCategories)
+      .replace(/\{\{MEGA_COLUMNS\}\}/g, bits.megaColumns)
+      .replace(/\{\{DRAWER_CATEGORIES\}\}/g, bits.drawerCategories)
+      .replace(/\{\{FOOTER_CATEGORIES\}\}/g, bits.footerCategories);
+
+    const outName = meta.output ?? file;
+    await writeFile(path.join(ROOT, outName), html, "utf8");
+    built.push(outName);
+  }
+
+  console.log(`built ${built.length} pages:`);
+  built.sort().forEach((p) => console.log("  " + p));
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

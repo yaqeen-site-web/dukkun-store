@@ -1,0 +1,52 @@
+<!--meta
+{
+  "title": "قسم",
+  "desc": "تسوق منتجات دكان حسب القسم، مع فلترة بالسعر والماركة والتوفر.",
+  "page": "category",
+  "output": "category.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><a href="search.html" data-i18n data-en="Shop">المتجر</a></li>
+      <li><span aria-current="page" data-crumb data-i18n data-en="Category">القسم</span></li>
+    </ol>
+    <h1 data-list-title data-i18n data-en="Category">القسم</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Filter by price, brand and availability. Everything is in stock unless marked otherwise.">
+      فلتر بالسعر والماركة والتوفر. كل المنتجات متاحة إلا اللي مكتوب عليه غير كده.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="listing">
+    <aside class="filters" id="filters" aria-label="الفلاتر" data-en-aria-label="Filters"></aside>
+
+    <div>
+      <div class="toolbar">
+        <button class="btn btn--ghost btn--sm filters-toggle" type="button" data-toggle-filters>
+          <svg class="icon"><use href="#i-filter"></use></svg>
+          <span data-i18n data-en="Filters">الفلاتر</span>
+        </button>
+        <span class="toolbar__count" data-result-count>—</span>
+        <span class="toolbar__spacer"></span>
+        <label class="small muted" for="sort" data-i18n data-en="Sort">ترتيب</label>
+        <select class="select" id="sort" data-sort style="width:auto;padding-block:.45em">
+          <option value="relevance" data-i18n data-en="Relevance">الأنسب</option>
+          <option value="price-asc" data-i18n data-en="Price: low to high">السعر: من الأقل</option>
+          <option value="price-desc" data-i18n data-en="Price: high to low">السعر: من الأعلى</option>
+          <option value="rating" data-i18n data-en="Top rated">الأعلى تقييماً</option>
+          <option value="discount" data-i18n data-en="Biggest discount">أكبر خصم</option>
+          <option value="new" data-i18n data-en="Newest">الأحدث</option>
+        </select>
+      </div>
+
+      <div class="active-filters" data-active-filters></div>
+      <div class="pgrid" data-results></div>
+      <nav class="pager" data-pager aria-label="ترقيم الصفحات"></nav>
+    </div>
+  </div>
+</section>

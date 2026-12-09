@@ -1,0 +1,86 @@
+<!--meta
+{
+  "title": "اتصل بنا",
+  "desc": "تواصل مع دكان على واتساب أو التليفون أو البريد.",
+  "page": "contact",
+  "output": "contact.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Contact">اتصل بنا</span></li>
+    </ol>
+    <h1 data-i18n data-en="Contact us">اتصل بنا</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Fastest is WhatsApp. We answer within the hour during working hours.">
+      الأسرع واتساب. بنرد خلال ساعة في مواعيد العمل.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="listing listing--split" style="gap:var(--sp-8)">
+    <div class="stack">
+      <a class="card reveal" href="https://wa.me/201273474911" target="_blank" rel="noopener" style="text-decoration:none">
+        <svg class="icon" style="color:var(--success)"><use href="#i-whatsapp"></use></svg>
+        <h3>واتساب</h3>
+        <p style="color:var(--text-soft);font-size:var(--step-1);font-weight:700">0127 347 4911</p>
+        <p data-i18n data-en="Order, ask about a product, or follow up on a delivery.">اطلب، اسأل عن منتج، أو تابع توصيل.</p>
+      </a>
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-phone"></use></svg>
+        <h3 data-i18n data-en="Phone">تليفون</h3>
+        <p><a href="tel:+201273474911" style="font-weight:700;color:var(--text)">0127 347 4911</a></p>
+        <p data-i18n data-en="Sat - Thu, 10am - 8pm">السبت - الخميس، 10 صباحاً - 8 مساءً</p>
+      </div>
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-mail"></use></svg>
+        <h3 data-i18n data-en="Email">بريد إلكتروني</h3>
+        <p><a href="mailto:hello@dukkan.example" style="font-weight:700;color:var(--text)">hello@dukkan.example</a></p>
+        <p data-i18n data-en="For wholesale, invoices and business enquiries.">لطلبات الجملة والفواتير والاستفسارات التجارية.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="icon"><use href="#i-pin"></use></svg>
+        <h3 data-i18n data-en="Address">العنوان</h3>
+        <p data-i18n data-en="Damanhour, Beheira, Egypt. Delivery nationwide.">دمنهور، البحيرة، مصر. التوصيل لكل المحافظات.</p>
+      </div>
+    </div>
+
+    <form class="panel stack" id="contact-form" novalidate>
+      <h2 style="font-size:var(--step-2);margin:0" data-i18n data-en="Send us a message">ابعتلنا رسالة</h2>
+      <div class="field">
+        <label for="ct-name" data-i18n data-en="Your name">اسمك</label>
+        <input class="input" id="ct-name" required placeholder="محمد أحمد" data-en-placeholder="Mohamed Ahmed" />
+        <span class="error-text" data-err="name" data-i18n data-en="Please write your name">اكتب اسمك</span>
+      </div>
+      <div class="field">
+        <label for="ct-phone" data-i18n data-en="Mobile number">رقم الموبايل</label>
+        <input class="input" id="ct-phone" type="tel" required placeholder="01xxxxxxxxx" />
+        <span class="error-text" data-err="phone" data-i18n data-en="An Egyptian mobile number">رقم موبايل مصري</span>
+      </div>
+      <div class="field">
+        <label for="ct-subject" data-i18n data-en="Subject">الموضوع</label>
+        <select class="select" id="ct-subject">
+          <option data-i18n data-en="A question about a product">استفسار عن منتج</option>
+          <option data-i18n data-en="Order or delivery">طلب أو توصيل</option>
+          <option data-i18n data-en="Return or exchange">استرجاع أو استبدال</option>
+          <option data-i18n data-en="Wholesale">جملة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ct-msg" data-i18n data-en="Message">الرسالة</label>
+        <textarea class="textarea" id="ct-msg" required placeholder="اكتب رسالتك هنا..." data-en-placeholder="Write your message here..."></textarea>
+        <span class="error-text" data-err="message" data-i18n data-en="Please write a message">اكتب رسالتك</span>
+      </div>
+      <button class="btn btn--block" type="submit">
+        <svg class="icon"><use href="#i-whatsapp"></use></svg>
+        <span data-i18n data-en="Send on WhatsApp">ابعت على واتساب</span>
+      </button>
+      <p class="hint" data-i18n data-en="The form opens WhatsApp with your message written out. Nothing is sent from the site itself.">
+        الفورم بيفتح واتساب ورسالتك مكتوبة. مفيش حاجة بتتبعت من الموقع نفسه.
+      </p>
+    </form>
+  </div>
+</section>

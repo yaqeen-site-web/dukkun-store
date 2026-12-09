@@ -1,0 +1,126 @@
+<!--meta
+{
+  "title": "إتمام الطلب",
+  "desc": "أدخل بياناتك، وراجع الطلب، وأكده على واتساب. الدفع عند الاستلام متاح.",
+  "page": "checkout",
+  "output": "checkout.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><a href="cart.html" data-i18n data-en="Cart">السلة</a></li>
+      <li><span aria-current="page" data-i18n data-en="Checkout">إتمام الطلب</span></li>
+    </ol>
+    <h1 data-i18n data-en="Checkout">إتمام الطلب</h1>
+    <div class="steps" style="margin-top:1rem">
+      <span class="step is-done"><span class="step__n">1</span><span data-i18n data-en="Cart">السلة</span></span>
+      <span class="step__bar"></span>
+      <span class="step is-current"><span class="step__n">2</span><span data-i18n data-en="Your details">بياناتك</span></span>
+      <span class="step__bar"></span>
+      <span class="step"><span class="step__n">3</span><span data-i18n data-en="Confirm on WhatsApp">تأكيد على واتساب</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="cart-layout" id="checkout-layout">
+    <form class="stack" id="checkout-form" novalidate>
+      <div class="panel">
+        <h2 style="font-size:var(--step-2)" data-i18n data-en="Delivery details">بيانات التوصيل</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="co-name" data-i18n data-en="Full name">الاسم بالكامل</label>
+            <input class="input" id="co-name" name="name" autocomplete="name" required placeholder="محمد أحمد" data-en-placeholder="Mohamed Ahmed" />
+            <span class="error-text" data-err="name" data-i18n data-en="Please write your name">اكتب اسمك</span>
+          </div>
+          <div class="field">
+            <label for="co-phone" data-i18n data-en="Mobile number">رقم الموبايل</label>
+            <input class="input" id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" />
+            <span class="error-text" data-err="phone" data-i18n data-en="An Egyptian mobile number, 11 digits">رقم موبايل مصري، 11 رقم</span>
+          </div>
+          <div class="field">
+            <label for="co-gov" data-i18n data-en="Governorate">المحافظة</label>
+            <select class="select" id="co-gov" name="governorate" required>
+              <option value="" data-i18n data-en="Choose a governorate">اختار المحافظة</option>
+            </select>
+            <span class="error-text" data-err="governorate" data-i18n data-en="Choose your governorate">اختار محافظتك</span>
+          </div>
+          <div class="field">
+            <label for="co-city" data-i18n data-en="City / area">المدينة / المنطقة</label>
+            <input class="input" id="co-city" name="city" required placeholder="دمنهور" data-en-placeholder="Damanhour" />
+            <span class="error-text" data-err="city" data-i18n data-en="Write your city or area">اكتب المدينة أو المنطقة</span>
+          </div>
+          <div class="field full">
+            <label for="co-address" data-i18n data-en="Street address">العنوان بالتفصيل</label>
+            <input class="input" id="co-address" name="address" required placeholder="اسم الشارع، رقم العمارة، الدور، علامة مميزة" data-en-placeholder="Street, building, floor, a landmark" />
+            <span class="error-text" data-err="address" data-i18n data-en="A detailed address helps the courier">العنوان بالتفصيل بيساعد المندوب</span>
+          </div>
+          <div class="field full">
+            <label for="co-notes" data-i18n data-en="Notes (optional)">ملاحظات (اختياري)</label>
+            <textarea class="textarea" id="co-notes" name="notes" placeholder="مثلاً: اتصل قبل الوصول" data-en-placeholder="e.g. call before arriving"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:var(--step-2)" data-i18n data-en="Payment method">طريقة الدفع</h2>
+        <div class="stack" style="gap:var(--sp-2)">
+          <label class="pay-option">
+            <input type="radio" name="payment" value="cod" checked />
+            <span>
+              <b data-i18n data-en="Cash on delivery">الدفع عند الاستلام</b>
+              <span data-i18n data-en="Pay the courier when the order arrives.">تدفع للمندوب لما الطلب يوصل.</span>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="wallet" />
+            <span>
+              <b data-i18n data-en="Vodafone Cash / InstaPay">فودافون كاش / إنستا باي</b>
+              <span data-i18n data-en="We send the wallet number on WhatsApp after confirming.">نبعتلك رقم المحفظة على واتساب بعد التأكيد.</span>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="quote" />
+            <span>
+              <b data-i18n data-en="Ask for a quote first">اطلب عرض سعر الأول</b>
+              <span data-i18n data-en="For wholesale or bulk orders.">لطلبات الجملة أو الكميات.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="notice notice--info">
+        <svg class="icon"><use href="#i-whatsapp"></use></svg>
+        <span data-i18n data-en="When you press confirm, WhatsApp opens with the full order written out. You press send there, and we reply to confirm the price and the delivery day.">
+          لما تدوس تأكيد، هيتم فتح واتساب والطلب مكتوب بالكامل. انت بتدوس إرسال هناك، وإحنا بنرد عليك لتأكيد السعر ويوم التوصيل.
+        </span>
+      </div>
+
+      <button class="btn btn--lg btn--block" type="submit" id="place-order">
+        <svg class="icon"><use href="#i-whatsapp"></use></svg>
+        <span data-i18n data-en="Confirm order on WhatsApp">تأكيد الطلب على واتساب</span>
+      </button>
+      <p class="small muted center" data-i18n data-en="No account needed. Your details are only used for this delivery.">
+        مش محتاج حساب. بياناتك بتستخدم للتوصيل بس.
+      </p>
+    </form>
+
+    <aside class="summary" aria-label="ملخص الطلب">
+      <h3 data-i18n data-en="Your order">طلبك</h3>
+      <div id="co-items" class="stack" style="gap:var(--sp-2)"></div>
+      <hr style="margin:var(--sp-3) 0" />
+      <div class="summary__row"><span data-i18n data-en="Subtotal">الإجمالي الفرعي</span><b data-sum-subtotal>—</b></div>
+      <div class="summary__row"><span data-i18n data-en="Shipping">الشحن</span><b data-sum-shipping>—</b></div>
+      <div class="summary__total"><span data-i18n data-en="Total">الإجمالي</span><span class="price" data-sum-total>—</span></div>
+      <div class="summary__note">
+        <svg class="icon"><use href="#i-shield"></use></svg>
+        <span data-i18n data-en="Final price is confirmed on WhatsApp before shipping. Nothing is charged here.">السعر النهائي بيتأكد على واتساب قبل الشحن. مفيش أي مبلغ بيتخصم هنا.</span>
+      </div>
+    </aside>
+  </div>
+
+  <div id="order-done" hidden></div>
+</section>

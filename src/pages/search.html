@@ -1,0 +1,61 @@
+<!--meta
+{
+  "title": "بحث",
+  "desc": "ابحث في كتالوج دكان بالكلمة أو بالصوت، ورتّب النتايج بالسعر والتقييم.",
+  "page": "search",
+  "output": "search.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Search">بحث</span></li>
+    </ol>
+    <h1 data-list-title data-i18n data-en="Search">بحث</h1>
+    <div class="searchbar" style="max-width:640px;margin-top:1rem">
+      <form class="searchbar__form" role="search" onsubmit="return false">
+        <label class="sr-only" for="search-input">ابحث</label>
+        <input id="search-input" type="search" placeholder="ابحث بالكلمة أو بالصوت..." data-en-placeholder="Search by word or voice..." autocomplete="off" />
+        <button class="searchbar__mic" type="button" data-voice-search aria-label="بحث بالصوت" data-en-aria-label="Voice search">
+          <svg class="icon" style="width:20px;height:20px"><use href="#i-mic"></use></svg>
+        </button>
+        <button class="searchbar__go" type="button" aria-label="بحث" data-en-aria-label="Search" onclick="document.getElementById('search-input').dispatchEvent(new Event('input'))">
+          <svg class="icon" style="width:19px;height:19px"><use href="#i-search"></use></svg>
+        </button>
+      </form>
+    </div>
+    <p class="muted small" style="margin:.75rem 0 0" data-i18n data-en="Tip: tap the mic and say what you need, for example: a power bank under 1000.">
+      نصيحة: دوس على الميكروفون وقول اللي محتاجه، مثلاً: باور بانك بأقل من 1000.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="listing">
+    <aside class="filters" id="filters" aria-label="الفلاتر" data-en-aria-label="Filters"></aside>
+    <div>
+      <div class="toolbar">
+        <button class="btn btn--ghost btn--sm filters-toggle" type="button" data-toggle-filters>
+          <svg class="icon"><use href="#i-filter"></use></svg>
+          <span data-i18n data-en="Filters">الفلاتر</span>
+        </button>
+        <span class="toolbar__count" data-result-count>—</span>
+        <span class="toolbar__spacer"></span>
+        <label class="small muted" for="sort2" data-i18n data-en="Sort">ترتيب</label>
+        <select class="select" id="sort2" data-sort style="width:auto;padding-block:.45em">
+          <option value="relevance" data-i18n data-en="Relevance">الأنسب</option>
+          <option value="price-asc" data-i18n data-en="Price: low to high">السعر: من الأقل</option>
+          <option value="price-desc" data-i18n data-en="Price: high to low">السعر: من الأعلى</option>
+          <option value="rating" data-i18n data-en="Top rated">الأعلى تقييماً</option>
+          <option value="discount" data-i18n data-en="Biggest discount">أكبر خصم</option>
+          <option value="new" data-i18n data-en="Newest">الأحدث</option>
+        </select>
+      </div>
+      <div class="active-filters" data-active-filters></div>
+      <div class="pgrid" data-results></div>
+      <nav class="pager" data-pager aria-label="ترقيم الصفحات"></nav>
+    </div>
+  </div>
+</section>

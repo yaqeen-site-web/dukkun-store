@@ -1,0 +1,254 @@
+/* ==========================================================================
+   دكان — Design tokens
+   Three palettes live here. The shipped default is "saffron" (زعفران وحبر).
+   Switch at runtime with <html data-palette="clay"> or "citrus" to compare.
+   ========================================================================== */
+
+:root {
+  /* ---- Type ---- */
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--2: clamp(0.6875rem, 0.66rem + 0.14vw, 0.75rem);
+  --step--1: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --step-1: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --step-2: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.3rem + 0.9vw, 1.9375rem);
+  --step-4: clamp(1.875rem, 1.55rem + 1.5vw, 2.5rem);
+  --step-5: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
+  --step-6: clamp(2.75rem, 1.9rem + 4vw, 4.5rem);
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-base: 1.7;
+
+  /* ---- Space (4px base) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+
+  /* ---- Radii ---- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container: 1280px;
+  --container-narrow: 860px;
+  --gutter: clamp(1rem, 0.4rem + 2.2vw, 2.5rem);
+  --header-h: 72px;
+  --topbar-h: 40px;
+  --bottomnav-h: 60px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+  --dur-4: 620ms;
+
+  /* ---- Z ---- */
+  --z-header: 60;
+  --z-drawer: 90;
+  --z-modal: 100;
+  --z-assistant: 95;
+  --z-toast: 120;
+}
+
+/* ==========================================================================
+   PALETTE 1 — زعفران وحبر (Saffron & Ink)  ← shipped
+   Ink navy structure, saffron accent, porcelain ground.
+   ========================================================================== */
+[data-palette="saffron"] {
+  --brand-50: #fdf4e5;
+  --brand-100: #f9e4c1;
+  --brand-200: #f4cf94;
+  --brand-300: #f0bb6b;
+  --brand-400: #eaa949;
+  --brand-500: #e0972c;
+  --brand-600: #c07d1b;
+  --brand-700: #96600f;
+  --brand-ink: #2a1c02;
+
+  --accent-100: #d7ece6;
+  --accent-400: #2c8f7f;
+  --accent-500: #17695e;
+  --accent-600: #10534a;
+  --accent-ink: #04130f;
+
+  --surface-tint: #f8f5ef;
+  --surface-tint-2: #f1ece2;
+  --ink-900: #0a111d;
+  --ink-800: #101a29;
+  --ink-700: #172336;
+  --ink-600: #1f2d43;
+
+  --danger-500: #c03a2b;
+  --danger-50: #fdecea;
+  --success-500: #1f7a4d;
+  --success-50: #e8f6ee;
+  --warn-500: #b7791f;
+  --warn-50: #fdf6e3;
+}
+
+/* ==========================================================================
+   PALETTE 2 — طين وزيتون (Clay & Olive)
+   Earthy, artisanal, slower. For a market/handmade read.
+   ========================================================================== */
+[data-palette="clay"] {
+  --brand-50: #fbeee7;
+  --brand-100: #f4d8ca;
+  --brand-200: #e8b69f;
+  --brand-300: #d99174;
+  --brand-400: #c76f4e;
+  --brand-500: #b85c38;
+  --brand-600: #9a4a2b;
+  --brand-700: #74371f;
+  --brand-ink: #210f08;
+
+  --accent-100: #e3e6d5;
+  --accent-400: #6e7d5a;
+  --accent-500: #55634a;
+  --accent-600: #414c39;
+  --accent-ink: #0b0f08;
+
+  --surface-tint: #f6efe4;
+  --surface-tint-2: #eee4d5;
+  --ink-900: #171310;
+  --ink-800: #221c17;
+  --ink-700: #2e2620;
+  --ink-600: #3b312a;
+
+  --danger-500: #b3402c;
+  --danger-50: #fbe9e5;
+  --success-500: #4f6b3a;
+  --success-50: #edf2e5;
+  --warn-500: #a9701c;
+  --warn-50: #fbf3e1;
+}
+
+/* ==========================================================================
+   PALETTE 3 — جرافيت وليمون (Graphite & Citrus)
+   Technical, high-energy, for electronics.
+   ========================================================================== */
+[data-palette="citrus"] {
+  --brand-50: #f4f8e3;
+  --brand-100: #e6f0c2;
+  --brand-200: #d5e693;
+  --brand-300: #c8f169;
+  --brand-400: #b3e04d;
+  --brand-500: #96c62f;
+  --brand-600: #76a01d;
+  --brand-700: #587a13;
+  --brand-ink: #131a03;
+
+  --accent-100: #dbe3ea;
+  --accent-400: #4d6274;
+  --accent-500: #33475a;
+  --accent-600: #253546;
+  --accent-ink: #05080b;
+
+  --surface-tint: #f4f5f2;
+  --surface-tint-2: #eaebe6;
+  --ink-900: #0c0e10;
+  --ink-800: #14171a;
+  --ink-700: #1c2024;
+  --ink-600: #262b30;
+
+  --danger-500: #c2382a;
+  --danger-50: #fcecea;
+  --success-500: #2f7d46;
+  --success-50: #e9f6ed;
+  --warn-500: #9a7312;
+  --warn-50: #faf4df;
+}
+
+/* ==========================================================================
+   THEMES
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--surface-tint);
+  --bg-alt: var(--surface-tint-2);
+  --surface: #ffffff;
+  --surface-2: #fffdf9;
+  --surface-inverse: var(--ink-800);
+  --text: #131a24;
+  --text-soft: #3c4653;
+  --muted: #66707d;
+  --line: #e6dfd3;
+  --line-strong: #d3c9b8;
+  --ring: var(--brand-600);
+  --brand: var(--brand-500);
+  --brand-strong: var(--brand-600);
+  --brand-text: var(--brand-700);
+  --brand-soft: var(--brand-50);
+  --on-brand: var(--brand-ink);
+  --accent: var(--accent-500);
+  --accent-soft: var(--accent-100);
+  --on-accent: #ffffff;
+  --danger: var(--danger-500);
+  --danger-soft: var(--danger-50);
+  --success: var(--success-500);
+  --success-soft: var(--success-50);
+  --warn: var(--warn-500);
+  --warn-soft: var(--warn-50);
+  --header-bg: rgba(248, 245, 239, 0.86);
+  --scrim: rgba(10, 17, 29, 0.48);
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 38, 0.06), 0 1px 3px rgba(16, 24, 38, 0.04);
+  --shadow-2: 0 4px 10px -2px rgba(16, 24, 38, 0.08), 0 12px 28px -12px rgba(16, 24, 38, 0.14);
+  --shadow-3: 0 18px 48px -18px rgba(16, 24, 38, 0.28), 0 4px 12px -6px rgba(16, 24, 38, 0.1);
+  --shadow-brand: 0 10px 30px -12px color-mix(in srgb, var(--brand-500) 60%, transparent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1018;
+  --bg-alt: #0d1420;
+  --surface: #111a27;
+  --surface-2: #16202f;
+  --surface-inverse: #f2f4f7;
+  --text: #eef1f6;
+  --text-soft: #c6cedb;
+  --muted: #93a0b3;
+  --line: #1f2b3c;
+  --line-strong: #2c3b51;
+  --ring: var(--brand-400);
+  --brand: var(--brand-400);
+  --brand-strong: var(--brand-300);
+  --brand-text: var(--brand-200);
+  --brand-soft: color-mix(in srgb, var(--brand-500) 16%, #111a27);
+  --on-brand: var(--brand-ink);
+  --accent: var(--accent-400);
+  --accent-soft: color-mix(in srgb, var(--accent-500) 26%, #111a27);
+  --on-accent: #04120e;
+  --danger: #f08472;
+  --danger-soft: color-mix(in srgb, var(--danger-500) 22%, #111a27);
+  --success: #6bd39b;
+  --success-soft: color-mix(in srgb, var(--success-500) 22%, #111a27);
+  --warn: #ecc06a;
+  --warn-soft: color-mix(in srgb, var(--warn-500) 22%, #111a27);
+  --header-bg: rgba(10, 16, 24, 0.82);
+  --scrim: rgba(2, 6, 12, 0.66);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-brand: 0 12px 34px -14px color-mix(in srgb, var(--brand-400) 45%, transparent);
+}

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   دكان — UI shell: header, drawer, search suggestions, theme, reveal, badges
+   ========================================================================== */
+(function () {
+  "use strict";
+  const { $, $$, el, esc, t, applyLang, cart, wishlist, compare, productById, pName, money, search, CFG, ui } = window.DK;
+
+  /* ---------- theme ---------- */
+  function currentTheme() {
+    const saved = localStorage.getItem(CFG.storageKeys.theme);
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(CFG.storageKeys.theme, theme);
+    $$("[data-theme-btn]").forEach((b) => {
+      b.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      b.innerHTML =
+        theme === "dark"
+          ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>'
+          : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+      b.setAttribute("aria-label", theme === "dark" ? t("الوضع النهاري", "Light mode") : t("الوضع الليلي", "Dark mode"));
+    });
+  }
+  setTheme(currentTheme());
+
+  /* ---------- counters ---------- */
+  function paintCounts(bump) {
+    const c = cart.count();
+    const w = wishlist.ids().length;
+    const cp = compare.ids().length;
+    $$("[data-cart-count]").forEach((n) => {
+      n.textContent = c;
+      n.classList.toggle("is-on", c > 0);
+      if (bump) {
+        n.classList.remove("bump");
+        void n.offsetWidth;
+        n.classList.add("bump");
+      }
+    });
+    $$("[data-wish-count]").forEach((n) => {
+      n.textContent = w;
+      n.classList.toggle("is-on", w > 0);
+    });
+    $$("[data-compare-count]").forEach((n) => {
+      n.textContent = cp;
+      n.classList.toggle("is-on", cp > 0);
+    });
+  }
+  paintCounts(false);
+  window.DK.bus.addEventListener("cart:change", () => paintCounts(true));
+  window.DK.bus.addEventListener("wishlist:change", () => paintCounts(false));
+  window.DK.bus.addEventListener("compare:change", () => paintCounts(false));
+
+  /* ---------- header stuck shadow ---------- */
+  const header = $(".header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-stuck", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------- drawer ---------- */
+  const drawer = $("#drawer");
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    const first = drawer.querySelector("a, button");
+    if (first) first.focus();
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+  $$("[data-drawer-open]").forEach((b) => b.addEventListener("click", openDrawer));
+  $$("[data-drawer-close]").forEach((b) => b.addEventListener("click", closeDrawer));
+  if (drawer) {
+    drawer.querySelector(".drawer__scrim")?.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer();
+    });
+  }
+
+  /* ---------- mega menu ---------- */
+  const mega = $("#mega");
+  const megaBtn = $("[data-mega-btn]");
+  if (mega && megaBtn) {
+    let hideTimer;
+    const open = () => {
+      clearTimeout(hideTimer);
+      mega.classList.add("is-open");
+      megaBtn.setAttribute("aria-expanded", "true");
+    };
+    const close = () => {
+      mega.classList.remove("is-open");
+      megaBtn.setAttribute("aria-expanded", "false");
+    };
+    megaBtn.addEventListener("click", () => (mega.classList.contains("is-open") ? close() : open()));
+    megaBtn.addEventListener("mouseenter", open);
+    const zone = $(".header");
+    zone.addEventListener("mouseleave", () => {
+      hideTimer = setTimeout(close, 220);
+    });
+    zone.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+    document.addEventListener("click", (e) => {
+      if (!zone.contains(e.target)) close();
+    });
+  }
+
+  /* ---------- search suggestions ---------- */
+  $$("[data-search-form]").forEach((form) => {
+    const input = form.querySelector('input[type="search"]');
+    const box = form.parentElement.querySelector(".suggest");
+    const catSel = form.querySelector("select");
+    if (!input || !box) return;
+
+    const render = () => {
+      const q = input.value.trim();
+      if (q.length < 2) {
+        box.innerHTML = "";
+        box.hidden = true;
+        return;
+      }
+      const hits = search(q).slice(0, 6);
+      if (!hits.length) {
+        box.innerHTML =
+          '<div class="suggest__group">' + t("مفيش نتايج", "No results") + "</div>" +
+          '<button type="button" class="suggest__item" data-suggest-query="' + esc(q) + '">' +
+          t("ابحث عن كل حاجة فيها", "Search everywhere for") + " &laquo;" + esc(q) + "&raquo;</button>";
+        box.hidden = false;
+        return;
+      }
+      box.innerHTML =
+        '<div class="suggest__group">' + t("منتجات", "Products") + "</div>" +
+        hits
+          .map(
+            (p) =>
+              '<button type="button" class="suggest__item" data-suggest-id="' + esc(p.id) + '">' +
+              '<img src="' + esc(p.images[0]) + '" alt="" width="38" height="38" loading="lazy">' +
+              '<span class="meta"><b>' + esc(pName(p)) + "</b><span>" + money(p.price) + "</span></span></button>"
+          )
+          .join("");
+      box.hidden = false;
+    };
+    input.addEventListener("input", window.DK.debounce(render, 140));
+    input.addEventListener("focus", render);
+    box.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-suggest-id]");
+      if (item) {
+        location.href = "product.html?id=" + encodeURIComponent(item.dataset.suggestId);
+        return;
+      }
+      const q = e.target.closest("[data-suggest-query]");
+      if (q) {
+        form.submit();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!form.parentElement.contains(e.target)) {
+        box.hidden = true;
+      }
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      const params = new URLSearchParams();
+      if (q) params.set("q", q);
+      if (catSel && catSel.value) params.set("cat", catSel.value);
+      location.href = "search.html" + (params.toString() ? "?" + params : "");
+    });
+  });
+
+  /* ---------- global click delegation: add / wish / compare ---------- */
+  document.addEventListener("click", (e) => {
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      const id = add.dataset.add;
+      const qtyEl = document.querySelector("[data-qty-input]");
+      const qty = add.dataset.qty ? Number(add.dataset.qty) : qtyEl && document.querySelector("[data-pdp-add]") === add ? Number(qtyEl.value) || 1 : 1;
+      const p = productById(id);
+      if (p && p.stock > 0) {
+        cart.add(id, qty);
+        ui.toast(t("اتضاف للسلة", "Added to cart"));
+      }
+      return;
+    }
+    const wish = e.target.closest("[data-wish]");
+    if (wish) {
+      const on = wishlist.toggle(wish.dataset.wish);
+      wish.classList.toggle("is-on", on);
+      wish.setAttribute("aria-pressed", String(on));
+      const icon = wish.querySelector("path");
+      if (icon) icon.setAttribute("fill", on ? "currentColor" : "none");
+      ui.toast(on ? t("اتضاف للمفضلة", "Saved to wishlist") : t("اتشال من المفضلة", "Removed from wishlist"));
+      return;
+    }
+    const cmp = e.target.closest("[data-compare]");
+    if (cmp) {
+      const on = compare.toggle(cmp.dataset.compare);
+      cmp.classList.toggle("is-on", on);
+      cmp.setAttribute("aria-pressed", String(on));
+      if (on) ui.toast(t("اتضاف للمقارنة", "Added to compare"));
+      return;
+    }
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+        )
+      : null;
+  function observeReveals(root = document) {
+    if (!io) {
+      $$(".reveal", root).forEach((n) => n.classList.add("is-in"));
+      return;
+    }
+    $$(".reveal:not(.is-in)", root).forEach((n) => io.observe(n));
+  }
+  window.DK.observeReveals = observeReveals;
+  observeReveals();
+
+  /* ---------- toggles ---------- */
+  $$("[data-theme-btn]").forEach((b) =>
+    b.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"))
+  );
+  $$("[data-lang-btn]").forEach((b) => b.addEventListener("click", () => applyLang(window.DK.lang() === "ar" ? "en" : "ar")));
+
+  /* ---------- year ---------- */
+  $$("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
+
+  /* ---------- offline notice ---------- */
+  window.addEventListener("offline", () => ui.toast(t("مفيش نت", "You are offline"), "warn"));
+})();

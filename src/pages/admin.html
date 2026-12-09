@@ -1,0 +1,143 @@
+<!--meta
+{
+  "title": "لوحة الإدارة — استيراد المنتجات",
+  "desc": "استورد كتالوج المنتجات من CSV أو JSON، راجع الأخطاء سطر بسطر، وطلّع ملف الكتالوج.",
+  "page": "admin",
+  "output": "admin.html",
+  "js": "<script src=\"assets/js/import.js\"></script>"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Admin">لوحة الإدارة</span></li>
+    </ol>
+    <h1 data-i18n data-en="Import the product catalog">استيراد كتالوج المنتجات</h1>
+    <p class="muted" style="margin:0;max-width:70ch" data-i18n data-en="Paste or upload a CSV or JSON file, review every row, then generate the catalog file. No build step, no server.">
+      الصق أو ارفع ملف CSV أو JSON، راجع كل سطر، وبعدين طلّع ملف الكتالوج. بدون خطوة بناء وبدون سيرفر.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="admin">
+    <div class="notice notice--warn">
+      <svg class="icon"><use href="#i-alert"></use></svg>
+      <span data-i18n data-en="This page is public in the current build, because a static site has no server to protect it. Before going live, put it behind a login or remove it, otherwise anyone can replace your catalog.">
+        الصفحة دي مفتوحة في النسخة الحالية، لأن الموقع الثابت مالوش سيرفر يحميها. قبل التشغيل الحقيقي، حطها ورا تسجيل دخول أو شيلها، وإلا أي حد يقدر يغير الكتالوج بتاعك.
+      </span>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:var(--step-2)" data-i18n data-en="1. Give me the data">1. هات البيانات</h2>
+      <div class="cluster" style="gap:var(--sp-2);margin-bottom:var(--sp-4)">
+        <button class="chip is-active" type="button" data-src="paste" data-i18n data-en="Paste">الصق</button>
+        <button class="chip" type="button" data-src="file" data-i18n data-en="Upload a file">ارفع ملف</button>
+        <span class="toolbar__spacer"></span>
+        <button class="btn btn--ghost btn--sm" type="button" id="load-demo">
+          <svg class="icon"><use href="#i-download"></use></svg>
+          <span data-i18n data-en="Load the demo catalog">حمّل كتالوج التجربة</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" type="button" id="download-template">
+          <svg class="icon"><use href="#i-copy"></use></svg>
+          <span data-i18n data-en="CSV template">قالب CSV</span>
+        </button>
+      </div>
+
+      <div data-pane="paste">
+        <div class="field">
+          <label for="paste-area" data-i18n data-en="Paste CSV or JSON here">الصق CSV أو JSON هنا</label>
+          <textarea class="textarea mono" id="paste-area" rows="10" placeholder='[{"id":"ank-001","name":"سماعة أنكر","category":"electronics","brand":"anker","price":2650,"stock":14}]' data-en-placeholder='[{"id":"ank-001","name":"Headphones","category":"electronics","brand":"anker","price":2650,"stock":14}]'></textarea>
+        </div>
+      </div>
+
+      <div data-pane="file" hidden>
+        <div class="drop" id="drop">
+          <svg class="icon"><use href="#i-upload"></use></svg>
+          <b data-i18n data-en="Drop a .csv or .json file here">اسحب ملف .csv أو .json هنا</b>
+          <span class="small muted" data-i18n data-en="or click to choose a file">أو دوس تختار ملف</span>
+          <input type="file" id="file-input" accept=".csv,.json,text/csv,application/json" hidden />
+        </div>
+      </div>
+
+      <div class="cluster" style="margin-top:var(--sp-4)">
+        <button class="btn" type="button" id="run-import">
+          <svg class="icon"><use href="#i-check"></use></svg>
+          <span data-i18n data-en="Validate and preview">راجع واعرض</span>
+        </button>
+        <span class="hint" id="import-status"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="report-panel" hidden>
+      <h2 style="font-size:var(--step-2)" data-i18n data-en="2. Review">2. المراجعة</h2>
+      <div class="stat-row" id="report-stats"></div>
+      <div id="report-errors" style="margin-top:var(--sp-4)"></div>
+      <div class="table-wrap" style="margin-top:var(--sp-4);max-height:420px;overflow:auto">
+        <table class="data-table" id="report-table"></table>
+      </div>
+    </div>
+
+    <div class="panel" id="apply-panel" hidden>
+      <h2 style="font-size:var(--step-2)" data-i18n data-en="3. Generate the catalog">3. طلّع الكتالوج</h2>
+      <p class="muted" data-i18n data-en="Two ways to use the result. Download replaces the file in the repo (the permanent way). Apply loads it into this browser only, so you can see the site with your products right now.">
+        طريقتين لاستخدام الناتج. التحميل بيستبدل الملف في الريبو (الطريقة الدائمة). التطبيق بيحمّله في المتصفح ده بس، عشان تشوف الموقع بمنتجاتك حالاً.
+      </p>
+      <div class="cluster">
+        <button class="btn" type="button" id="download-catalog">
+          <svg class="icon"><use href="#i-download"></use></svg>
+          <span data-i18n data-en="Download catalog.js">حمّل catalog.js</span>
+        </button>
+        <button class="btn btn--ghost" type="button" id="download-json">
+          <svg class="icon"><use href="#i-download"></use></svg>
+          <span data-i18n data-en="Download catalog.json">حمّل catalog.json</span>
+        </button>
+        <button class="btn btn--soft" type="button" id="apply-catalog">
+          <svg class="icon"><use href="#i-bolt"></use></svg>
+          <span data-i18n data-en="Apply in this browser">طبّق في المتصفح ده</span>
+        </button>
+        <button class="link-btn" type="button" id="reset-catalog" data-i18n data-en="Reset to the file catalog">رجّع كتالوج الملف</button>
+      </div>
+      <div class="notice notice--info" style="margin-top:var(--sp-4)">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <span id="source-note"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:var(--step-2)" data-i18n data-en="The schema">السكيما</h2>
+      <p class="muted small" data-i18n data-en="Required: id, name, category, brand, price, stock. Everything else is optional but recommended.">
+        المطلوب: id, name, category, brand, price, stock. الباقي اختياري بس مستحسن.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n data-en="Field">الحقل</th>
+              <th data-i18n data-en="Type">النوع</th>
+              <th data-i18n data-en="Required">مطلوب</th>
+              <th data-i18n data-en="Notes">ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">id</td><td>string</td><td>✓</td><td data-i18n data-en="Unique, url-safe. Used in product.html?id=">فريد، صالح للرابط. بيستخدم في product.html?id=</td></tr>
+            <tr><td class="mono">name</td><td>string</td><td>✓</td><td data-i18n data-en="Arabic name shown first">الاسم العربي اللي بيظهر أولاً</td></tr>
+            <tr><td class="mono">name_en</td><td>string</td><td>—</td><td data-i18n data-en="English name for the toggle">الاسم الإنجليزي للتبديل</td></tr>
+            <tr><td class="mono">category</td><td>string</td><td>✓</td><td>electronics · home · kitchen · personal · sport · kids</td></tr>
+            <tr><td class="mono">brand</td><td>string</td><td>✓</td><td>anker · oraimo · ugreen · philips · xiaomi · baseus</td></tr>
+            <tr><td class="mono">price</td><td>number</td><td>✓</td><td data-i18n data-en="In EGP, above zero">بالجنيه، أكبر من صفر</td></tr>
+            <tr><td class="mono">old_price</td><td>number</td><td>—</td><td data-i18n data-en="Higher than price, otherwise ignored">أعلى من السعر، وإلا بيتجاهل</td></tr>
+            <tr><td class="mono">stock</td><td>number</td><td>✓</td><td data-i18n data-en="0 means sold out">صفر معناها نفد</td></tr>
+            <tr><td class="mono">rating / reviews</td><td>number</td><td>—</td><td data-i18n data-en="0-5 and a count">من 0 لـ 5 وعدد التقييمات</td></tr>
+            <tr><td class="mono">specs</td><td>array</td><td>—</td><td data-i18n data-en="Rows of [key_ar, value_ar, key_en, value_en]">صفوف [مفتاح_عربي, قيمة_عربي, مفتاح_إنجليزي, قيمة_إنجليزي]</td></tr>
+            <tr><td class="mono">images</td><td>array</td><td>—</td><td data-i18n data-en="Paths under assets/img/p/">مسارات تحت assets/img/p/</td></tr>
+            <tr><td class="mono">tags</td><td>array</td><td>—</td><td data-i18n data-en="Search keywords, Arabic and English">كلمات البحث بالعربي والإنجليزي</td></tr>
+            <tr><td class="mono">description / description_en</td><td>string</td><td>—</td><td data-i18n data-en="Long copy for the product page">نص طويل لصفحة المنتج</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

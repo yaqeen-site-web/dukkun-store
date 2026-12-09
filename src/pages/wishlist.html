@@ -1,0 +1,36 @@
+<!--meta
+{
+  "title": "المفضلة",
+  "desc": "المنتجات اللي حفظتها في دكان، جاهزة للسلة.",
+  "page": "wishlist",
+  "output": "wishlist.html"
+}
+-->
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href="index.html" data-i18n data-en="Home">الرئيسية</a></li>
+      <li><span aria-current="page" data-i18n data-en="Wishlist">المفضلة</span></li>
+    </ol>
+    <h1 data-i18n data-en="Wishlist">المفضلة</h1>
+    <p class="muted" style="margin:0" data-i18n data-en="Saved on this device. Add them to the cart whenever you are ready.">
+      محفوظة على الجهاز ده. ضيفها للسلة وقت ما تحب.
+    </p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="row-between" style="margin-bottom:var(--sp-5)">
+    <span class="toolbar__count" data-wish-count-label>—</span>
+    <div class="cluster">
+      <button class="btn btn--ghost btn--sm" type="button" id="wish-add-all">
+        <svg class="icon"><use href="#i-cart"></use></svg>
+        <span data-i18n data-en="Add all to cart">ضيف الكل للسلة</span>
+      </button>
+      <button class="link-btn" type="button" id="wish-clear" data-i18n data-en="Clear the list">فضّي القائمة</button>
+    </div>
+  </div>
+  <div class="pgrid" id="wishlist-grid"></div>
+  <div id="wishlist-empty" hidden></div>
+</section>
