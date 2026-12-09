@@ -86,7 +86,7 @@
           <div style="color:var(--brand);letter-spacing:.12em" aria-label="${esc(String(r.rating || 5))}/5">${stars}</div>
           <blockquote style="margin:0">${esc(en ? r.en || r.ar : r.ar)}</blockquote>
           <figcaption class="small muted" style="margin:0">
-            <b style="color:var(--text)">${esc(r.name)}</b> · ${esc(en ? r.cityEn || r.city : r.city)}
+            <b style="color:var(--text)">${esc(en && r.nameEn ? r.nameEn : r.name)}</b> · ${esc(en ? r.cityEn || r.city : r.city)}
             ${p ? ` · <a href="${DK.productUrl(p.id)}">${esc(pName(p))}</a>` : ""}
           </figcaption>
         </figure>`;
