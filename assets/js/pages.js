@@ -67,6 +67,38 @@
       .join("");
   }
 
+
+  /* second home layout: same data, magazine arrangement */
+  function renderHomeB() {
+    const products = getCatalog();
+    const hero = [...products].sort((a, b) => b.rating - a.rating)[0];
+    const heroLink = $("[data-b-hero]");
+    if (hero && heroLink) {
+      const img = $("[data-b-hero-img]");
+      if (img) {
+        img.src = hero.images[0];
+        img.alt = pName(hero);
+      }
+      $("[data-b-hero-name]").textContent = pName(hero);
+      $("[data-b-hero-price]").textContent = money(hero.price);
+      heroLink.href = DK.productUrl(hero.id);
+    }
+    const picks = $("[data-b-picks]");
+    if (picks) paintGrid(picks, [...products].sort((a, b) => b.rating - a.rating).slice(1, 4));
+    const cats = $("[data-b-cats]");
+    if (cats) {
+      cats.innerHTML = (window.DUKKAN_CATEGORIES || [])
+        .map((c) => {
+          const n = products.filter((p) => p.category === c.id).length;
+          return `<a class="card reveal" href="category.html?cat=${esc(c.id)}" style="display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);text-decoration:none">
+            <span style="font-weight:700">${esc(catName(c.id))}</span>
+            <span class="small muted">${n} ${t("منتج", "products")}</span>
+          </a>`;
+        })
+        .join("");
+    }
+  }
+
   function renderHome() {
     const products = getCatalog();
     renderTestimonials();
@@ -705,6 +737,7 @@
       DK.applyLang(DK.lang());
     } catch (e) {}
     if (PAGE === "home") renderHome();
+    if (PAGE === "home-b") renderHomeB();
     if (PAGE === "category" || PAGE === "search") renderCategoryOrSearch();
     if (PAGE === "product") renderProduct();
   });

@@ -1,0 +1,60 @@
+<!--meta
+{
+  "title": "دكان — نسخة تانية من الرئيسية",
+  "desc": "تخطيط بديل للصفحة الرئيسية: عنوان كبير، منتج واحد في المقدمة، وقائمة أقسام في صفوف. نفس البيانات، ترتيب مختلف.",
+  "page": "home-b",
+  "output": "index-b.html"
+}
+-->
+
+<section class="section wrap" style="padding-block:clamp(1.5rem,1rem+3vw,3.5rem)">
+  <div style="display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap">
+    <div style="flex:1 1 360px;max-width:46ch">
+      <span class="badge badge--brand" data-i18n data-en="Second home layout">تخطيط تاني للرئيسية</span>
+      <h1 style="font-size:clamp(2rem,1.2rem+4vw,3.6rem);line-height:1.05;margin:var(--sp-3) 0 var(--sp-2)">
+        <span data-i18n data-en="One good thing beats twenty average ones.">حاجة واحدة كويسة أحسن من عشرين حاجة عادية.</span>
+      </h1>
+      <p class="muted" style="margin:0 0 var(--sp-3);max-width:44ch" data-i18n data-en="This is the same catalogue, arranged like a magazine instead of a grid: one hero product, three picks, then the sections as a list.">
+        نفس الكتالوج، مرتب زي مجلة مش شبكة: منتج واحد في المقدمة، وتلات مختارين، وبعدين الأقسام في قائمة.
+      </p>
+      <div class="cluster">
+        <a class="btn" href="search.html" data-i18n data-en="Browse everything">اتفرج على الكل</a>
+        <a class="btn btn--ghost" href="index.html" data-i18n data-en="Switch to the classic layout">ارجع للتخطيط الكلاسيكي</a>
+      </div>
+    </div>
+    <a class="card" data-b-hero href="search.html" style="flex:0 1 380px;max-width:420px;display:grid;gap:var(--sp-2);text-decoration:none">
+      <img data-b-hero-img src="assets/img/real/airpods-max-1.webp" alt="" width="420" height="420" style="width:100%;height:auto;border-radius:12px" />
+      <div class="small muted" data-i18n data-en="Today's pick">اختيار النهاردة</div>
+      <div style="font-weight:700;font-size:var(--step-1)" data-b-hero-name>—</div>
+      <div class="price" data-b-hero-price>—</div>
+    </a>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="row-between" style="align-items:end;margin-bottom:var(--sp-3)">
+    <h2 style="margin:0" data-i18n data-en="Three we would buy ourselves">تلاتة كنا هنشتريهم لنفسنا</h2>
+    <a class="small" href="search.html?sort=rating" data-i18n data-en="All top rated">كل الأعلى تقييماً</a>
+  </div>
+  <div class="pgrid" data-b-picks></div>
+</section>
+
+<section class="section wrap">
+  <h2 style="margin:0 0 var(--sp-3)" data-i18n data-en="Sections, as a list">الأقسام، في صفوف</h2>
+  <div class="stack" data-b-cats style="gap:var(--sp-2)"></div>
+</section>
+
+<section class="section wrap">
+  <div class="card" style="padding:clamp(1.25rem,1rem+2vw,2rem);display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap">
+    <div style="flex:1 1 260px">
+      <h3 style="margin:0 0 .4rem" data-i18n data-en="Not sure which one?">مش عارف تختار إيه؟</h3>
+      <p class="muted" style="margin:0" data-i18n data-en="Ask the assistant in your own words: a budget, a use, a room. It answers from the catalogue.">
+        اسأل المساعد بكلامك: ميزانية، استخدام، أو أوضة. بيجاوب من الكتالوج.
+      </p>
+    </div>
+    <button class="btn" type="button" data-assistant-open>
+      <svg class="icon"><use href="#i-support"></use></svg>
+      <span data-i18n data-en="Ask the assistant">اسأل المساعد</span>
+    </button>
+  </div>
+</section>
