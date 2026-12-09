@@ -115,6 +115,63 @@ async function main() {
   const files = (await readdir(pagesDir)).filter((f) => f.endsWith(".html"));
   const built = [];
 
+  /* ---------- bundle: one css + one js request instead of 17 ----------
+     Concatenation only, in the dependency order the layout used, so behaviour
+     is unchanged; the versioned query string already busts caches per deploy. */
+  const CSS_ORDER = [
+    "tokens.css", "merchant.generated.css", "base.css", "components.css", "components-2.css",
+    "components-3.css", "pages.css", "pages-2.css", "pages-3.css",
+  ];
+  const JS_ORDER = [
+    "merchant.generated.js", "config.js", "catalog.js", "core.js", "ui.js",
+    "pages.js", "pages-shop.js", "assistant.js",
+  ];
+  {
+    /* CSS is minified here: comments dropped, runs of whitespace collapsed and
+       space around punctuation removed, while quoted strings, url() and calc()
+       stay intact. JS is left readable on purpose: it ships gzipped, and a
+       hand-rolled JS minifier is a bug factory. Run a real minifier (esbuild)
+       in a CI step if the bundle ever needs to shrink further. */
+    const minifyCss = (src) => {
+      let out = "";
+      let i = 0;
+      const n = src.length;
+      while (i < n) {
+        const c = src[i];
+        if (c === "/" && src[i + 1] === "*") {
+          const end = src.indexOf("*/", i + 2);
+          i = end < 0 ? n : end + 2;
+          continue;
+        }
+        if (c === '"' || c === "'") {
+          let j = i + 1;
+          while (j < n && src[j] !== c) j += src[j] === "\\" ? 2 : 1;
+          out += src.slice(i, j + 1);
+          i = j + 1;
+          continue;
+        }
+        if (/\s/.test(c)) {
+          let j = i;
+          while (j < n && /\s/.test(src[j])) j++;
+          const prev = out[out.length - 1] || "";
+          const next = src[j] || "";
+          out += /[{};:,>~+()]/.test(prev) || /[{};:,>~+()]/.test(next) ? "" : " ";
+          i = j;
+          continue;
+        }
+        out += c;
+        i++;
+      }
+      return out.replace(/;}/g, "}").trim();
+    };
+    const cssParts = [];
+    for (const f of CSS_ORDER) cssParts.push(`/* ==== ${f} ==== */\n` + (await read(path.join(ROOT, "assets", "css", f))));
+    await writeFile(path.join(ROOT, "assets", "css", "app.css"), minifyCss(cssParts.join("\n")), "utf8");
+    const jsParts = [];
+    for (const f of JS_ORDER) jsParts.push(`/* ==== ${f} ==== */\n` + (await read(path.join(ROOT, "assets", "js", f))));
+    await writeFile(path.join(ROOT, "assets", "js", "app.js"), jsParts.join("\n"), "utf8");
+  }
+
   /* asset version: hash every css/js file so a deploy busts browser caches */
   const crypto = await import("node:crypto");
   const hash = crypto.createHash("sha1");
