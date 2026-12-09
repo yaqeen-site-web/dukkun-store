@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="600" height="600" role="img" aria-label="bosch-wiper-24-pair">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="hsl(218 34% 97%)"/>
-      <stop offset="1" stop-color="hsl(218 28% 86%)"/>
+      <stop offset="0" stop-color="hsl(218 32% 98%)"/>
+      <stop offset="1" stop-color="hsl(218 26% 91%)"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
       <stop offset="0" stop-color="hsl(218 70% 62%)" stop-opacity="0.22"/>
@@ -13,7 +13,7 @@
   <rect width="240" height="240" fill="url(#bg)"/>
   <circle cx="120" cy="104" r="86" fill="url(#glow)"/>
   <ellipse cx="120" cy="196" rx="66" ry="9" fill="hsl(218 30% 40%)" opacity="0.08" filter="url(#soft)"/>
-  <g transform="translate(120 120) scale(1.14) translate(-120 -120)" fill="none" stroke="hsl(218 44% 26%)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(120 120) scale(1.14) translate(-120 -120)" fill="none" stroke="hsl(218 46% 23%)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M52 138a68 68 0 0 1 136 0"/><path d="M58 152a62 62 0 0 1 124 0"/><path d="M120 116v34"/><rect x="112" y="96" width="16" height="24" rx="5"/>
   </g>
   <circle cx="40" cy="42" r="3" fill="hsl(218 55% 60%)" opacity="0.5"/>
