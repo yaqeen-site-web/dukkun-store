@@ -122,11 +122,6 @@
       const layout = $("#checkout-layout");
       if (layout) layout.hidden = true;
       const done = $("#order-done");
-      const demoSummary = CFG.demo
-        ? `<ul class="small" style="margin:0;padding:0;list-style:none;display:grid;gap:4px;text-align:start;width:100%">${order.items
-            .map((i) => `<li>${esc(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</li>`)
-            .join("")}<li><b>${t("الإجمالي: ", "Total: ")}${money(order.total)}</b></li></ul>`
-        : "";
       if (done) {
         done.hidden = false;
         done.innerHTML = emptyState(
@@ -298,6 +293,11 @@
       if (!blocked) cart.clear();
       $("#checkout-layout").hidden = true;
       const done = $("#order-done");
+      const demoSummary = CFG.demo
+        ? `<ul class="small" style="margin:0;padding:0;list-style:none;display:grid;gap:4px;text-align:start;width:100%">${order.items
+            .map((i) => `<li>${esc(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</li>`)
+            .join("")}<li><b>${t("الإجمالي: ", "Total: ")}${money(order.total)}</b></li></ul>`
+        : "";
       done.hidden = false;
       done.innerHTML = `
         <div class="panel" style="max-width:640px;margin-inline:auto;text-align:center;display:grid;gap:var(--sp-3);justify-items:center">
